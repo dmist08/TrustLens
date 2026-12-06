@@ -1,0 +1,12 @@
+# TrustLens backend runtime (pinned; matches deploy/modal_app.py image)
+torch==2.10.0            # CPU wheel in deployment: --index-url https://download.pytorch.org/whl/cpu
+transformers==5.17.0
+safetensors
+numpy<2.5
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn[standard]==0.37.0
+pydantic==2.11.5
+presidio-analyzer==2.2.360
+spacy==3.8.7
+# python -m spacy download en_core_web_md   (3.8.0)

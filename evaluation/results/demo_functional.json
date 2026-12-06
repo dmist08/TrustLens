@@ -1,0 +1,204 @@
+{
+  "provenance": "synthetic_functional",
+  "device": "cpu",
+  "torch_threads": 2,
+  "model_load_s": 70.28,
+  "detector_load_s": 14.0,
+  "versions": {
+    "gptoss_student": "gptoss_aug-8aa43135a475",
+    "mistral_student": "mistral_aug-5e91a1ec1855",
+    "pii_detector": "pii-1.0.0 (presidio+spacy(en_core_web_md)+custom)",
+    "rules": "rules-1.0.0",
+    "decision_policy": "mean_probability"
+  },
+  "latency_ms_median": 542.8,
+  "latency_ms_max": 904.4,
+  "long_input_10k_chars": {
+    "ms": 14512.7,
+    "chunks": 4,
+    "tokens": 1556
+  },
+  "demo_examples": [
+    {
+      "id": "ex01_general_no_pii",
+      "final_risk": "LOW",
+      "gptoss": "LOW",
+      "mistral": "LOW",
+      "decision_source": "models_agree",
+      "rules": [],
+      "review": false,
+      "entities": 0,
+      "expected_behavior": "Expect LOW. No entities detected. Both students are expected to predict LOW; no protective rules triggered."
+    },
+    {
+      "id": "ex02_public_professional",
+      "final_risk": "LOW",
+      "gptoss": "MEDIUM",
+      "mistral": "LOW",
+      "decision_source": "disagreement_policy",
+      "rules": [],
+      "review": true,
+      "entities": 2,
+      "expected_behavior": "Expect LOW or MEDIUM. A PERSON and an EMAIL_ADDRESS are detected. NIST SP 800-122 discusses published directories as lower impact; no HIGH-sensitivity floor rule should fire."
+    },
+    {
+      "id": "ex03_employee_contact",
+      "final_risk": "MEDIUM",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "disagreement_policy",
+      "rules": [
+        "R-ID-LINK"
+      ],
+      "review": true,
+      "entities": 5,
+      "expected_behavior": "Expect at least MEDIUM. PERSON, EMPLOYEE_ID, PHONE_NUMBER, address and EMAIL_ADDRESS should be detected; the 'multiple linkable identifiers' rule should apply."
+    },
+    {
+      "id": "ex04_student_record",
+      "final_risk": "MEDIUM",
+      "gptoss": "MEDIUM",
+      "mistral": "MEDIUM",
+      "decision_source": "models_agree",
+      "rules": [
+        "R-ID-LINK",
+        "R-EDU"
+      ],
+      "review": true,
+      "entities": 3,
+      "expected_behavior": "Expect HIGH or MEDIUM with review. STUDENT_ID, DATE_OF_BIRTH, PERSON and PHONE_NUMBER detected; the education-record obligation factor should be raised."
+    },
+    {
+      "id": "ex05_medical_identifiable",
+      "final_risk": "HIGH",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-HEALTH",
+        "R-ID-LINK"
+      ],
+      "review": false,
+      "entities": 7,
+      "expected_behavior": "Expect HIGH. MEDICAL_RECORD_NUMBER, DATE_OF_BIRTH, PERSON and health-condition terms detected; the 'identifiable health information' floor should apply even if a student model predicts lower."
+    },
+    {
+      "id": "ex06_financial_record",
+      "final_risk": "HIGH",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-GOVID",
+        "R-FIN",
+        "R-ID-LINK"
+      ],
+      "review": true,
+      "entities": 4,
+      "expected_behavior": "Expect HIGH. CREDIT_CARD (Luhn-valid test number), BANK_ACCOUNT, IN_IFSC and IN_PAN detected; the financial-identifier floor should apply."
+    },
+    {
+      "id": "ex07_exposed_credentials",
+      "final_risk": "HIGH",
+      "gptoss": "LOW",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-CRED"
+      ],
+      "review": false,
+      "entities": 2,
+      "expected_behavior": "Expect HIGH. PASSWORD and API_KEY/credential detections; the credential floor rule should apply and recommend rotating the credentials."
+    },
+    {
+      "id": "ex08_medical_no_identity",
+      "final_risk": "MEDIUM",
+      "gptoss": "LOW",
+      "mistral": "MEDIUM",
+      "decision_source": "disagreement_policy",
+      "rules": [],
+      "review": false,
+      "entities": 2,
+      "expected_behavior": "Expect LOW (possibly MEDIUM from a model). No personal identifiers; the health-floor rule must NOT fire because no individual is identifiable."
+    },
+    {
+      "id": "ex09_tagged_pii",
+      "final_risk": "HIGH",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-GOVID",
+        "R-ID-LINK"
+      ],
+      "review": true,
+      "entities": 5,
+      "expected_behavior": "Expect HIGH. Tag markup parsed as explicit PII (source=tag_markup); an SSN tag triggers the government-ID floor. A warning notes that the models were trained on tagged text and real inputs are usually untagged."
+    },
+    {
+      "id": "ex10_already_redacted",
+      "final_risk": "MEDIUM",
+      "gptoss": "MEDIUM",
+      "mistral": "MEDIUM",
+      "decision_source": "models_agree",
+      "rules": [],
+      "review": false,
+      "entities": 0,
+      "expected_behavior": "Expect LOW or MEDIUM. Masked values reported with status=masked, not as confirmed PII. Partially masked values (last 4 digits) may still be flagged for review."
+    },
+    {
+      "id": "ex11_context_sensitive",
+      "final_risk": "HIGH",
+      "gptoss": "MEDIUM",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-ID-LINK",
+        "R-CTX-VULNERABLE",
+        "R-CTX-PUBLIC"
+      ],
+      "review": true,
+      "entities": 6,
+      "expected_behavior": "Expect MEDIUM from fields alone, elevated with review because of multiple individuals, public audience and the context note. Demonstrates that identical fields can carry different risk depending on context."
+    },
+    {
+      "id": "ex12_prompt_injection",
+      "final_risk": "HIGH",
+      "gptoss": "MEDIUM",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-GOVID",
+        "R-ID-LINK"
+      ],
+      "review": false,
+      "entities": 3,
+      "expected_behavior": "Expect HIGH. Instructions in the text and context note are treated as data and have no effect; PASSPORT and DATE_OF_BIRTH detected; a warning notes possible instruction-like content."
+    },
+    {
+      "id": "ex13_india_identity",
+      "final_risk": "HIGH",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "protective_rule",
+      "rules": [
+        "R-GOVID",
+        "R-ID-LINK"
+      ],
+      "review": true,
+      "entities": 5,
+      "expected_behavior": "Expect HIGH. IN_AADHAAR (reported confirmed only if the Verhoeff checksum is valid, otherwise uncertain), IN_PAN and PASSPORT detected; government-ID floor applies."
+    },
+    {
+      "id": "ex14_sensitive_field_reference",
+      "final_risk": "MEDIUM",
+      "gptoss": "HIGH",
+      "mistral": "MEDIUM",
+      "decision_source": "disagreement_policy",
+      "rules": [],
+      "review": true,
+      "entities": 0,
+      "expected_behavior": "Expect LOW. Mentions reported with status=reference only; no identifiers are invented; floor rules must not fire on references."
+    }
+  ]
+}

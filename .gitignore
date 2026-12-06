@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Node / Vite / TypeScript
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Playwright and test output
+tests/frontend/test-results/
+tests/frontend/playwright-report/
+tests/frontend/screenshots/
+blob-report/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+.modal.toml
+
+# Models, checkpoints and caches (weights live on Modal volumes; see docs/reproducibility.md)
+/models/
+models_cache/
+smoke_out/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoint-*/
+.cache/
+hf_cache/
+
+# Datasets (raw text is never committed)
+/data/
+training/data/*.csv
+
+# Logs, archives, OS and editor files
+*.log
+/logs/
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+.claude/
+.agent/
+.gemini/

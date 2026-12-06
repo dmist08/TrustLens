@@ -1,0 +1,97 @@
+# Deployment and operations
+
+TrustLens runs as one ASGI service on [Modal](https://modal.com). It serves the React SPA (`frontend/dist`) and the FastAPI backend from the same HTTPS origin.
+
+| Workspace | Role | URL |
+|---|---|---|
+| `dkmist08` | primary | https://dkmist08--trustlens.us-east.modal.run |
+| `hari-work036` | backup (independent; scales to zero) | https://hari-work036--trustlens.us-east.modal.run |
+
+Both deployments are built from the same source, frontend build, policy and evaluation files, and serve the same checkpoints. Each reads them from its own `trustlens-models` volume, so either one works if the other is unavailable. There is no automatic failover. The app was first hosted on `ednilfire` (2026-12-06), which no longer runs TrustLens.
+
+## Configuration
+
+`deploy/modal_app.py` is the only deployment definition.
+- The target workspace is chosen by `MODAL_PROFILE`, which must be set explicitly.
+- Only workspaces listed in `deploy/targets.json` are accepted. Any other profile is refused.
+- `targets.json` gives each workspace's model paths inside its volume.
+
+Runtime settings:
+- **Compute:** CPU only (4 vCPU, 6 GB), `min_containers=0`, at most 3 containers, 10-minute scale-down, 120 s function timeout, 30 s processing limit per request.
+- **Environment:** `TRUSTLENS_ENV=production` (mock mode is refused), `HF_HUB_OFFLINE=1`.
+- **No outbound calls during inference:** the Public Suffix List used by Presidio's email recognizer is pinned to the bundled snapshot.
+- **Startup:** loads spaCy, Presidio and both students, then runs one warm-up inference.
+
+## Commands
+
+```bash
+npm --prefix frontend ci && npm --prefix frontend run build           # build the SPA first
+PYTHONUTF8=1 MODAL_PROFILE=dkmist08     modal run deploy/modal_app.py      # in-Modal SHA-256 + load + probe
+PYTHONUTF8=1 MODAL_PROFILE=dkmist08     modal deploy deploy/modal_app.py   # primary
+PYTHONUTF8=1 MODAL_PROFILE=hari-work036 modal deploy deploy/modal_app.py   # backup
+python deploy/verify_live.py https://dkmist08--trustlens.us-east.modal.run --out primary.json
+python deploy/verify_live.py https://hari-work036--trustlens.us-east.modal.run --compare primary.json
+TRUSTLENS_LIVE_BACKEND_URL=https://dkmist08--trustlens.us-east.modal.run npm --prefix tests/frontend run test:live
+```
+
+For a live presentation, keep one warm container on the primary to avoid the cold start. This costs CPU time while idle, so redeploy without the variable afterwards:
+
+```bash
+TRUSTLENS_MIN_CONTAINERS=1 MODAL_PROFILE=dkmist08 modal deploy deploy/modal_app.py
+```
+
+To update both sites after a change, rebuild the frontend if needed, deploy to both targets, then run the two verification commands.
+
+## Verification (2026-12-07)
+
+`deploy/verify_live.py` fails unless:
+- both students are loaded with the manifest versions, on CPU, and mock mode is off;
+- the four SPA routes and all seven API endpoints work;
+- security and cache headers are present;
+- redaction with reassessment, comparison, the 10,000-character limit (413 above it) and genuine predictions on synthetic probes all work.
+
+Results are stored in `evaluation/results/live_verification.json`.
+
+| | dkmist08 | hari-work036 |
+|---|---|---|
+| Strict checks | 28/28 | 28/28 |
+| Unmocked browser suite | 4/4 | 4/4 |
+| First request after a fresh deploy (cold start, incl. model load) | 20.3 s | 15.6 s |
+| Warm `/api/analyze`, server time, median of 5 | 101 ms | 52 ms |
+| 10,000-character request (4 windows), round trip | 3.4 s | 3.0 s |
+
+The probe outputs (labels, scores, entities, rules, warnings) are identical on both. An earlier run of the same checks gave cold starts of 16–17 s and warm medians of 57–61 ms. Compared with the previous ednilfire deployment, labels, scores, entities and rules were also identical. The only differences were the new review warnings.
+
+## Resource use and cost
+
+- **Idle:** no containers run when idle, so there is no compute cost.
+- **Active:** each active container uses 4 vCPU and 6 GB, and stays up 10 minutes after the last request.
+- **Storage:** about 0.5 GB of checkpoints per hosting workspace, plus the training runs kept for provenance.
+- **Billing check:** `modal billing summary` on 2026-12-07 showed no billed cost on either workspace; usage was covered by included credits and free storage.
+
+## Security and privacy controls
+
+- **Request limits:** a 256 KB body limit and a 10,000-character text limit. The rate limit is 30 POST/min per IP, in memory and per container.
+- **Headers:** CSP `default-src 'self'` with no external origins, `nosniff`, `frame-ancestors 'none'` and HSTS. `/api/*` responses are `no-store`.
+- **Logging:** logs contain request metadata only, never submitted text or detected values. The app stores no inputs.
+- **Retention:** Modal's own infrastructure retention has not been verified independently. Use synthetic data in demonstrations.
+- **Secrets:** no secrets are required at runtime. Modal credentials stay in each user's local Modal profile and are never committed.
+
+## Frontend build notes
+
+- **Toolchain:** Node.js ≥ 20 and npm ≥ 10. Build with `npm --prefix frontend ci && npm --prefix frontend run build`, which produces `frontend/dist/` (git-ignored).
+- **API paths:** production uses relative `/api/*` paths. Mock data is compiled in only for `vite dev` with `VITE_USE_MOCKS=true` (see `frontend/.env.example`).
+- **SPA routes:** `/`, `/redact`, `/evaluation` and `/methodology` fall back to `index.html`. Unknown `/api/*` paths return a JSON 404.
+- **Caching:** `/assets/*` is immutable; `index.html` is `no-cache`.
+- **Bundling:** Tabler and Chart.js are bundled locally, so no CDN is used. Licence notices are in `frontend/THIRD_PARTY_NOTICES.md`.
+
+## Local offline demo (fallback)
+
+```bash
+# models/gptoss_student and models/mistral_student, see docs/reproducibility.md §5
+npm --prefix frontend ci && npm --prefix frontend run build
+TRUSTLENS_MODEL_DIR=models python -m uvicorn app.main:app --app-dir backend --port 8000
+# open http://127.0.0.1:8000
+```
+
+Without checkpoints, the API reports the models as `not_loaded` and returns rules-only assessments with a `model_unavailable` warning. It never substitutes predictions. Development mock mode (`TRUSTLENS_MOCK=1`, flagged `mock: true`) is refused when `TRUSTLENS_ENV=production`.

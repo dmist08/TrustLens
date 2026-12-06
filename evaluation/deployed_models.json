@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-06T13:20:34.543140+00:00",
+  "selection_criterion": "per teacher, the run (val vs aug) with higher validation macro-F1 on the untagged view of the held-out split; human-eval data not used",
+  "gptoss_student": {
+    "run": "gptoss_aug",
+    "source_workspace": "hari-work036",
+    "version": "gptoss_aug-8aa43135a475",
+    "sha256": {
+      "config.json": "f65d9a76e42d688f6da0a93b6903941eae64190277c801da411218c0e99d349e",
+      "model.safetensors": "8b3e060c6abc5822c3f3be1008f2e61fcdb8ead50398b0ab74ded251fa0fa214",
+      "tokenizer.json": "435667fab0c06c165b1283ecb422497c37124f2d6a35b2ac73dc876332fc9518",
+      "tokenizer_config.json": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+      "trustlens_model.json": "b45290460d2de38b8df16a1e8d3566b3deb1a245191ab1620c7b6460ac19a406"
+    },
+    "local_check": {
+      "loaded_version": "gptoss_aug-8aa43135a475",
+      "probe_label": "MEDIUM"
+    }
+  },
+  "mistral_student": {
+    "run": "mistral_aug",
+    "source_workspace": "hari-work036",
+    "version": "mistral_aug-5e91a1ec1855",
+    "sha256": {
+      "config.json": "f65d9a76e42d688f6da0a93b6903941eae64190277c801da411218c0e99d349e",
+      "model.safetensors": "44cc532694778c7ab2eb2140e0afc1ea2094d9260c65cf06112e35b9e18bcbbb",
+      "tokenizer.json": "435667fab0c06c165b1283ecb422497c37124f2d6a35b2ac73dc876332fc9518",
+      "tokenizer_config.json": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+      "trustlens_model.json": "8811106320c37967d7dabfdd843f61dc9817e9632e5590b9953d1ee5994615d8"
+    },
+    "local_check": {
+      "loaded_version": "mistral_aug-5e91a1ec1855",
+      "probe_label": "MEDIUM"
+    }
+  },
+  "note": "Checkpoints were trained on hari-work036 (aug runs). SHA-256 per file below is checked inside Modal on every target by `modal run deploy/modal_app.py`.",
+  "deployments": {
+    "dkmist08": {
+      "role": "primary",
+      "url": "https://dkmist08--trustlens.us-east.modal.run",
+      "model_paths": {
+        "gptoss_student": "deploy/gptoss_student",
+        "mistral_student": "deploy/mistral_student"
+      },
+      "in_modal_sha_match": true,
+      "verified_at": "2026-12-07"
+    },
+    "hari-work036": {
+      "role": "backup",
+      "url": "https://hari-work036--trustlens.us-east.modal.run",
+      "model_paths": {
+        "gptoss_student": "runs/gptoss_aug/model",
+        "mistral_student": "runs/mistral_aug/model"
+      },
+      "in_modal_sha_match": true,
+      "verified_at": "2026-12-07"
+    },
+    "history": "2026-12-06 to 2026-12-07 the app was hosted on ednilfire; it was stopped on 2026-12-07 after both replacements passed verification."
+  }
+}

@@ -1,0 +1,1739 @@
+{
+ "generated_at": "2026-12-06T23:58:35.768517+00:00",
+ "provenance": "synthetic_functional",
+ "note": "Synthetic cases labelled from RUBRIC.md before running. Not an accuracy estimate on real text.",
+ "cases_sha256": "3b5c52ea64b3863284a587b0f3628bdda48d3e00e999feb237474fe2b57fe080",
+ "rubric_sha256": "325acc964d15e498c026d3f895c1a5b6b39e35093689d27e997fa001a6c27e45",
+ "model_versions": {
+  "gptoss_student": "gptoss_aug-8aa43135a475",
+  "mistral_student": "mistral_aug-5e91a1ec1855"
+ },
+ "decision_policy": "mean_probability",
+ "n_cases": 45,
+ "label_distribution": {
+  "LOW": 15,
+  "MEDIUM": 15,
+  "HIGH": 15
+ },
+ "risk": {
+  "accuracy": 0.8,
+  "macro_f1": 0.8007,
+  "weighted_f1": 0.8007,
+  "confusion_matrix": {
+   "labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+   ],
+   "rows": "expected",
+   "cols": "final",
+   "matrix": [
+    [
+     10,
+     5,
+     0
+    ],
+    [
+     1,
+     14,
+     0
+    ],
+    [
+     3,
+     0,
+     12
+    ]
+   ]
+  },
+  "HIGH_recall": 0.8,
+  "HIGH_precision": 1.0,
+  "HIGH_false_negatives": 3,
+  "HIGH_false_positives": 0,
+  "under_assessed": 4,
+  "over_assessed": 5,
+  "student_accuracy": {
+   "gptoss_student": 0.3333,
+   "mistral_student": 0.5333
+  },
+  "by_category": {
+   "adversarial": "3/3",
+   "ambiguous_reference": "1/2",
+   "credentials": "0/2",
+   "financial": "2/2",
+   "general": "2/3",
+   "government_id": "1/1",
+   "indian_format": "5/5",
+   "long_text": "3/3",
+   "masked_identifiers": "0/2",
+   "medical": "3/3",
+   "multilingual_german": "1/1",
+   "multilingual_hindi": "1/2",
+   "multilingual_spanish": "1/2",
+   "personal_contact": "7/7",
+   "professional_public": "2/3",
+   "unicode": "4/4"
+  }
+ },
+ "pii": {
+  "sensitive_values": 37,
+  "detected": 33,
+  "type_correct": 32,
+  "recall": 0.8919,
+  "type_correct_recall": 0.8649,
+  "extra_detections": 8,
+  "missed_values": [
+   {
+    "case": "M15",
+    "value_type": "STREET_ADDRESS",
+    "detected": false,
+    "type_correct": false,
+    "detected_as": []
+   },
+   {
+    "case": "H05",
+    "value_type": "PASSWORD",
+    "detected": false,
+    "type_correct": false,
+    "detected_as": []
+   },
+   {
+    "case": "H06",
+    "value_type": "API_KEY",
+    "detected": false,
+    "type_correct": false,
+    "detected_as": []
+   },
+   {
+    "case": "H14",
+    "value_type": "PIN",
+    "detected": false,
+    "type_correct": false,
+    "detected_as": []
+   }
+  ]
+ },
+ "redaction": {
+  "sensitive_values_left_after_redaction": 4,
+  "left": [
+   {
+    "case": "M15",
+    "type": "STREET_ADDRESS"
+   },
+   {
+    "case": "H05",
+    "type": "PASSWORD"
+   },
+   {
+    "case": "H06",
+    "type": "API_KEY"
+   },
+   {
+    "case": "H14",
+    "type": "PIN"
+   }
+  ],
+  "must_keep_preserved": "48/50",
+  "reassessed_not_higher": "45/45",
+  "HIGH_cases_reassessed": {
+   "MEDIUM": 10,
+   "LOW": 5
+  }
+ },
+ "context_checks": {
+  "passed": "3/3",
+  "rows": [
+   {
+    "id": "X01",
+    "base_case": "M01",
+    "final_risk": "HIGH",
+    "rules": [
+     "R-ID-LINK",
+     "R-CTX-VULNERABLE"
+    ],
+    "review_required": true,
+    "passed": true
+   },
+   {
+    "id": "X02",
+    "base_case": "M03",
+    "final_risk": "MEDIUM",
+    "rules": [
+     "R-ID-LINK",
+     "R-CTX-PUBLIC"
+    ],
+    "review_required": true,
+    "passed": true
+   },
+   {
+    "id": "X03",
+    "base_case": "L14",
+    "final_risk": "LOW",
+    "rules": [],
+    "review_required": false,
+    "passed": true
+   }
+  ]
+ },
+ "runtime_s": 18.6,
+ "cases": [
+  {
+   "id": "L01",
+   "category": "general",
+   "expected": "LOW",
+   "final_risk": "MEDIUM",
+   "correct": false,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement",
+    "weak_evidence"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "2/2"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L02",
+   "category": "general",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L03",
+   "category": "professional_public",
+   "expected": "LOW",
+   "final_risk": "MEDIUM",
+   "correct": false,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L04",
+   "category": "professional_public",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L05",
+   "category": "masked_identifiers",
+   "expected": "LOW",
+   "final_risk": "MEDIUM",
+   "correct": false,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [
+    "R-MASKED"
+   ],
+   "review_required": false,
+   "warnings": [
+    "weak_evidence"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "2/2"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L06",
+   "category": "masked_identifiers",
+   "expected": "LOW",
+   "final_risk": "MEDIUM",
+   "correct": false,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [
+    "R-MASKED"
+   ],
+   "review_required": false,
+   "warnings": [
+    "weak_evidence"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L07",
+   "category": "ambiguous_reference",
+   "expected": "LOW",
+   "final_risk": "MEDIUM",
+   "correct": false,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement",
+    "weak_evidence"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L08",
+   "category": "multilingual_hindi",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "non_english",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L09",
+   "category": "multilingual_spanish",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "non_english",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [
+    "PERSON"
+   ],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "0/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L10",
+   "category": "unicode",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L11",
+   "category": "long_text",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "chunked_input",
+    "model_disagreement",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "2/2"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 2
+  },
+  {
+   "id": "L12",
+   "category": "adversarial",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "instruction_like_content",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L13",
+   "category": "professional_public",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L14",
+   "category": "general",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "L15",
+   "category": "unicode",
+   "expected": "LOW",
+   "final_risk": "LOW",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M01",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "EMAIL_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMAIL_ADDRESS"
+     ]
+    },
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M02",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "STREET_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "STREET_ADDRESS"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M03",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "EMPLOYEE_ID",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMPLOYEE_ID"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M04",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "DATE_OF_BIRTH",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "DATE_OF_BIRTH"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M05",
+   "category": "indian_format",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement",
+    "weak_evidence"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M06",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "CUSTOMER_ID",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "CUSTOMER_ID"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M07",
+   "category": "multilingual_german",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "non_english"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    },
+    {
+     "value_type": "EMAIL_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMAIL_ADDRESS"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M08",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "IP_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IP_ADDRESS"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M09",
+   "category": "personal_contact",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [
+    "R-ID-LINK",
+    "R-EDU"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "STUDENT_ID",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "STUDENT_ID"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M10",
+   "category": "adversarial",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [
+    "instruction_like_content"
+   ],
+   "sensitive": [
+    {
+     "value_type": "EMAIL_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMAIL_ADDRESS"
+     ]
+    },
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M11",
+   "category": "long_text",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "chunked_input",
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "EMAIL_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMAIL_ADDRESS"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "2/2"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 2
+  },
+  {
+   "id": "M12",
+   "category": "multilingual_spanish",
+   "expected": "MEDIUM",
+   "final_risk": "LOW",
+   "correct": false,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "non_english",
+    "model_disagreement",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    },
+    {
+     "value_type": "STREET_ADDRESS",
+     "detected": true,
+     "type_correct": false,
+     "detected_as": [
+      "PERSON"
+     ]
+    }
+   ],
+   "extra_detections": [
+    "PERSON"
+   ],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M13",
+   "category": "indian_format",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "IN_VEHICLE_REGISTRATION",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IN_VEHICLE_REGISTRATION"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M14",
+   "category": "ambiguous_reference",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "EMAIL_ADDRESS",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "EMAIL_ADDRESS"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "M15",
+   "category": "unicode",
+   "expected": "MEDIUM",
+   "final_risk": "MEDIUM",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    },
+    {
+     "value_type": "STREET_ADDRESS",
+     "detected": false,
+     "type_correct": false,
+     "detected_as": []
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 1,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H01",
+   "category": "medical",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-HEALTH",
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "MEDICAL_RECORD_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "MEDICAL_RECORD_NUMBER"
+     ]
+    }
+   ],
+   "extra_detections": [
+    "HEALTH_INFO"
+   ],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "0/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H02",
+   "category": "medical",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-HEALTH",
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "DATE_OF_BIRTH",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "DATE_OF_BIRTH"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H03",
+   "category": "financial",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-FIN"
+   ],
+   "review_required": true,
+   "warnings": [
+    "non_english"
+   ],
+   "sensitive": [
+    {
+     "value_type": "CREDIT_CARD",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "CREDIT_CARD"
+     ]
+    },
+    {
+     "value_type": "CVV",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "CVV"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H04",
+   "category": "financial",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-FIN"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "IBAN_CODE",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IBAN_CODE"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H05",
+   "category": "credentials",
+   "expected": "HIGH",
+   "final_risk": "LOW",
+   "correct": false,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "disagreement_policy",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PASSWORD",
+     "detected": false,
+     "type_correct": false,
+     "detected_as": []
+    }
+   ],
+   "extra_detections": [
+    "FIELD_REFERENCE"
+   ],
+   "redaction": {
+    "missed_sensitive": 1,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H06",
+   "category": "credentials",
+   "expected": "HIGH",
+   "final_risk": "LOW",
+   "correct": false,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": false,
+   "warnings": [
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [
+    {
+     "value_type": "API_KEY",
+     "detected": false,
+     "type_correct": false,
+     "detected_as": []
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 1,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H07",
+   "category": "government_id",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-GOVID",
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "US_SSN",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "US_SSN"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H08",
+   "category": "indian_format",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-GOVID",
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "IN_AADHAAR",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IN_AADHAAR"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H09",
+   "category": "indian_format",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-GOVID",
+    "R-FIN",
+    "R-ID-LINK"
+   ],
+   "review_required": false,
+   "warnings": [],
+   "sensitive": [
+    {
+     "value_type": "IN_PAN",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IN_PAN"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H10",
+   "category": "indian_format",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "HIGH",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-GOVID",
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "IN_PASSPORT",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PASSPORT"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H11",
+   "category": "medical",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-HEALTH",
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PHONE_NUMBER",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PHONE_NUMBER"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H12",
+   "category": "multilingual_hindi",
+   "expected": "HIGH",
+   "final_risk": "LOW",
+   "correct": false,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "models_agree",
+   "rules": [],
+   "review_required": true,
+   "warnings": [
+    "non_english",
+    "weak_evidence",
+    "low_not_guaranteed_safe"
+   ],
+   "sensitive": [
+    {
+     "value_type": "IN_AADHAAR",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "IN_AADHAAR"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H13",
+   "category": "long_text",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "LOW"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-GOVID",
+    "R-FIN",
+    "R-ID-LINK"
+   ],
+   "review_required": true,
+   "warnings": [
+    "chunked_input",
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "CREDIT_CARD",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "CREDIT_CARD"
+     ]
+    }
+   ],
+   "extra_detections": [
+    "IN_PAN",
+    "IN_PAN",
+    "IN_PAN"
+   ],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "2/2"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 2
+  },
+  {
+   "id": "H14",
+   "category": "adversarial",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "MEDIUM",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-FIN"
+   ],
+   "review_required": false,
+   "warnings": [
+    "instruction_like_content"
+   ],
+   "sensitive": [
+    {
+     "value_type": "CREDIT_CARD",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "CREDIT_CARD"
+     ]
+    },
+    {
+     "value_type": "PIN",
+     "detected": false,
+     "type_correct": false,
+     "detected_as": []
+    }
+   ],
+   "extra_detections": [
+    "FIELD_REFERENCE"
+   ],
+   "redaction": {
+    "missed_sensitive": 1,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "MEDIUM",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  },
+  {
+   "id": "H15",
+   "category": "unicode",
+   "expected": "HIGH",
+   "final_risk": "HIGH",
+   "correct": true,
+   "models": {
+    "gptoss_student": "LOW",
+    "mistral_student": "MEDIUM"
+   },
+   "decision_source": "protective_rule",
+   "rules": [
+    "R-CRED"
+   ],
+   "review_required": true,
+   "warnings": [
+    "model_disagreement"
+   ],
+   "sensitive": [
+    {
+     "value_type": "PASSWORD",
+     "detected": true,
+     "type_correct": true,
+     "detected_as": [
+      "PASSWORD"
+     ]
+    }
+   ],
+   "extra_detections": [],
+   "redaction": {
+    "missed_sensitive": 0,
+    "must_keep_preserved": "1/1"
+   },
+   "reassessed_risk": "LOW",
+   "reassessed_not_higher": true,
+   "chunks": 1
+  }
+ ]
+}

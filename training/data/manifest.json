@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-12-06T23:45:00.216009+00:00",
+  "script": "training/prepare_data.py",
+  "upstream": {
+    "repository": "https://github.com/RushitSoni/Privacy-Risk-Classification-using-LLM-as-a-Judge",
+    "commit": "dd6a999dd3471aeb6b3ebaed012779a5a0e79b66"
+  },
+  "seed": 42,
+  "inputs_sha256": {
+    "stage1_outputs/nemotron_selected_samples.csv": "91e0949d93464dc0a83ddad66d1921d4b6e133ebb29544d9efb681a7994a3e79",
+    "stage1_outputs/stage1_gptoss120b_nemotron.csv": "bf6c5a93691e3c5540398dc19623d3011093fd8aafa38d714cf73e60bbf3503e",
+    "stage1_outputs/stage1_mistral_nemotron_final.csv": "4a5c1c3a31a59ae6bfe0c7db08d188894c981b5eb153ca89ce75e44d6f78fa50",
+    "stage1_outputs/enron_selected_samples.csv": "28f1051bb4599df0e0a85819c46dcfc3e4d130e0c54a115ce6af03c5ff463387",
+    "stage1_outputs/stage1_gptoss120b_enron.csv": "dd81ac74fe99cb27679956448a68f2024dd472e46b6d170a5888d716bb0bb8e6",
+    "stage1_outputs/stage1_mistral_enron_final.csv": "3097c27030f6b143aa48c20880de56d13963e0e689ec747e9d085f81c0ac9b7e",
+    "stage1_outputs/wnut17_selected_samples.csv": "570f49d9a624b7f2732b98866f600d4ea66e4c8b43ff00723ef3b5eb0bb0b317",
+    "stage1_outputs/stage1_gptoss120b_wnut17.csv": "54ccdeacfca3b39c88859ae689ca5e48c3df0fbf32071caf28e54653d620a062",
+    "stage1_outputs/stage1_mistral_wnut17_final.csv": "ad65662dd1bab38c88ec33239eeb4118cc7c528bbb75954c98cfabe06569d498",
+    "survey_aggregated.csv": "0c41be0654e95d7cf2eb01465b9a5ea493bbbaaa969dbf7c391620569d8b3c97",
+    "survey_distribution.csv": "d6feb8ee9f38848a21fbd499997c00083c2251d98398d12fa343a7979e545264",
+    "survey_inference_results_final.csv": "f9d3e48d69bb38027c5b96167a844eb952c2c3ffb8a3c502bd37e2030e7f1af7",
+    "survey_aggregated_with_labels_gptoss120b_edited.csv": "66b85b56bde2949e28e844af107069fad90ef5b8157b6ef9d9b06fb2425bd434",
+    "survey_aggregated_with_labels_edited.csv": "b143bfef9fc8663cc03e5a10d9f9683adfd88da300e803ddafef3a699dcb43ca",
+    "survey_inference_results_gptoss120b (1).csv": "334a91e6c38323a205b676fc5629c3fdf8f07576650476a2c9c3f9b8edb30adb"
+  },
+  "outputs_sha256": {
+    "training/data/train_pool.csv": "c104858103b5b38ceccbc5fa0c1182a01c50f19b30074260f6ddc3fec52be754",
+    "training/data/human_eval.csv": "b1c682e7a71a2fb769742eff093b8d769d9dbd8600996b82d35dd2441577355f"
+  },
+  "alignment": {
+    "nemotron": {
+      "selected": 4500,
+      "gptoss_rows": 4500,
+      "gptoss_matched": 4500,
+      "mistral_rows": 3560,
+      "mistral_matched": 3560
+    },
+    "enron": {
+      "selected": 4000,
+      "gptoss_rows": 4000,
+      "gptoss_matched": 4000,
+      "mistral_rows": 3284,
+      "mistral_matched": 3284
+    },
+    "wnut17": {
+      "selected": 1500,
+      "gptoss_rows": 1500,
+      "gptoss_matched": 1500,
+      "mistral_rows": 1498,
+      "mistral_matched": 1498
+    }
+  },
+  "raw_teacher_label_counts": {
+    "gptoss": {
+      "HIGH": 4212,
+      "LOW": 3017,
+      "MEDIUM": 2688,
+      "UNKNOWN": 83
+    },
+    "mistral": {
+      "LOW": 3959,
+      "MEDIUM": 3723,
+      "NaN": 1658,
+      "HIGH": 660
+    }
+  },
+  "valid_labels": {
+    "gptoss": 9917,
+    "mistral": 8342
+  },
+  "label_counts_all": {
+    "gptoss": {
+      "nemotron": {
+        "LOW": 285,
+        "MEDIUM": 1167,
+        "HIGH": 3024
+      },
+      "enron": {
+        "LOW": 1383,
+        "MEDIUM": 1449,
+        "HIGH": 1112
+      },
+      "wnut17": {
+        "LOW": 1349,
+        "MEDIUM": 72,
+        "HIGH": 76
+      },
+      "total": {
+        "LOW": 3017,
+        "MEDIUM": 2688,
+        "HIGH": 4212
+      },
+      "n": 9917
+    },
+    "mistral": {
+      "nemotron": {
+        "LOW": 1092,
+        "MEDIUM": 2116,
+        "HIGH": 352
+      },
+      "enron": {
+        "LOW": 1954,
+        "MEDIUM": 1023,
+        "HIGH": 307
+      },
+      "wnut17": {
+        "LOW": 913,
+        "MEDIUM": 584,
+        "HIGH": 1
+      },
+      "total": {
+        "LOW": 3959,
+        "MEDIUM": 3723,
+        "HIGH": 660
+      },
+      "n": 8342
+    }
+  },
+  "label_counts_by_split": {
+    "train": {
+      "gptoss": {
+        "nemotron": {
+          "LOW": 244,
+          "MEDIUM": 1001,
+          "HIGH": 2592
+        },
+        "enron": {
+          "LOW": 1186,
+          "MEDIUM": 1242,
+          "HIGH": 952
+        },
+        "wnut17": {
+          "LOW": 1157,
+          "MEDIUM": 61,
+          "HIGH": 65
+        },
+        "total": {
+          "LOW": 2587,
+          "MEDIUM": 2304,
+          "HIGH": 3609
+        },
+        "n": 8500
+      },
+      "mistral": {
+        "nemotron": {
+          "LOW": 935,
+          "MEDIUM": 1803,
+          "HIGH": 307
+        },
+        "enron": {
+          "LOW": 1680,
+          "MEDIUM": 860,
+          "HIGH": 267
+        },
+        "wnut17": {
+          "LOW": 774,
+          "MEDIUM": 509,
+          "HIGH": 0
+        },
+        "total": {
+          "LOW": 3389,
+          "MEDIUM": 3172,
+          "HIGH": 574
+        },
+        "n": 7135
+      }
+    },
+    "val": {
+      "gptoss": {
+        "nemotron": {
+          "LOW": 41,
+          "MEDIUM": 166,
+          "HIGH": 432
+        },
+        "enron": {
+          "LOW": 197,
+          "MEDIUM": 207,
+          "HIGH": 159
+        },
+        "wnut17": {
+          "LOW": 192,
+          "MEDIUM": 11,
+          "HIGH": 11
+        },
+        "total": {
+          "LOW": 430,
+          "MEDIUM": 384,
+          "HIGH": 602
+        },
+        "n": 1416
+      },
+      "mistral": {
+        "nemotron": {
+          "LOW": 157,
+          "MEDIUM": 313,
+          "HIGH": 45
+        },
+        "enron": {
+          "LOW": 274,
+          "MEDIUM": 162,
+          "HIGH": 40
+        },
+        "wnut17": {
+          "LOW": 139,
+          "MEDIUM": 75,
+          "HIGH": 1
+        },
+        "total": {
+          "LOW": 570,
+          "MEDIUM": 550,
+          "HIGH": 86
+        },
+        "n": 1206
+      }
+    },
+    "excluded": {
+      "gptoss": {
+        "nemotron": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 0
+        },
+        "enron": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 1
+        },
+        "wnut17": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 0
+        },
+        "total": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 1
+        },
+        "n": 1
+      },
+      "mistral": {
+        "nemotron": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 0
+        },
+        "enron": {
+          "LOW": 0,
+          "MEDIUM": 1,
+          "HIGH": 0
+        },
+        "wnut17": {
+          "LOW": 0,
+          "MEDIUM": 0,
+          "HIGH": 0
+        },
+        "total": {
+          "LOW": 0,
+          "MEDIUM": 1,
+          "HIGH": 0
+        },
+        "n": 1
+      }
+    }
+  },
+  "tagged_samples": 4500,
+  "tagged_by_source": {
+    "enron": 0,
+    "nemotron": 4500,
+    "wnut17": 0
+  },
+  "duplicates": {
+    "groups_with_multiple_members": 29,
+    "rows_in_multi_groups": 131,
+    "grouping_keys": [
+      "normalized untagged text",
+      "normalized untagged text with digit runs collapsed"
+    ]
+  },
+  "survey_contamination": {
+    "excluded_rows": 1,
+    "details": {
+      "enron_02493": [
+        {
+          "survey_text_id": 49,
+          "reason": "containment"
+        }
+      ]
+    },
+    "checks": [
+      "exact normalized match",
+      "containment (>=60 chars)",
+      "token Jaccard >= 0.8"
+    ]
+  },
+  "excluded_files": {
+    "stage1_gptoss120b_dataset4.csv": "196 survey texts labelled by GPT-OSS (teacher evaluation) - never used for training",
+    "stage1_outputs/stage1_mistral_survey_final.csv": "247 survey texts labelled by Mistral - never used for training",
+    "stage1_outputs/dataset4_selected_samples.csv": "survey subset - never used for training",
+    "stage1_outputs/survey_selected_samples.csv": "survey texts - never used for training"
+  },
+  "teacher_agreement_shared_subset": {
+    "n": 8275,
+    "agreement_rate": 0.3451359516616314,
+    "crosstab_rows_gptoss_cols_mistral": [
+      [
+        1584,
+        998,
+        123
+      ],
+      [
+        1048,
+        951,
+        210
+      ],
+      [
+        1295,
+        1745,
+        321
+      ]
+    ],
+    "labels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ]
+  },
+  "split_protocol": "StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42); fold 0 = validation. Strata = source x GPT-OSS label. Groups = union of duplicate/near-duplicate keys, so tagged/untagged variants and duplicates never cross splits. The same split is used for both students.",
+  "human_eval": {
+    "n": 250,
+    "label_counts": {
+      "LOW": 149,
+      "MEDIUM": 56,
+      "HIGH": 45
+    },
+    "mean_mapping_counts": {
+      "LOW": 96,
+      "MEDIUM": 81,
+      "HIGH": 73
+    },
+    "ties": 12,
+    "tie_policy": "floor(mean of tied modal ratings), then 1-2 LOW / 3 MEDIUM / 4-5 HIGH; reproduces all 250 paper labels",
+    "isolation": "never used for training, model selection, hyperparameters or thresholds"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "mean_probability",
+  "weights": {
+    "gptoss_student": 0.5,
+    "mistral_student": 0.5
+  },
+  "selected_on": "validation split, teacher-consensus rows (n=419), by macro-F1",
+  "candidates": {
+    "mean_probability": {
+      "accuracy": 0.7685,
+      "macro_f1": 0.6731,
+      "weighted_f1": 0.7584,
+      "HIGH_recall": 0.4186,
+      "high_false_negatives": 25
+    },
+    "weighted_gptoss_0.75": {
+      "accuracy": 0.7112,
+      "macro_f1": 0.6065,
+      "weighted_f1": 0.7095,
+      "HIGH_recall": 0.4884,
+      "high_false_negatives": 22
+    },
+    "weighted_gptoss_0.25": {
+      "accuracy": 0.7589,
+      "macro_f1": 0.668,
+      "weighted_f1": 0.7482,
+      "HIGH_recall": 0.4186,
+      "high_false_negatives": 25
+    },
+    "prefer_gptoss": {
+      "accuracy": 0.5704,
+      "macro_f1": 0.4982,
+      "weighted_f1": 0.5833,
+      "HIGH_recall": 0.6512,
+      "high_false_negatives": 15
+    },
+    "prefer_mistral": {
+      "accuracy": 0.7303,
+      "macro_f1": 0.6347,
+      "weighted_f1": 0.7204,
+      "HIGH_recall": 0.3721,
+      "high_false_negatives": 27
+    },
+    "max_severity": {
+      "accuracy": 0.5513,
+      "macro_f1": 0.5019,
+      "weighted_f1": 0.5725,
+      "HIGH_recall": 0.7442,
+      "high_false_negatives": 11
+    },
+    "min_severity": {
+      "accuracy": 0.7494,
+      "macro_f1": 0.622,
+      "weighted_f1": 0.728,
+      "HIGH_recall": 0.2791,
+      "high_false_negatives": 31
+    }
+  },
+  "selected_key": "mean_probability",
+  "runs": {
+    "gptoss_student": "gptoss_aug",
+    "mistral_student": "mistral_aug"
+  },
+  "description": "Used only when the two students disagree."
+}

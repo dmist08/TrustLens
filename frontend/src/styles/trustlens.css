@@ -1,0 +1,271 @@
+/* TrustLens customizations layered strictly atop official Tabler CSS */
+
+:root {
+  --tblr-primary: #0054a6;
+  --tblr-primary-rgb: 0, 84, 166;
+  --tblr-body-bg: #f6f8fb;
+  --tblr-card-border-color: #dce1e7;
+}
+
+body {
+  background-color: var(--tblr-body-bg);
+  color: #1d273b;
+  overflow-x: hidden;
+}
+
+/* Desktop flex sidebar + static topbar so layout never floats or overlaps on scroll */
+@media (min-width: 992px) {
+  .tl-page-shell {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+  }
+
+  .tl-sidebar {
+    position: sticky !important;
+    top: 0;
+    height: 100vh;
+    width: 15.5rem;
+    flex-shrink: 0;
+    align-self: flex-start;
+    overflow-y: auto;
+  }
+
+  .tl-sidebar > .container-fluid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 100%;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .tl-sidebar .navbar-collapse {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1 1 auto;
+  }
+
+  .tl-page-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+}
+
+.tl-sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid #dce1e7;
+}
+
+.tl-sidebar .navbar-brand {
+  margin-inline: 0 !important;
+}
+
+.tl-sidebar .nav-link {
+  color: #3b4859;
+  font-weight: 500;
+  border-radius: 4px;
+  margin: 0.125rem 0.5rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.tl-sidebar .nav-link:hover {
+  background-color: #f1f5f9;
+  color: #0054a6;
+}
+
+.tl-sidebar .nav-link.active {
+  background-color: rgba(0, 84, 166, 0.08);
+  color: #0054a6;
+  font-weight: 600;
+}
+
+/* Header bar */
+.tl-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dce1e7;
+  min-height: 3.5rem;
+}
+
+/* Restrained flat research cards */
+.card {
+  box-shadow: 0 1px 2px rgba(29, 39, 59, 0.04);
+  border-color: #dce1e7;
+}
+
+.card-header {
+  background-color: #ffffff;
+  border-bottom-color: #e6eaef;
+}
+
+/* High-contrast semantic risk badges & surfaces (WCAG AA compliant) */
+.tl-badge-low {
+  background-color: #1f7a32 !important;
+  color: #ffffff !important;
+}
+
+.tl-badge-low-lt {
+  background-color: #dcfce7 !important;
+  color: #14532d !important;
+  border: 1px solid #86efac !important;
+}
+
+.tl-badge-medium {
+  background-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+.tl-badge-medium-lt {
+  background-color: #fef3c7 !important;
+  color: #78350f !important;
+  border: 1px solid #f59e0b !important;
+}
+
+.tl-badge-high {
+  background-color: #c92a2a !important;
+  color: #ffffff !important;
+}
+
+.tl-badge-high-lt {
+  background-color: #fee2e2 !important;
+  color: #7f1d1d !important;
+  border: 1px solid #f87171 !important;
+}
+
+.tl-text-amber {
+  color: #b45309 !important;
+}
+
+.tl-dot-amber {
+  background-color: #d97706 !important;
+}
+
+/* Semantic risk banner containers */
+.tl-risk-banner-high {
+  background-color: #fff5f5;
+  border: 1px solid #f2b8b5;
+  border-left: 4px solid #c92a2a;
+}
+
+.tl-risk-banner-medium {
+  background-color: #fffbeb;
+  border: 1px solid #f5d08a;
+  border-left: 4px solid #b45309;
+}
+
+.tl-risk-banner-low {
+  background-color: #f0fdf4;
+  border: 1px solid #a7e3b9;
+  border-left: 4px solid #1f7a32;
+}
+
+.tl-risk-banner-unavailable {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #64748b;
+}
+
+/* Highlighted sensitive text viewer */
+.tl-highlighted-surface {
+  background-color: #fcfdfe;
+  border: 1px solid #dce1e7;
+  border-radius: 4px;
+  padding: 0.875rem 1rem;
+  font-family: var(--tblr-font-monospace);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1d273b;
+}
+
+.tl-hl-high {
+  background-color: rgba(201, 42, 42, 0.14);
+  border-bottom: 2px solid #c92a2a;
+  color: #7a1414;
+  padding: 0.05rem 0.15rem;
+  border-radius: 2px;
+}
+
+.tl-hl-medium {
+  background-color: rgba(217, 119, 6, 0.16);
+  border-bottom: 2px solid #b45309;
+  color: #6b3f00;
+  padding: 0.05rem 0.15rem;
+  border-radius: 2px;
+}
+
+.tl-hl-info {
+  background-color: rgba(0, 84, 166, 0.11);
+  border-bottom: 2px solid #0054a6;
+  color: #0b3666;
+  padding: 0.05rem 0.15rem;
+  border-radius: 2px;
+}
+
+.tl-hl-overlap {
+  outline: 2px dashed #1d273b;
+  outline-offset: 1px;
+  font-weight: 600;
+}
+
+.tl-hl-tag {
+  font-family: var(--tblr-font-sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 2px;
+  background-color: #ffffff;
+  border: 1px solid currentColor;
+  user-select: none;
+}
+
+/* Confusion matrix grid */
+.tl-cm-table th,
+.tl-cm-table td {
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architecture pipeline step connector */
+.tl-arch-step {
+  border: 1px solid #dce1e7;
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 0.875rem;
+  height: 100%;
+}
+
+/* Skip link for keyboard accessibility */
+.tl-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: #0054a6;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.tl-skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Modal backdrop */
+.tl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(29, 39, 59, 0.45);
+  z-index: 1055;
+  overflow-y: auto;
+  padding: 1.5rem 0.75rem;
+}

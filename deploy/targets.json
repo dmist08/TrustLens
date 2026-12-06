@@ -1,0 +1,17 @@
+{
+  "_comment": "Authorised TrustLens hosting workspaces. deploy/modal_app.py refuses any Modal profile not listed here. model_paths are relative to the workspace's trustlens-models volume; both targets must hold byte-identical checkpoints listed in evaluation/deployed_models.json (verified by `modal run deploy/modal_app.py`).",
+  "dkmist08": {
+    "role": "primary",
+    "model_paths": {
+      "gptoss_student": "deploy/gptoss_student",
+      "mistral_student": "deploy/mistral_student"
+    }
+  },
+  "hari-work036": {
+    "role": "backup",
+    "model_paths": {
+      "gptoss_student": "runs/gptoss_aug/model",
+      "mistral_student": "runs/mistral_aug/model"
+    }
+  }
+}

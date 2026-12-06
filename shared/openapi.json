@@ -1,0 +1,1901 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TrustLens API",
+    "description": "Interactive privacy-risk assessment. Offsets are UTF-16 code units, end-exclusive.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_api_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/redact": {
+      "post": {
+        "summary": "Redact Ep",
+        "operationId": "redact_ep_api_redact_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedactResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/compare": {
+      "post": {
+        "summary": "Compare",
+        "operationId": "compare_api_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "summary": "Metrics",
+        "operationId": "metrics_api_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/examples": {
+      "get": {
+        "summary": "Examples",
+        "operationId": "examples_api_examples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamplesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/methodology": {
+      "get": {
+        "summary": "Methodology Ep",
+        "operationId": "methodology_ep_api_methodology_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MethodologyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgreementStatus": {
+        "type": "string",
+        "enum": [
+          "agree",
+          "disagree",
+          "single_model",
+          "no_models"
+        ],
+        "title": "AgreementStatus"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/Audience",
+            "description": "Who the text will be shared with.",
+            "default": "unknown"
+          },
+          "text_type": {
+            "$ref": "#/components/schemas/TextType",
+            "description": "Kind of text.",
+            "default": "general"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose",
+            "description": "Why the text is being shared/processed.",
+            "default": "unknown"
+          },
+          "data_origin": {
+            "$ref": "#/components/schemas/DataOrigin",
+            "description": "Whether the data is synthetic or about real people.",
+            "default": "unknown"
+          },
+          "context_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Note",
+            "description": "Optional short free-text note. Treated as untrusted data; used only for display and keyword cues."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Text",
+            "description": "Text to assess (untrusted)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ],
+            "title": "Status",
+            "description": "partial = at least one model unavailable/errored."
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "final_risk": {
+            "$ref": "#/components/schemas/RiskLabel"
+          },
+          "models": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelResult"
+            },
+            "type": "object",
+            "title": "Models",
+            "description": "Keys: gptoss_student, mistral_student"
+          },
+          "model_agreement": {
+            "$ref": "#/components/schemas/ModelAgreement"
+          },
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/Entity"
+            },
+            "type": "array",
+            "title": "Entities"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/Factor"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "decision_source": {
+            "$ref": "#/components/schemas/DecisionSource"
+          },
+          "triggered_rules": {
+            "items": {
+              "$ref": "#/components/schemas/TriggeredRule"
+            },
+            "type": "array",
+            "title": "Triggered Rules"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "redacted_text": {
+            "type": "string",
+            "title": "Redacted Text",
+            "description": "Default redaction of all redactable entities (placeholder style). Editable."
+          },
+          "review_required": {
+            "type": "boolean",
+            "title": "Review Required"
+          },
+          "review_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Reasons",
+            "default": []
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Warning_"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Model Versions"
+          },
+          "latency_ms": {
+            "$ref": "#/components/schemas/LatencyBreakdown"
+          },
+          "input_stats": {
+            "$ref": "#/components/schemas/InputStats"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AssessmentContext"
+          },
+          "offset_encoding": {
+            "type": "string",
+            "const": "utf-16",
+            "title": "Offset Encoding",
+            "default": "utf-16"
+          },
+          "mock": {
+            "type": "boolean",
+            "title": "Mock",
+            "description": "True only in development mock mode. Never true in deployment.",
+            "default": false
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "request_id",
+          "final_risk",
+          "models",
+          "model_agreement",
+          "entities",
+          "factors",
+          "decision_source",
+          "triggered_rules",
+          "explanation",
+          "recommendations",
+          "redacted_text",
+          "review_required",
+          "warnings",
+          "model_versions",
+          "latency_ms",
+          "input_stats",
+          "context",
+          "disclaimer"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "AppliedRedaction": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "placeholder": {
+            "type": "string",
+            "title": "Placeholder"
+          },
+          "original_start": {
+            "type": "integer",
+            "title": "Original Start"
+          },
+          "original_end": {
+            "type": "integer",
+            "title": "Original End"
+          },
+          "redacted_start": {
+            "type": "integer",
+            "title": "Redacted Start"
+          },
+          "redacted_end": {
+            "type": "integer",
+            "title": "Redacted End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_id",
+          "type",
+          "placeholder",
+          "original_start",
+          "original_end",
+          "redacted_start",
+          "redacted_end"
+        ],
+        "title": "AppliedRedaction"
+      },
+      "AssessmentContext": {
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/Audience",
+            "description": "Who the text will be shared with.",
+            "default": "unknown"
+          },
+          "text_type": {
+            "$ref": "#/components/schemas/TextType",
+            "description": "Kind of text.",
+            "default": "general"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose",
+            "description": "Why the text is being shared/processed.",
+            "default": "unknown"
+          },
+          "data_origin": {
+            "$ref": "#/components/schemas/DataOrigin",
+            "description": "Whether the data is synthetic or about real people.",
+            "default": "unknown"
+          },
+          "context_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Note",
+            "description": "Optional short free-text note. Treated as untrusted data; used only for display and keyword cues."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AssessmentContext"
+      },
+      "Audience": {
+        "type": "string",
+        "enum": [
+          "private",
+          "internal_team",
+          "organization",
+          "public",
+          "unknown"
+        ],
+        "title": "Audience"
+      },
+      "ClassScores": {
+        "properties": {
+          "LOW": {
+            "type": "number",
+            "title": "Low"
+          },
+          "MEDIUM": {
+            "type": "number",
+            "title": "Medium"
+          },
+          "HIGH": {
+            "type": "number",
+            "title": "High"
+          }
+        },
+        "type": "object",
+        "required": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ],
+        "title": "ClassScores"
+      },
+      "CompareRequest": {
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/Audience",
+            "description": "Who the text will be shared with.",
+            "default": "unknown"
+          },
+          "text_type": {
+            "$ref": "#/components/schemas/TextType",
+            "description": "Kind of text.",
+            "default": "general"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose",
+            "description": "Why the text is being shared/processed.",
+            "default": "unknown"
+          },
+          "data_origin": {
+            "$ref": "#/components/schemas/DataOrigin",
+            "description": "Whether the data is synthetic or about real people.",
+            "default": "unknown"
+          },
+          "context_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Note",
+            "description": "Optional short free-text note. Treated as untrusted data; used only for display and keyword cues."
+          },
+          "original_text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Original Text"
+          },
+          "edited_text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Edited Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "original_text",
+          "edited_text"
+        ],
+        "title": "CompareRequest"
+      },
+      "CompareResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "original": {
+            "$ref": "#/components/schemas/AnalyzeResponse"
+          },
+          "edited": {
+            "$ref": "#/components/schemas/AnalyzeResponse"
+          },
+          "delta": {
+            "$ref": "#/components/schemas/RiskDelta"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "original",
+          "edited",
+          "delta",
+          "disclaimer"
+        ],
+        "title": "CompareResponse"
+      },
+      "DataOrigin": {
+        "type": "string",
+        "enum": [
+          "synthetic",
+          "real",
+          "unknown"
+        ],
+        "title": "DataOrigin"
+      },
+      "DecisionSource": {
+        "type": "string",
+        "enum": [
+          "models_agree",
+          "disagreement_policy",
+          "single_model",
+          "protective_rule",
+          "rules_only"
+        ],
+        "title": "DecisionSource"
+      },
+      "DemoExample": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AssessmentContext"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "expected_behavior": {
+            "type": "string",
+            "title": "Expected Behavior",
+            "description": "Test hypothesis, NOT a hard-coded result."
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "text",
+          "context",
+          "description",
+          "expected_behavior"
+        ],
+        "title": "DemoExample"
+      },
+      "Entity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Stable ID; deterministic for the same text."
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Fine-grained type, e.g. EMAIL_ADDRESS, IN_PAN, PASSWORD."
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Group: identity | contact | location | government_id | financial | health | credential | digital_id | employment | education | demographic | other"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Human-readable type name."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start",
+            "description": "UTF-16 start offset (inclusive)."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "End",
+            "description": "UTF-16 end offset (exclusive)."
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "Detector: presidio | spacy_ner | pattern | checksum | tag_markup | context"
+          },
+          "detector_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Detector Score",
+            "description": "Detector heuristic score (not calibrated)."
+          },
+          "status": {
+            "$ref": "#/components/schemas/EntityStatus"
+          },
+          "sensitivity": {
+            "$ref": "#/components/schemas/Sensitivity"
+          },
+          "redactable": {
+            "type": "boolean",
+            "title": "Redactable"
+          },
+          "placeholder": {
+            "type": "string",
+            "title": "Placeholder",
+            "description": "Placeholder used by default redaction, e.g. [EMAIL_1]."
+          },
+          "validation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation",
+            "description": "e.g. luhn_valid, verhoeff_valid, context_keyword"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "category",
+          "label",
+          "start",
+          "end",
+          "source",
+          "detector_score",
+          "status",
+          "sensitivity",
+          "redactable",
+          "placeholder"
+        ],
+        "title": "Entity"
+      },
+      "EntityStatus": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "uncertain",
+          "masked",
+          "reference"
+        ],
+        "title": "EntityStatus"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "validation_error | text_too_long | unknown_entity_ids | rate_limited | timeout | models_unavailable | not_found | internal_error"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details",
+            "default": []
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "ExamplesResponse": {
+        "properties": {
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/DemoExample"
+            },
+            "type": "array",
+            "title": "Examples"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "examples",
+          "note"
+        ],
+        "title": "ExamplesResponse"
+      },
+      "Explanation": {
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "model_note": {
+            "type": "string",
+            "title": "Model Note",
+            "description": "States that DistilBERT outputs are statistical and not rule-based reasoning."
+          },
+          "rule_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Note",
+            "description": "Why a protective rule adjusted the model result, if it did."
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "summary",
+          "model_note",
+          "points"
+        ],
+        "title": "Explanation"
+      },
+      "ExplanationPoint": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "model",
+              "disagreement",
+              "entity",
+              "context",
+              "rule",
+              "limitation"
+            ],
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "ExplanationPoint"
+      },
+      "Factor": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "identifiability",
+              "quantity",
+              "sensitivity",
+              "context_of_use",
+              "obligation",
+              "access_location"
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "$ref": "#/components/schemas/FactorLevel"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "rule_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rule Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level",
+          "evidence"
+        ],
+        "title": "Factor"
+      },
+      "FactorLevel": {
+        "type": "string",
+        "enum": [
+          "low",
+          "moderate",
+          "high",
+          "unknown"
+        ],
+        "title": "FactorLevel"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "models": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelHealth"
+            },
+            "type": "object",
+            "title": "Models"
+          },
+          "pii_detector": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Pii Detector"
+          },
+          "mock_mode": {
+            "type": "boolean",
+            "title": "Mock Mode"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "limits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Limits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "models",
+          "pii_detector",
+          "mock_mode",
+          "api_version",
+          "limits"
+        ],
+        "title": "HealthResponse"
+      },
+      "InputStats": {
+        "properties": {
+          "characters": {
+            "type": "integer",
+            "title": "Characters"
+          },
+          "utf16_length": {
+            "type": "integer",
+            "title": "Utf16 Length"
+          },
+          "model_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Tokens"
+          },
+          "chunks": {
+            "type": "integer",
+            "title": "Chunks",
+            "default": 0
+          },
+          "tagged_markup_detected": {
+            "type": "boolean",
+            "title": "Tagged Markup Detected",
+            "default": false
+          },
+          "likely_english": {
+            "type": "boolean",
+            "title": "Likely English",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "characters",
+          "utf16_length"
+        ],
+        "title": "InputStats"
+      },
+      "LatencyBreakdown": {
+        "properties": {
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "models": {
+            "type": "number",
+            "title": "Models"
+          },
+          "pii": {
+            "type": "number",
+            "title": "Pii"
+          },
+          "rules": {
+            "type": "number",
+            "title": "Rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "models",
+          "pii",
+          "rules"
+        ],
+        "title": "LatencyBreakdown"
+      },
+      "MethodologyResponse": {
+        "properties": {
+          "pipeline": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Pipeline"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Labels"
+          },
+          "nist_factors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Nist Factors"
+          },
+          "rules": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "decision_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Decision Policy"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "privacy": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Privacy"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "pipeline",
+          "labels",
+          "nist_factors",
+          "rules",
+          "decision_policy",
+          "limitations",
+          "privacy"
+        ],
+        "title": "MethodologyResponse"
+      },
+      "MetricsResponse": {
+        "properties": {
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "sections": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sections"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "sections"
+        ],
+        "title": "MetricsResponse",
+        "description": "Free-form but sectioned. Every block carries `provenance`:\nhistorical_paper | historical_recomputed | measured | synthetic_functional | incomplete."
+      },
+      "ModelAgreement": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/AgreementStatus"
+          },
+          "labels": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RiskLabel"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Labels"
+          },
+          "combined_label": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskLabel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Model-only combined label before protective rules."
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "labels",
+          "description"
+        ],
+        "title": "ModelAgreement"
+      },
+      "ModelHealth": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "loaded",
+              "not_loaded",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "teacher": {
+            "type": "string",
+            "title": "Teacher"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "teacher"
+        ],
+        "title": "ModelHealth"
+      },
+      "ModelResult": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "description": "gptoss_student | mistral_student"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "teacher": {
+            "type": "string",
+            "title": "Teacher",
+            "description": "Teacher LLM whose labels trained this student."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ModelStatus"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskLabel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Predicted label; null when status != available."
+          },
+          "scores": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClassScores"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Softmax probabilities. UNCALIBRATED - not a trust/confidence percentage."
+          },
+          "scores_calibrated": {
+            "type": "boolean",
+            "title": "Scores Calibrated",
+            "default": false
+          },
+          "chunks_evaluated": {
+            "type": "integer",
+            "title": "Chunks Evaluated",
+            "default": 0
+          },
+          "chunk_aggregation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Aggregation"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "display_name",
+          "teacher",
+          "status"
+        ],
+        "title": "ModelResult"
+      },
+      "ModelStatus": {
+        "type": "string",
+        "enum": [
+          "available",
+          "unavailable",
+          "error"
+        ],
+        "title": "ModelStatus"
+      },
+      "Purpose": {
+        "type": "string",
+        "enum": [
+          "review",
+          "ai_processing",
+          "publication",
+          "other",
+          "unknown"
+        ],
+        "title": "Purpose"
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Priority"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "entity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entity Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "priority",
+          "text"
+        ],
+        "title": "Recommendation"
+      },
+      "RedactRequest": {
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/Audience",
+            "description": "Who the text will be shared with.",
+            "default": "unknown"
+          },
+          "text_type": {
+            "$ref": "#/components/schemas/TextType",
+            "description": "Kind of text.",
+            "default": "general"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose",
+            "description": "Why the text is being shared/processed.",
+            "default": "unknown"
+          },
+          "data_origin": {
+            "$ref": "#/components/schemas/DataOrigin",
+            "description": "Whether the data is synthetic or about real people.",
+            "default": "unknown"
+          },
+          "context_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Note",
+            "description": "Optional short free-text note. Treated as untrusted data; used only for display and keyword cues."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "entity_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Ids",
+            "description": "Entity IDs from a previous /api/analyze of the SAME text. null = all redactable entities."
+          },
+          "style": {
+            "$ref": "#/components/schemas/RedactionStyle",
+            "default": "placeholder"
+          },
+          "reassess": {
+            "type": "boolean",
+            "title": "Reassess",
+            "description": "If true, also return a full assessment of the redacted text.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "RedactRequest"
+      },
+      "RedactResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "redacted_text": {
+            "type": "string",
+            "title": "Redacted Text"
+          },
+          "applied": {
+            "items": {
+              "$ref": "#/components/schemas/AppliedRedaction"
+            },
+            "type": "array",
+            "title": "Applied"
+          },
+          "skipped_entity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skipped Entity Ids",
+            "description": "Non-redactable entities that were requested (e.g. references).",
+            "default": []
+          },
+          "reassessment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyzeResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Warning_"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          },
+          "offset_encoding": {
+            "type": "string",
+            "const": "utf-16",
+            "title": "Offset Encoding",
+            "default": "utf-16"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "redacted_text",
+          "applied",
+          "disclaimer"
+        ],
+        "title": "RedactResponse"
+      },
+      "RedactionStyle": {
+        "type": "string",
+        "enum": [
+          "placeholder",
+          "category",
+          "mask"
+        ],
+        "title": "RedactionStyle"
+      },
+      "RiskDelta": {
+        "properties": {
+          "original_risk": {
+            "$ref": "#/components/schemas/RiskLabel"
+          },
+          "edited_risk": {
+            "$ref": "#/components/schemas/RiskLabel"
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "decreased",
+              "unchanged",
+              "increased"
+            ],
+            "title": "Change"
+          },
+          "original_entity_count": {
+            "type": "integer",
+            "title": "Original Entity Count"
+          },
+          "edited_entity_count": {
+            "type": "integer",
+            "title": "Edited Entity Count"
+          },
+          "remaining_high_sensitivity": {
+            "type": "integer",
+            "title": "Remaining High Sensitivity"
+          },
+          "same_model_versions": {
+            "type": "boolean",
+            "title": "Same Model Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_risk",
+          "edited_risk",
+          "change",
+          "original_entity_count",
+          "edited_entity_count",
+          "remaining_high_sensitivity",
+          "same_model_versions"
+        ],
+        "title": "RiskDelta"
+      },
+      "RiskLabel": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ],
+        "title": "RiskLabel"
+      },
+      "Sensitivity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "moderate",
+          "high"
+        ],
+        "title": "Sensitivity"
+      },
+      "TextType": {
+        "type": "string",
+        "enum": [
+          "general",
+          "email",
+          "social",
+          "medical",
+          "financial",
+          "other"
+        ],
+        "title": "TextType"
+      },
+      "TriggeredRule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "floor_high",
+              "floor_medium",
+              "raise_one",
+              "review",
+              "note"
+            ],
+            "title": "Effect"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "entity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entity Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "effect",
+          "description"
+        ],
+        "title": "TriggeredRule"
+      },
+      "Warning_": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Warning_"
+      }
+    }
+  }
+}

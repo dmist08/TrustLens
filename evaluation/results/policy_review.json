@@ -1,0 +1,759 @@
+{
+  "generated_at": "2026-12-06T23:57:51.343813+00:00",
+  "provenance": "measured",
+  "protocol_file": "evaluation/POLICY_PROTOCOL.md",
+  "protocol_sha256": "5cc4840defad2448797d7857744b4d91b09732fb4466d447cd575d715eb5d12b",
+  "runs": {
+    "gptoss_student": "gptoss_aug",
+    "mistral_student": "mistral_aug"
+  },
+  "context": {
+    "audience": "unknown",
+    "text_type": "general",
+    "purpose": "unknown",
+    "data_origin": "unknown",
+    "context_note": null
+  },
+  "view": "untagged",
+  "candidates": {
+    "C0_mean_probability": {
+      "model_policy": "mean_probability",
+      "evidence_safeguard": false,
+      "selectable": true
+    },
+    "C1_prefer_mistral": {
+      "model_policy": "prefer_mistral",
+      "evidence_safeguard": false,
+      "selectable": true
+    },
+    "C2_mean_probability+evidence": {
+      "model_policy": "mean_probability",
+      "evidence_safeguard": true,
+      "selectable": true
+    },
+    "C3_prefer_mistral+evidence": {
+      "model_policy": "prefer_mistral",
+      "evidence_safeguard": true,
+      "selectable": true
+    },
+    "C4_max_severity(reference)": {
+      "model_policy": "max_severity",
+      "evidence_safeguard": false,
+      "selectable": false
+    },
+    "C5_rules_only(reference)": {
+      "model_policy": null,
+      "evidence_safeguard": false,
+      "selectable": false
+    }
+  },
+  "evidence_safeguard_definition": "if either student predicts HIGH and R-ID-LINK or R-MULTI-ID fired, raise to HIGH",
+  "validation": {
+    "primary_teacher_consensus": {
+      "n": 419,
+      "systems": {
+        "C0_mean_probability": {
+          "n": 419,
+          "accuracy": 0.7088,
+          "macro_f1": 0.6034,
+          "weighted_f1": 0.7131,
+          "HIGH_precision": 0.2985,
+          "HIGH_recall": 0.4651,
+          "HIGH_f1": 0.3636,
+          "HIGH_false_negatives": 23,
+          "HIGH_false_positives": 47,
+          "HIGH_predicted_LOW": 8,
+          "pred_distribution": {
+            "LOW": 237,
+            "MEDIUM": 115,
+            "HIGH": 67
+          }
+        },
+        "C1_prefer_mistral": {
+          "n": 419,
+          "accuracy": 0.673,
+          "macro_f1": 0.576,
+          "weighted_f1": 0.6807,
+          "HIGH_precision": 0.2879,
+          "HIGH_recall": 0.4419,
+          "HIGH_f1": 0.3486,
+          "HIGH_false_negatives": 24,
+          "HIGH_false_positives": 47,
+          "HIGH_predicted_LOW": 9,
+          "pred_distribution": {
+            "LOW": 224,
+            "MEDIUM": 129,
+            "HIGH": 66
+          },
+          "paired_vs_C0": {
+            "macro_f1_diff_ci95": [
+              -0.0472,
+              -0.0066
+            ],
+            "HIGH_f1_diff_ci95": [
+              -0.0509,
+              0.0088
+            ],
+            "resamples": 1000
+          }
+        },
+        "C2_mean_probability+evidence": {
+          "n": 419,
+          "accuracy": 0.6802,
+          "macro_f1": 0.5787,
+          "weighted_f1": 0.6849,
+          "HIGH_precision": 0.2747,
+          "HIGH_recall": 0.5814,
+          "HIGH_f1": 0.3731,
+          "HIGH_false_negatives": 18,
+          "HIGH_false_positives": 66,
+          "HIGH_predicted_LOW": 8,
+          "pred_distribution": {
+            "LOW": 237,
+            "MEDIUM": 91,
+            "HIGH": 91
+          },
+          "paired_vs_C0": {
+            "macro_f1_diff_ci95": [
+              -0.0555,
+              0.0064
+            ],
+            "HIGH_f1_diff_ci95": [
+              -0.0477,
+              0.0734
+            ],
+            "resamples": 1000
+          }
+        },
+        "C3_prefer_mistral+evidence": {
+          "n": 419,
+          "accuracy": 0.6468,
+          "macro_f1": 0.557,
+          "weighted_f1": 0.6561,
+          "HIGH_precision": 0.2688,
+          "HIGH_recall": 0.5814,
+          "HIGH_f1": 0.3676,
+          "HIGH_false_negatives": 18,
+          "HIGH_false_positives": 68,
+          "HIGH_predicted_LOW": 9,
+          "pred_distribution": {
+            "LOW": 224,
+            "MEDIUM": 102,
+            "HIGH": 93
+          },
+          "paired_vs_C0": {
+            "macro_f1_diff_ci95": [
+              -0.0818,
+              -0.0122
+            ],
+            "HIGH_f1_diff_ci95": [
+              -0.0544,
+              0.068
+            ],
+            "resamples": 1000
+          }
+        },
+        "C4_max_severity(reference)": {
+          "n": 419,
+          "accuracy": 0.5585,
+          "macro_f1": 0.5137,
+          "weighted_f1": 0.5856,
+          "HIGH_precision": 0.2712,
+          "HIGH_recall": 0.7442,
+          "HIGH_f1": 0.3975,
+          "HIGH_false_negatives": 11,
+          "HIGH_false_positives": 86,
+          "HIGH_predicted_LOW": 5,
+          "pred_distribution": {
+            "LOW": 162,
+            "MEDIUM": 139,
+            "HIGH": 118
+          },
+          "paired_vs_C0": {
+            "macro_f1_diff_ci95": [
+              -0.1401,
+              -0.042
+            ],
+            "HIGH_f1_diff_ci95": [
+              -0.0486,
+              0.1183
+            ],
+            "resamples": 1000
+          }
+        },
+        "C5_rules_only(reference)": {
+          "n": 419,
+          "accuracy": 0.6563,
+          "macro_f1": 0.5142,
+          "weighted_f1": 0.6329,
+          "HIGH_precision": 0.25,
+          "HIGH_recall": 0.3023,
+          "HIGH_f1": 0.2737,
+          "HIGH_false_negatives": 30,
+          "HIGH_false_positives": 39,
+          "HIGH_predicted_LOW": 20,
+          "pred_distribution": {
+            "LOW": 290,
+            "MEDIUM": 77,
+            "HIGH": 52
+          },
+          "paired_vs_C0": {
+            "macro_f1_diff_ci95": [
+              -0.1332,
+              -0.0505
+            ],
+            "HIGH_f1_diff_ci95": [
+              -0.1755,
+              -0.013
+            ],
+            "resamples": 1000
+          }
+        }
+      },
+      "students_alone": {
+        "gptoss_student": {
+          "n": 419,
+          "accuracy": 0.5704,
+          "macro_f1": 0.4982,
+          "weighted_f1": 0.5833,
+          "HIGH_precision": 0.2569,
+          "HIGH_recall": 0.6512,
+          "HIGH_f1": 0.3684,
+          "HIGH_false_negatives": 15,
+          "HIGH_false_positives": 81,
+          "HIGH_predicted_LOW": 9,
+          "pred_distribution": {
+            "LOW": 202,
+            "MEDIUM": 108,
+            "HIGH": 109
+          }
+        },
+        "mistral_student": {
+          "n": 419,
+          "accuracy": 0.7303,
+          "macro_f1": 0.6347,
+          "weighted_f1": 0.7204,
+          "HIGH_precision": 0.5333,
+          "HIGH_recall": 0.3721,
+          "HIGH_f1": 0.4384,
+          "HIGH_false_negatives": 27,
+          "HIGH_false_positives": 14,
+          "HIGH_predicted_LOW": 12,
+          "pred_distribution": {
+            "LOW": 262,
+            "MEDIUM": 127,
+            "HIGH": 30
+          }
+        }
+      }
+    },
+    "robustness_gptoss_teacher_labels": {
+      "n": 1195,
+      "systems": {
+        "C0_mean_probability": {
+          "n": 1195,
+          "accuracy": 0.4787,
+          "macro_f1": 0.4639,
+          "weighted_f1": 0.4666,
+          "HIGH_precision": 0.5985,
+          "HIGH_recall": 0.3263,
+          "HIGH_f1": 0.4223,
+          "HIGH_false_negatives": 320,
+          "HIGH_false_positives": 104,
+          "HIGH_predicted_LOW": 125,
+          "pred_distribution": {
+            "LOW": 550,
+            "MEDIUM": 386,
+            "HIGH": 259
+          }
+        },
+        "C1_prefer_mistral": {
+          "n": 1195,
+          "accuracy": 0.4418,
+          "macro_f1": 0.4343,
+          "weighted_f1": 0.4375,
+          "HIGH_precision": 0.5984,
+          "HIGH_recall": 0.3137,
+          "HIGH_f1": 0.4116,
+          "HIGH_false_negatives": 326,
+          "HIGH_false_positives": 100,
+          "HIGH_predicted_LOW": 130,
+          "pred_distribution": {
+            "LOW": 513,
+            "MEDIUM": 433,
+            "HIGH": 249
+          }
+        },
+        "C2_mean_probability+evidence": {
+          "n": 1195,
+          "accuracy": 0.5146,
+          "macro_f1": 0.491,
+          "weighted_f1": 0.5032,
+          "HIGH_precision": 0.6162,
+          "HIGH_recall": 0.48,
+          "HIGH_f1": 0.5396,
+          "HIGH_false_negatives": 247,
+          "HIGH_false_positives": 142,
+          "HIGH_predicted_LOW": 125,
+          "pred_distribution": {
+            "LOW": 550,
+            "MEDIUM": 275,
+            "HIGH": 370
+          }
+        },
+        "C3_prefer_mistral+evidence": {
+          "n": 1195,
+          "accuracy": 0.4787,
+          "macro_f1": 0.4625,
+          "weighted_f1": 0.4756,
+          "HIGH_precision": 0.6131,
+          "HIGH_recall": 0.4737,
+          "HIGH_f1": 0.5344,
+          "HIGH_false_negatives": 250,
+          "HIGH_false_positives": 142,
+          "HIGH_predicted_LOW": 130,
+          "pred_distribution": {
+            "LOW": 513,
+            "MEDIUM": 315,
+            "HIGH": 367
+          }
+        },
+        "C4_max_severity(reference)": {
+          "n": 1195,
+          "accuracy": 0.5582,
+          "macro_f1": 0.5436,
+          "weighted_f1": 0.5606,
+          "HIGH_precision": 0.6442,
+          "HIGH_recall": 0.7053,
+          "HIGH_f1": 0.6734,
+          "HIGH_false_negatives": 140,
+          "HIGH_false_positives": 185,
+          "HIGH_predicted_LOW": 43,
+          "pred_distribution": {
+            "LOW": 290,
+            "MEDIUM": 385,
+            "HIGH": 520
+          }
+        },
+        "C5_rules_only(reference)": {
+          "n": 1195,
+          "accuracy": 0.4561,
+          "macro_f1": 0.4181,
+          "weighted_f1": 0.4197,
+          "HIGH_precision": 0.6078,
+          "HIGH_recall": 0.2611,
+          "HIGH_f1": 0.3652,
+          "HIGH_false_negatives": 351,
+          "HIGH_false_positives": 80,
+          "HIGH_predicted_LOW": 237,
+          "pred_distribution": {
+            "LOW": 754,
+            "MEDIUM": 237,
+            "HIGH": 204
+          }
+        }
+      },
+      "students_alone": {
+        "gptoss_student": {
+          "n": 1195,
+          "accuracy": 0.5849,
+          "macro_f1": 0.5667,
+          "weighted_f1": 0.582,
+          "HIGH_precision": 0.6555,
+          "HIGH_recall": 0.6611,
+          "HIGH_f1": 0.6583,
+          "HIGH_false_negatives": 161,
+          "HIGH_false_positives": 165,
+          "HIGH_predicted_LOW": 69,
+          "pred_distribution": {
+            "LOW": 409,
+            "MEDIUM": 307,
+            "HIGH": 479
+          }
+        },
+        "mistral_student": {
+          "n": 1195,
+          "accuracy": 0.3749,
+          "macro_f1": 0.3368,
+          "weighted_f1": 0.3258,
+          "HIGH_precision": 0.5802,
+          "HIGH_recall": 0.0989,
+          "HIGH_f1": 0.1691,
+          "HIGH_false_negatives": 428,
+          "HIGH_false_positives": 34,
+          "HIGH_predicted_LOW": 199,
+          "pred_distribution": {
+            "LOW": 669,
+            "MEDIUM": 445,
+            "HIGH": 81
+          }
+        }
+      }
+    },
+    "robustness_mistral_teacher_labels": {
+      "n": 1195,
+      "systems": {
+        "C0_mean_probability": {
+          "n": 1195,
+          "accuracy": 0.5397,
+          "macro_f1": 0.4561,
+          "weighted_f1": 0.5638,
+          "HIGH_precision": 0.1236,
+          "HIGH_recall": 0.3765,
+          "HIGH_f1": 0.186,
+          "HIGH_false_negatives": 53,
+          "HIGH_false_positives": 227,
+          "HIGH_predicted_LOW": 18,
+          "pred_distribution": {
+            "LOW": 550,
+            "MEDIUM": 386,
+            "HIGH": 259
+          }
+        },
+        "C1_prefer_mistral": {
+          "n": 1195,
+          "accuracy": 0.554,
+          "macro_f1": 0.4675,
+          "weighted_f1": 0.5819,
+          "HIGH_precision": 0.1205,
+          "HIGH_recall": 0.3529,
+          "HIGH_f1": 0.1796,
+          "HIGH_false_negatives": 55,
+          "HIGH_false_positives": 219,
+          "HIGH_predicted_LOW": 21,
+          "pred_distribution": {
+            "LOW": 513,
+            "MEDIUM": 433,
+            "HIGH": 249
+          }
+        },
+        "C2_mean_probability+evidence": {
+          "n": 1195,
+          "accuracy": 0.4862,
+          "macro_f1": 0.4161,
+          "weighted_f1": 0.5147,
+          "HIGH_precision": 0.1054,
+          "HIGH_recall": 0.4588,
+          "HIGH_f1": 0.1714,
+          "HIGH_false_negatives": 46,
+          "HIGH_false_positives": 331,
+          "HIGH_predicted_LOW": 18,
+          "pred_distribution": {
+            "LOW": 550,
+            "MEDIUM": 275,
+            "HIGH": 370
+          }
+        },
+        "C3_prefer_mistral+evidence": {
+          "n": 1195,
+          "accuracy": 0.5004,
+          "macro_f1": 0.4326,
+          "weighted_f1": 0.5386,
+          "HIGH_precision": 0.1035,
+          "HIGH_recall": 0.4471,
+          "HIGH_f1": 0.1681,
+          "HIGH_false_negatives": 47,
+          "HIGH_false_positives": 329,
+          "HIGH_predicted_LOW": 21,
+          "pred_distribution": {
+            "LOW": 513,
+            "MEDIUM": 315,
+            "HIGH": 367
+          }
+        },
+        "C4_max_severity(reference)": {
+          "n": 1195,
+          "accuracy": 0.3506,
+          "macro_f1": 0.3325,
+          "weighted_f1": 0.3993,
+          "HIGH_precision": 0.0962,
+          "HIGH_recall": 0.5882,
+          "HIGH_f1": 0.1653,
+          "HIGH_false_negatives": 35,
+          "HIGH_false_positives": 470,
+          "HIGH_predicted_LOW": 10,
+          "pred_distribution": {
+            "LOW": 290,
+            "MEDIUM": 385,
+            "HIGH": 520
+          }
+        },
+        "C5_rules_only(reference)": {
+          "n": 1195,
+          "accuracy": 0.5004,
+          "macro_f1": 0.3869,
+          "weighted_f1": 0.4871,
+          "HIGH_precision": 0.098,
+          "HIGH_recall": 0.2353,
+          "HIGH_f1": 0.1384,
+          "HIGH_false_negatives": 65,
+          "HIGH_false_positives": 184,
+          "HIGH_predicted_LOW": 44,
+          "pred_distribution": {
+            "LOW": 754,
+            "MEDIUM": 237,
+            "HIGH": 204
+          }
+        }
+      },
+      "students_alone": {
+        "gptoss_student": {
+          "n": 1195,
+          "accuracy": 0.3331,
+          "macro_f1": 0.3051,
+          "weighted_f1": 0.3657,
+          "HIGH_precision": 0.0919,
+          "HIGH_recall": 0.5176,
+          "HIGH_f1": 0.156,
+          "HIGH_false_negatives": 41,
+          "HIGH_false_positives": 435,
+          "HIGH_predicted_LOW": 19,
+          "pred_distribution": {
+            "LOW": 409,
+            "MEDIUM": 307,
+            "HIGH": 479
+          }
+        },
+        "mistral_student": {
+          "n": 1195,
+          "accuracy": 0.6745,
+          "macro_f1": 0.5655,
+          "weighted_f1": 0.6701,
+          "HIGH_precision": 0.3086,
+          "HIGH_recall": 0.2941,
+          "HIGH_f1": 0.3012,
+          "HIGH_false_negatives": 60,
+          "HIGH_false_positives": 56,
+          "HIGH_predicted_LOW": 31,
+          "pred_distribution": {
+            "LOW": 669,
+            "MEDIUM": 445,
+            "HIGH": 81
+          }
+        }
+      }
+    }
+  },
+  "decision_rule_checks": {
+    "C1_prefer_mistral": {
+      "macro_f1_within_0.01": false,
+      "HIGH_f1_improves": false,
+      "robustness_within_0.02": false,
+      "qualifies": false
+    },
+    "C2_mean_probability+evidence": {
+      "macro_f1_within_0.01": false,
+      "HIGH_f1_improves": true,
+      "robustness_within_0.02": false,
+      "qualifies": false
+    },
+    "C3_prefer_mistral+evidence": {
+      "macro_f1_within_0.01": false,
+      "HIGH_f1_improves": true,
+      "robustness_within_0.02": false,
+      "qualifies": false
+    }
+  },
+  "selected": "C0_mean_probability",
+  "retained_current_policy": true,
+  "disagreement_review_signal_validation": {
+    "previous_flags(two-level or severe-not-adopted)": {
+      "robustness_gptoss_teacher_labels": {
+        "review_rate": 0.4402,
+        "errors_flagged": "344/623",
+        "share_of_errors_flagged": 0.5522,
+        "HIGH_false_negatives_flagged": "225/320",
+        "accuracy_when_flagged": 0.346,
+        "accuracy_when_not_flagged": 0.583
+      },
+      "robustness_mistral_teacher_labels": {
+        "review_rate": 0.4402,
+        "errors_flagged": "215/550",
+        "share_of_errors_flagged": 0.3909,
+        "HIGH_false_negatives_flagged": "25/53",
+        "accuracy_when_flagged": 0.5913,
+        "accuracy_when_not_flagged": 0.4993
+      }
+    },
+    "flag_every_disagreement": {
+      "robustness_gptoss_teacher_labels": {
+        "review_rate": 0.6134,
+        "errors_flagged": "446/623",
+        "share_of_errors_flagged": 0.7159,
+        "HIGH_false_negatives_flagged": "250/320",
+        "accuracy_when_flagged": 0.3915,
+        "accuracy_when_not_flagged": 0.6169
+      },
+      "robustness_mistral_teacher_labels": {
+        "review_rate": 0.6134,
+        "errors_flagged": "376/550",
+        "share_of_errors_flagged": 0.6836,
+        "HIGH_false_negatives_flagged": "32/53",
+        "accuracy_when_flagged": 0.487,
+        "accuracy_when_not_flagged": 0.6234
+      }
+    }
+  },
+  "human_eval_reporting_only": {
+    "label": "previously inspected - NOT independent confirmation; not used for selection",
+    "n": 250,
+    "systems": {
+      "C0_mean_probability": {
+        "n": 250,
+        "accuracy": 0.6,
+        "macro_f1": 0.4839,
+        "weighted_f1": 0.6017,
+        "HIGH_precision": 0.2679,
+        "HIGH_recall": 0.3333,
+        "HIGH_f1": 0.297,
+        "HIGH_false_negatives": 30,
+        "HIGH_false_positives": 41,
+        "HIGH_predicted_LOW": 13,
+        "pred_distribution": {
+          "LOW": 149,
+          "MEDIUM": 45,
+          "HIGH": 56
+        }
+      },
+      "C1_prefer_mistral": {
+        "n": 250,
+        "accuracy": 0.588,
+        "macro_f1": 0.4903,
+        "weighted_f1": 0.599,
+        "HIGH_precision": 0.3077,
+        "HIGH_recall": 0.4444,
+        "HIGH_f1": 0.3636,
+        "HIGH_false_negatives": 25,
+        "HIGH_false_positives": 45,
+        "HIGH_predicted_LOW": 9,
+        "pred_distribution": {
+          "LOW": 135,
+          "MEDIUM": 50,
+          "HIGH": 65
+        }
+      },
+      "C2_mean_probability+evidence": {
+        "n": 250,
+        "accuracy": 0.6,
+        "macro_f1": 0.4839,
+        "weighted_f1": 0.6017,
+        "HIGH_precision": 0.2679,
+        "HIGH_recall": 0.3333,
+        "HIGH_f1": 0.297,
+        "HIGH_false_negatives": 30,
+        "HIGH_false_positives": 41,
+        "HIGH_predicted_LOW": 13,
+        "pred_distribution": {
+          "LOW": 149,
+          "MEDIUM": 45,
+          "HIGH": 56
+        }
+      },
+      "C3_prefer_mistral+evidence": {
+        "n": 250,
+        "accuracy": 0.588,
+        "macro_f1": 0.4903,
+        "weighted_f1": 0.599,
+        "HIGH_precision": 0.3077,
+        "HIGH_recall": 0.4444,
+        "HIGH_f1": 0.3636,
+        "HIGH_false_negatives": 25,
+        "HIGH_false_positives": 45,
+        "HIGH_predicted_LOW": 9,
+        "pred_distribution": {
+          "LOW": 135,
+          "MEDIUM": 50,
+          "HIGH": 65
+        }
+      },
+      "C4_max_severity(reference)": {
+        "n": 250,
+        "accuracy": 0.5,
+        "macro_f1": 0.4493,
+        "weighted_f1": 0.529,
+        "HIGH_precision": 0.3077,
+        "HIGH_recall": 0.4444,
+        "HIGH_f1": 0.3636,
+        "HIGH_false_negatives": 25,
+        "HIGH_false_positives": 45,
+        "HIGH_predicted_LOW": 8,
+        "pred_distribution": {
+          "LOW": 102,
+          "MEDIUM": 83,
+          "HIGH": 65
+        }
+      },
+      "C5_rules_only(reference)": {
+        "n": 250,
+        "accuracy": 0.588,
+        "macro_f1": 0.2481,
+        "weighted_f1": 0.4436,
+        "HIGH_precision": 0.0,
+        "HIGH_recall": 0.0,
+        "HIGH_f1": 0.0,
+        "HIGH_false_negatives": 45,
+        "HIGH_false_positives": 2,
+        "HIGH_predicted_LOW": 43,
+        "pred_distribution": {
+          "LOW": 246,
+          "MEDIUM": 2,
+          "HIGH": 2
+        }
+      }
+    },
+    "students_alone": {
+      "gptoss_student": {
+        "n": 250,
+        "accuracy": 0.512,
+        "macro_f1": 0.3686,
+        "weighted_f1": 0.4947,
+        "HIGH_precision": 0.4,
+        "HIGH_recall": 0.0444,
+        "HIGH_f1": 0.08,
+        "HIGH_false_negatives": 43,
+        "HIGH_false_positives": 3,
+        "HIGH_predicted_LOW": 17,
+        "pred_distribution": {
+          "LOW": 142,
+          "MEDIUM": 103,
+          "HIGH": 5
+        }
+      },
+      "mistral_student": {
+        "n": 250,
+        "accuracy": 0.588,
+        "macro_f1": 0.4903,
+        "weighted_f1": 0.599,
+        "HIGH_precision": 0.3077,
+        "HIGH_recall": 0.4444,
+        "HIGH_f1": 0.3636,
+        "HIGH_false_negatives": 25,
+        "HIGH_false_positives": 45,
+        "HIGH_predicted_LOW": 9,
+        "pred_distribution": {
+          "LOW": 135,
+          "MEDIUM": 50,
+          "HIGH": 65
+        }
+      }
+    },
+    "review_signal": {
+      "previous_flags": {
+        "review_rate": 0.256,
+        "errors_flagged": "25/100",
+        "share_of_errors_flagged": 0.25,
+        "HIGH_false_negatives_flagged": "7/30",
+        "accuracy_when_flagged": 0.6094,
+        "accuracy_when_not_flagged": 0.5968
+      },
+      "flag_every_disagreement": {
+        "review_rate": 0.464,
+        "errors_flagged": "60/100",
+        "share_of_errors_flagged": 0.6,
+        "HIGH_false_negatives_flagged": "10/30",
+        "accuracy_when_flagged": 0.4828,
+        "accuracy_when_not_flagged": 0.7015
+      }
+    }
+  }
+}

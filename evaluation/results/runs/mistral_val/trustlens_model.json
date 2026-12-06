@@ -1,0 +1,39 @@
+{
+  "version": "mistral_val-2c9dc7ad4c91",
+  "teacher": "Mistral-7B",
+  "teacher_key": "mistral",
+  "mode": "val",
+  "labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "label2id": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 2
+  },
+  "id2label": {
+    "0": "LOW",
+    "1": "MEDIUM",
+    "2": "HIGH"
+  },
+  "max_len": 512,
+  "base_model": "distilbert-base-uncased",
+  "training_config": {
+    "teacher": "mistral",
+    "mode": "val",
+    "model_name": "distilbert-base-uncased",
+    "max_len": 512,
+    "batch_size": 8,
+    "epochs": 5,
+    "lr": 1e-05,
+    "seed": 42,
+    "precision": "bf16",
+    "limit_rows": null,
+    "run_name": "mistral_val",
+    "extra": {}
+  },
+  "best_checkpoint": "/vol/runs/mistral_val/checkpoints/checkpoint-4460",
+  "data_manifest_sha256": "f4a8959c1df67b367dae0d21ec1fa97bb6e7d6691647636f859e5483795d0c25"
+}

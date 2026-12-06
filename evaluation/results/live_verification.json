@@ -1,0 +1,532 @@
+{
+ "dkmist08": {
+  "base": "https://dkmist08--trustlens.us-east.modal.run",
+  "checked_at": "2026-12-07T05:33:36+0530",
+  "passed": true,
+  "failed": [],
+  "first_health_seconds": 20.29,
+  "warm_analyze_server_ms_median": 101.3,
+  "max_length_request_seconds": 3.41,
+  "checks_passed": "28/28",
+  "model_versions": {
+   "gptoss_student": "gptoss_aug-8aa43135a475",
+   "mistral_student": "mistral_aug-5e91a1ec1855"
+  },
+  "probes": {
+   "plain": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2309,
+       "MEDIUM": 0.4829,
+       "HIGH": 0.2862
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3529,
+       "MEDIUM": 0.6404,
+       "HIGH": 0.0068
+      }
+     }
+    },
+    "entities": [],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "weak_evidence"
+    ],
+    "review_required": false
+   },
+   "contact": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2253,
+       "MEDIUM": 0.5502,
+       "HIGH": 0.2246
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0635,
+       "MEDIUM": 0.931,
+       "HIGH": 0.0055
+      }
+     }
+    },
+    "entities": [
+     [
+      "EMAIL_ADDRESS",
+      41,
+      64,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      68,
+      80,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "medical": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3271,
+       "MEDIUM": 0.3901,
+       "HIGH": 0.2828
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.02,
+       "MEDIUM": 0.9655,
+       "HIGH": 0.0145
+      }
+     }
+    },
+    "entities": [
+     [
+      "HEALTH_INFO",
+      39,
+      53,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      61,
+      69,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      85,
+      94,
+      "confirmed"
+     ],
+     [
+      "MEDICAL_RECORD_NUMBER",
+      25,
+      33,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-HEALTH",
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "financial": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.1975,
+       "MEDIUM": 0.5062,
+       "HIGH": 0.2962
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0107,
+       "MEDIUM": 0.9622,
+       "HIGH": 0.0271
+      }
+     }
+    },
+    "entities": [
+     [
+      "CREDIT_CARD",
+      34,
+      53,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      14,
+      28,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-FIN",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "non_english"
+    ],
+    "review_required": true
+   },
+   "unicode": {
+    "final_risk": "LOW",
+    "decision_source": "disagreement_policy",
+    "models": {
+     "gptoss_student": {
+      "label": "LOW",
+      "scores": {
+       "LOW": 0.861,
+       "MEDIUM": 0.0975,
+       "HIGH": 0.0415
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2217,
+       "MEDIUM": 0.7705,
+       "HIGH": 0.0077
+      }
+     }
+    },
+    "entities": [
+     [
+      "PERSON",
+      0,
+      26,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      41,
+      58,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "low_not_guaranteed_safe",
+     "model_disagreement",
+     "non_english"
+    ],
+    "review_required": true
+   }
+  }
+ },
+ "hari-work036": {
+  "base": "https://hari-work036--trustlens.us-east.modal.run",
+  "checked_at": "2026-12-07T05:34:10+0530",
+  "passed": true,
+  "failed": [],
+  "first_health_seconds": 15.62,
+  "warm_analyze_server_ms_median": 52.1,
+  "max_length_request_seconds": 3.02,
+  "checks_passed": "28/28",
+  "model_versions": {
+   "gptoss_student": "gptoss_aug-8aa43135a475",
+   "mistral_student": "mistral_aug-5e91a1ec1855"
+  },
+  "probes": {
+   "plain": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2309,
+       "MEDIUM": 0.4829,
+       "HIGH": 0.2862
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3529,
+       "MEDIUM": 0.6404,
+       "HIGH": 0.0068
+      }
+     }
+    },
+    "entities": [],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "weak_evidence"
+    ],
+    "review_required": false
+   },
+   "contact": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2253,
+       "MEDIUM": 0.5502,
+       "HIGH": 0.2246
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0635,
+       "MEDIUM": 0.931,
+       "HIGH": 0.0055
+      }
+     }
+    },
+    "entities": [
+     [
+      "EMAIL_ADDRESS",
+      41,
+      64,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      68,
+      80,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "medical": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3271,
+       "MEDIUM": 0.3901,
+       "HIGH": 0.2828
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.02,
+       "MEDIUM": 0.9655,
+       "HIGH": 0.0145
+      }
+     }
+    },
+    "entities": [
+     [
+      "HEALTH_INFO",
+      39,
+      53,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      61,
+      69,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      85,
+      94,
+      "confirmed"
+     ],
+     [
+      "MEDICAL_RECORD_NUMBER",
+      25,
+      33,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-HEALTH",
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "financial": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.1975,
+       "MEDIUM": 0.5062,
+       "HIGH": 0.2962
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0107,
+       "MEDIUM": 0.9622,
+       "HIGH": 0.0271
+      }
+     }
+    },
+    "entities": [
+     [
+      "CREDIT_CARD",
+      34,
+      53,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      14,
+      28,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-FIN",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "non_english"
+    ],
+    "review_required": true
+   },
+   "unicode": {
+    "final_risk": "LOW",
+    "decision_source": "disagreement_policy",
+    "models": {
+     "gptoss_student": {
+      "label": "LOW",
+      "scores": {
+       "LOW": 0.861,
+       "MEDIUM": 0.0975,
+       "HIGH": 0.0415
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2217,
+       "MEDIUM": 0.7705,
+       "HIGH": 0.0077
+      }
+     }
+    },
+    "entities": [
+     [
+      "PERSON",
+      0,
+      26,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      41,
+      58,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "low_not_guaranteed_safe",
+     "model_disagreement",
+     "non_english"
+    ],
+    "review_required": true
+   }
+  }
+ },
+ "parity_primary_vs_backup": {
+  "other": "https://dkmist08--trustlens.us-east.modal.run",
+  "probes": {
+   "plain": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "contact": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "medical": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "financial": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "unicode": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   }
+  },
+  "identical": true
+ },
+ "parity_vs_previous_ednilfire_deployment": "labels, scores, entities and rules identical on all probes (checked 2026-12-07 before ednilfire was stopped); only the new additive review warnings differed",
+ "live_browser_suite": {
+  "dkmist08": "4/4 passed",
+  "hari-work036": "4/4 passed"
+ },
+ "provenance": "synthetic inputs only; produced by deploy/verify_live.py"
+}

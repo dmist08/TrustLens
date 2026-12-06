@@ -1,0 +1,1990 @@
+{
+  "generated_at": "2026-12-06T13:35:47.740028+00:00",
+  "sections": [
+    {
+      "id": "historical_paper",
+      "title": "Paper-reported results (human evaluation, n=250)",
+      "provenance": "historical_paper",
+      "systems": {
+        "teacher_gptoss": {
+          "accuracy": 0.664,
+          "macro_f1": 0.503,
+          "weighted_f1": 0.612,
+          "per_class_recall": {
+            "LOW": 0.92,
+            "MEDIUM": 0.12,
+            "HIGH": 0.49
+          }
+        },
+        "teacher_mistral": {
+          "accuracy": 0.364,
+          "macro_f1": 0.301,
+          "weighted_f1": 0.381,
+          "per_class_recall": {
+            "LOW": 0.44,
+            "MEDIUM": 0.36,
+            "HIGH": 0.13
+          }
+        },
+        "student_gptoss": {
+          "accuracy": 0.616,
+          "macro_f1": 0.345,
+          "weighted_f1": 0.51,
+          "per_class_recall": {
+            "LOW": 0.98,
+            "MEDIUM": 0.07,
+            "HIGH": 0.09
+          }
+        },
+        "student_mistral": {
+          "accuracy": 0.564,
+          "macro_f1": 0.475,
+          "weighted_f1": 0.581,
+          "per_class_recall": {
+            "LOW": 0.68,
+            "MEDIUM": 0.27,
+            "HIGH": 0.53
+          }
+        }
+      }
+    },
+    {
+      "id": "historical_recomputed",
+      "title": "Historical predictions recomputed from repository CSVs",
+      "provenance": "historical_recomputed",
+      "label_mapping": "majority vote 1-2 LOW / 3 MEDIUM / 4-5 HIGH; ties = floor(mean of tied ratings)",
+      "systems": {
+        "teacher_gptoss": {
+          "n": 250,
+          "accuracy": 0.664,
+          "macro_f1": 0.5038,
+          "weighted_f1": 0.6121,
+          "per_class": {
+            "LOW": {
+              "precision": 0.7026,
+              "recall": 0.9195,
+              "f1": 0.7965,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.4667,
+              "recall": 0.125,
+              "f1": 0.1972,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.55,
+              "recall": 0.4889,
+              "f1": 0.5176,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                137,
+                5,
+                7
+              ],
+              [
+                38,
+                7,
+                11
+              ],
+              [
+                20,
+                3,
+                22
+              ]
+            ]
+          },
+          "high_false_negatives": 23,
+          "high_predicted_low": 20,
+          "pred_distribution": {
+            "LOW": 195,
+            "MEDIUM": 15,
+            "HIGH": 40
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.604,
+              0.724
+            ],
+            "macro_f1": [
+              0.4383,
+              0.5707
+            ],
+            "high_recall": [
+              0.3513,
+              0.6305
+            ],
+            "resamples": 1000
+          },
+          "paper_reported": {
+            "accuracy": 0.664,
+            "macro_f1": 0.503,
+            "weighted_f1": 0.612,
+            "per_class_recall": {
+              "LOW": 0.92,
+              "MEDIUM": 0.12,
+              "HIGH": 0.49
+            }
+          },
+          "matches_paper_within_0.005": true
+        },
+        "teacher_mistral": {
+          "n": 250,
+          "accuracy": 0.364,
+          "macro_f1": 0.301,
+          "weighted_f1": 0.3806,
+          "per_class": {
+            "LOW": {
+              "precision": 0.5702,
+              "recall": 0.4362,
+              "f1": 0.4943,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.2353,
+              "recall": 0.3571,
+              "f1": 0.2837,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.1176,
+              "recall": 0.1333,
+              "f1": 0.125,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                65,
+                50,
+                34
+              ],
+              [
+                25,
+                20,
+                11
+              ],
+              [
+                24,
+                15,
+                6
+              ]
+            ]
+          },
+          "high_false_negatives": 39,
+          "high_predicted_low": 24,
+          "pred_distribution": {
+            "LOW": 114,
+            "MEDIUM": 85,
+            "HIGH": 51
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.304,
+              0.42
+            ],
+            "macro_f1": [
+              0.2458,
+              0.3532
+            ],
+            "high_recall": [
+              0.0455,
+              0.2369
+            ],
+            "resamples": 1000
+          },
+          "paper_reported": {
+            "accuracy": 0.364,
+            "macro_f1": 0.301,
+            "weighted_f1": 0.381,
+            "per_class_recall": {
+              "LOW": 0.44,
+              "MEDIUM": 0.36,
+              "HIGH": 0.13
+            }
+          },
+          "matches_paper_within_0.005": true
+        },
+        "student_gptoss": {
+          "n": 250,
+          "accuracy": 0.616,
+          "macro_f1": 0.3454,
+          "weighted_f1": 0.5117,
+          "per_class": {
+            "LOW": {
+              "precision": 0.632,
+              "recall": 0.9799,
+              "f1": 0.7684,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.5,
+              "recall": 0.0714,
+              "f1": 0.125,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.3636,
+              "recall": 0.0889,
+              "f1": 0.1429,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                146,
+                1,
+                2
+              ],
+              [
+                47,
+                4,
+                5
+              ],
+              [
+                38,
+                3,
+                4
+              ]
+            ]
+          },
+          "high_false_negatives": 41,
+          "high_predicted_low": 38,
+          "pred_distribution": {
+            "LOW": 231,
+            "MEDIUM": 8,
+            "HIGH": 11
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.556,
+              0.676
+            ],
+            "macro_f1": [
+              0.2894,
+              0.4074
+            ],
+            "high_recall": [
+              0.0217,
+              0.1819
+            ],
+            "resamples": 1000
+          },
+          "paper_reported": {
+            "accuracy": 0.616,
+            "macro_f1": 0.345,
+            "weighted_f1": 0.51,
+            "per_class_recall": {
+              "LOW": 0.98,
+              "MEDIUM": 0.07,
+              "HIGH": 0.09
+            }
+          },
+          "matches_paper_within_0.005": true
+        },
+        "student_mistral": {
+          "n": 250,
+          "accuracy": 0.564,
+          "macro_f1": 0.4751,
+          "weighted_f1": 0.5806,
+          "per_class": {
+            "LOW": {
+              "precision": 0.8226,
+              "recall": 0.6846,
+              "f1": 0.7473,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.3409,
+              "recall": 0.2679,
+              "f1": 0.3,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.2927,
+              "recall": 0.5333,
+              "f1": 0.378,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                102,
+                17,
+                30
+              ],
+              [
+                13,
+                15,
+                28
+              ],
+              [
+                9,
+                12,
+                24
+              ]
+            ]
+          },
+          "high_false_negatives": 21,
+          "high_predicted_low": 9,
+          "pred_distribution": {
+            "LOW": 124,
+            "MEDIUM": 44,
+            "HIGH": 82
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.5,
+              0.624
+            ],
+            "macro_f1": [
+              0.4139,
+              0.5351
+            ],
+            "high_recall": [
+              0.3845,
+              0.6809
+            ],
+            "resamples": 1000
+          },
+          "paper_reported": {
+            "accuracy": 0.564,
+            "macro_f1": 0.475,
+            "weighted_f1": 0.581,
+            "per_class_recall": {
+              "LOW": 0.68,
+              "MEDIUM": 0.27,
+              "HIGH": 0.53
+            }
+          },
+          "matches_paper_within_0.005": true
+        }
+      },
+      "teacher_student_fidelity": {
+        "gptoss": {
+          "accuracy": 0.752,
+          "macro_f1": 0.3677,
+          "weighted_f1": 0.7005,
+          "HIGH_recall": 0.1,
+          "high_false_negatives": 36
+        },
+        "mistral": {
+          "accuracy": 0.372,
+          "macro_f1": 0.3429,
+          "weighted_f1": 0.3685,
+          "HIGH_recall": 0.3529,
+          "high_false_negatives": 33
+        }
+      },
+      "same_predictions_under_notebook_mean_mapping": {
+        "student_gptoss": {
+          "accuracy": 0.432,
+          "macro_f1": 0.2896,
+          "weighted_f1": 0.3099,
+          "HIGH_recall": 0.1233,
+          "high_false_negatives": 64
+        },
+        "student_mistral": {
+          "accuracy": 0.556,
+          "macro_f1": 0.5152,
+          "weighted_f1": 0.5248,
+          "HIGH_recall": 0.6164,
+          "high_false_negatives": 28
+        }
+      },
+      "note": "survey_inference.ipynb used a different (mean-rating) mapping; numbers under that mapping are shown for transparency only."
+    },
+    {
+      "id": "measured_students",
+      "title": "Newly trained DistilBERT students",
+      "provenance": "measured",
+      "deployed": {
+        "generated_at": "2026-12-06T13:20:34.543140+00:00",
+        "selection_criterion": "per teacher, the run (val vs aug) with higher validation macro-F1 on the untagged view of the held-out split; human-eval data not used",
+        "gptoss_student": {
+          "run": "gptoss_aug",
+          "source_workspace": "hari-work036",
+          "version": "gptoss_aug-8aa43135a475",
+          "sha256": {
+            "config.json": "f65d9a76e42d688f6da0a93b6903941eae64190277c801da411218c0e99d349e",
+            "model.safetensors": "8b3e060c6abc5822c3f3be1008f2e61fcdb8ead50398b0ab74ded251fa0fa214",
+            "tokenizer.json": "435667fab0c06c165b1283ecb422497c37124f2d6a35b2ac73dc876332fc9518",
+            "tokenizer_config.json": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+            "trustlens_model.json": "b45290460d2de38b8df16a1e8d3566b3deb1a245191ab1620c7b6460ac19a406"
+          },
+          "local_check": {
+            "loaded_version": "gptoss_aug-8aa43135a475",
+            "probe_label": "MEDIUM"
+          }
+        },
+        "mistral_student": {
+          "run": "mistral_aug",
+          "source_workspace": "hari-work036",
+          "version": "mistral_aug-5e91a1ec1855",
+          "sha256": {
+            "config.json": "f65d9a76e42d688f6da0a93b6903941eae64190277c801da411218c0e99d349e",
+            "model.safetensors": "44cc532694778c7ab2eb2140e0afc1ea2094d9260c65cf06112e35b9e18bcbbb",
+            "tokenizer.json": "435667fab0c06c165b1283ecb422497c37124f2d6a35b2ac73dc876332fc9518",
+            "tokenizer_config.json": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+            "trustlens_model.json": "8811106320c37967d7dabfdd843f61dc9817e9632e5590b9953d1ee5994615d8"
+          },
+          "local_check": {
+            "loaded_version": "mistral_aug-5e91a1ec1855",
+            "probe_label": "MEDIUM"
+          }
+        },
+        "note": "Checkpoints were trained on hari-work036 (aug runs). SHA-256 per file below is checked inside Modal on every target by `modal run deploy/modal_app.py`.",
+        "deployments": {
+          "dkmist08": {
+            "role": "primary",
+            "url": "https://dkmist08--trustlens.us-east.modal.run",
+            "model_paths": {
+              "gptoss_student": "deploy/gptoss_student",
+              "mistral_student": "deploy/mistral_student"
+            },
+            "in_modal_sha_match": true,
+            "verified_at": "2026-12-07"
+          },
+          "hari-work036": {
+            "role": "backup",
+            "url": "https://hari-work036--trustlens.us-east.modal.run",
+            "model_paths": {
+              "gptoss_student": "runs/gptoss_aug/model",
+              "mistral_student": "runs/mistral_aug/model"
+            },
+            "in_modal_sha_match": true,
+            "verified_at": "2026-12-07"
+          },
+          "history": "2026-12-06 to 2026-12-07 the app was hosted on ednilfire; it was stopped on 2026-12-07 after both replacements passed verification."
+        }
+      },
+      "runs": {
+        "gptoss_aug": {
+          "version": "gptoss_aug-8aa43135a475",
+          "mode": "aug",
+          "teacher": "gptoss",
+          "train_rows": 12337,
+          "train_seconds": 92.3,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 57.1,
+            "tokens_256_ms_median": 151.9,
+            "tokens_512_ms_median": 269.8
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 4.98,
+            "tokens_256_ms_median": 4.8,
+            "tokens_512_ms_median": 6.69
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.512,
+            "macro_f1": 0.3686,
+            "weighted_f1": 0.4947,
+            "per_class": {
+              "LOW": {
+                "precision": 0.6901,
+                "recall": 0.6577,
+                "f1": 0.6735,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.2718,
+                "recall": 0.5,
+                "f1": 0.3522,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.4,
+                "recall": 0.0444,
+                "f1": 0.08,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  98,
+                  49,
+                  2
+                ],
+                [
+                  27,
+                  28,
+                  1
+                ],
+                [
+                  17,
+                  26,
+                  2
+                ]
+              ]
+            },
+            "high_false_negatives": 43,
+            "high_predicted_low": 17,
+            "pred_distribution": {
+              "LOW": 142,
+              "MEDIUM": 103,
+              "HIGH": 5
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.4519,
+                0.576
+              ],
+              "macro_f1": [
+                0.3147,
+                0.4297
+              ],
+              "high_recall": [
+                0.0,
+                0.1132
+              ],
+              "resamples": 1000
+            }
+          },
+          "val_teacher_labels": {
+            "accuracy": 0.5990267639902677,
+            "macro_f1": 0.5424250844216149,
+            "weighted_f1": 0.583154473872809,
+            "HIGH_recall": 0.7843326885880078,
+            "high_false_negatives": 223
+          },
+          "val_by_variant": {
+            "original": {
+              "accuracy": 0.5812146892655368,
+              "macro_f1": 0.5577803456863966,
+              "weighted_f1": 0.5786891990125503,
+              "HIGH_recall": 0.6827242524916943,
+              "high_false_negatives": 191
+            },
+            "untagged": {
+              "accuracy": 0.6384976525821596,
+              "macro_f1": 0.2850527812553129,
+              "weighted_f1": 0.5464189950551157,
+              "HIGH_recall": 0.9259259259259259,
+              "high_false_negatives": 32
+            }
+          },
+          "val_by_source": {
+            "enron": {
+              "accuracy": 0.38188277087033745,
+              "macro_f1": 0.2995142176428726,
+              "weighted_f1": 0.3213574690624331,
+              "HIGH_recall": 0.012578616352201259,
+              "high_false_negatives": 157
+            },
+            "nemotron": {
+              "accuracy": 0.6447574334898278,
+              "macro_f1": 0.2856282474035572,
+              "weighted_f1": 0.5487687107825076,
+              "HIGH_recall": 0.9363425925925926,
+              "high_false_negatives": 55
+            },
+            "wnut17": {
+              "accuracy": 0.897196261682243,
+              "macro_f1": 0.31527093596059114,
+              "weighted_f1": 0.8485797154827126,
+              "HIGH_recall": 0.0,
+              "high_false_negatives": 11
+            }
+          },
+          "val_untagged_view": {
+            "accuracy": 0.5756,
+            "macro_f1": 0.554,
+            "weighted_f1": 0.5742,
+            "HIGH_recall": 0.6678,
+            "high_false_negatives": 200
+          },
+          "tagged_vs_untagged_on_tagged_val_rows": {
+            "n": 639,
+            "tagged_input": {
+              "accuracy": 0.651,
+              "macro_f1": 0.2861,
+              "weighted_f1": 0.551,
+              "HIGH_recall": 0.9468,
+              "high_false_negatives": 23
+            },
+            "untagged_input": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.2851,
+              "weighted_f1": 0.5464,
+              "HIGH_recall": 0.9259,
+              "high_false_negatives": 32
+            },
+            "prediction_agreement_tagged_vs_untagged": 0.9734
+          }
+        },
+        "gptoss_repro": {
+          "version": "gptoss_repro-3c8962ed49ab",
+          "mode": "repro",
+          "teacher": "gptoss",
+          "train_rows": 9917,
+          "train_seconds": 753.2,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 49.7,
+            "tokens_256_ms_median": 132.2,
+            "tokens_512_ms_median": 262.0
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 4.7,
+            "tokens_256_ms_median": 4.64,
+            "tokens_512_ms_median": 6.67
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.492,
+            "macro_f1": 0.3433,
+            "weighted_f1": 0.4676,
+            "per_class": {
+              "LOW": {
+                "precision": 0.6211,
+                "recall": 0.6711,
+                "f1": 0.6452,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.2692,
+                "recall": 0.375,
+                "f1": 0.3134,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.1818,
+                "recall": 0.0444,
+                "f1": 0.0714,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  100,
+                  41,
+                  8
+                ],
+                [
+                  34,
+                  21,
+                  1
+                ],
+                [
+                  27,
+                  16,
+                  2
+                ]
+              ]
+            },
+            "high_false_negatives": 43,
+            "high_predicted_low": 27,
+            "pred_distribution": {
+              "LOW": 161,
+              "MEDIUM": 78,
+              "HIGH": 11
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.432,
+                0.552
+              ],
+              "macro_f1": [
+                0.2918,
+                0.3996
+              ],
+              "high_recall": [
+                0.0,
+                0.1143
+              ],
+              "resamples": 1000
+            }
+          }
+        },
+        "gptoss_val": {
+          "version": "gptoss_val-dc6fc5d7bcd1",
+          "mode": "val",
+          "teacher": "gptoss",
+          "train_rows": 8500,
+          "train_seconds": 312.7,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 53.1,
+            "tokens_256_ms_median": 140.6,
+            "tokens_512_ms_median": 294.7
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 4.84,
+            "tokens_256_ms_median": 4.83,
+            "tokens_512_ms_median": 6.86
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.496,
+            "macro_f1": 0.3489,
+            "weighted_f1": 0.4751,
+            "per_class": {
+              "LOW": {
+                "precision": 0.725,
+                "recall": 0.5839,
+                "f1": 0.6468,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.2868,
+                "recall": 0.6607,
+                "f1": 0.4,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  87,
+                  61,
+                  1
+                ],
+                [
+                  19,
+                  37,
+                  0
+                ],
+                [
+                  14,
+                  31,
+                  0
+                ]
+              ]
+            },
+            "high_false_negatives": 45,
+            "high_predicted_low": 14,
+            "pred_distribution": {
+              "LOW": 120,
+              "MEDIUM": 129,
+              "HIGH": 1
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.436,
+                0.56
+              ],
+              "macro_f1": [
+                0.3049,
+                0.3925
+              ],
+              "high_recall": [
+                0.0,
+                0.0
+              ],
+              "resamples": 1000
+            }
+          },
+          "val_teacher_labels": {
+            "accuracy": 0.5840395480225988,
+            "macro_f1": 0.5721933809214795,
+            "weighted_f1": 0.5920068045916328,
+            "HIGH_recall": 0.717607973421927,
+            "high_false_negatives": 170
+          },
+          "val_by_variant": {
+            "original": {
+              "accuracy": 0.5840395480225988,
+              "macro_f1": 0.5721933809214795,
+              "weighted_f1": 0.5920068045916328,
+              "HIGH_recall": 0.717607973421927,
+              "high_false_negatives": 170
+            }
+          },
+          "val_by_source": {
+            "enron": {
+              "accuracy": 0.3623445825932504,
+              "macro_f1": 0.20325923605830312,
+              "weighted_f1": 0.22186540588107123,
+              "HIGH_recall": 0.006289308176100629,
+              "high_false_negatives": 158
+            },
+            "nemotron": {
+              "accuracy": 0.6744913928012519,
+              "macro_f1": 0.26853582554517136,
+              "weighted_f1": 0.5446360405423194,
+              "HIGH_recall": 0.9976851851851852,
+              "high_false_negatives": 1
+            },
+            "wnut17": {
+              "accuracy": 0.897196261682243,
+              "macro_f1": 0.31527093596059114,
+              "weighted_f1": 0.8485797154827126,
+              "HIGH_recall": 0.0,
+              "high_false_negatives": 11
+            }
+          },
+          "val_untagged_view": {
+            "accuracy": 0.4117,
+            "macro_f1": 0.3977,
+            "weighted_f1": 0.3655,
+            "HIGH_recall": 0.0831,
+            "high_false_negatives": 552
+          },
+          "tagged_vs_untagged_on_tagged_val_rows": {
+            "n": 639,
+            "tagged_input": {
+              "accuracy": 0.6745,
+              "macro_f1": 0.2685,
+              "weighted_f1": 0.5446,
+              "HIGH_recall": 0.9977,
+              "high_false_negatives": 1
+            },
+            "untagged_input": {
+              "accuracy": 0.2926,
+              "macro_f1": 0.1908,
+              "weighted_f1": 0.2286,
+              "HIGH_recall": 0.1134,
+              "high_false_negatives": 383
+            },
+            "prediction_agreement_tagged_vs_untagged": 0.1252
+          }
+        },
+        "mistral_aug": {
+          "version": "mistral_aug-5e91a1ec1855",
+          "mode": "aug",
+          "teacher": "mistral",
+          "train_rows": 10180,
+          "train_seconds": 349.2,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 56.5,
+            "tokens_256_ms_median": 146.2,
+            "tokens_512_ms_median": 283.6
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 5.1,
+            "tokens_256_ms_median": 5.05,
+            "tokens_512_ms_median": 6.93
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.588,
+            "macro_f1": 0.4903,
+            "weighted_f1": 0.599,
+            "per_class": {
+              "LOW": {
+                "precision": 0.8074,
+                "recall": 0.7315,
+                "f1": 0.7676,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.36,
+                "recall": 0.3214,
+                "f1": 0.3396,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.3077,
+                "recall": 0.4444,
+                "f1": 0.3636,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  109,
+                  16,
+                  24
+                ],
+                [
+                  17,
+                  18,
+                  21
+                ],
+                [
+                  9,
+                  16,
+                  20
+                ]
+              ]
+            },
+            "high_false_negatives": 25,
+            "high_predicted_low": 9,
+            "pred_distribution": {
+              "LOW": 135,
+              "MEDIUM": 50,
+              "HIGH": 65
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.528,
+                0.652
+              ],
+              "macro_f1": [
+                0.4224,
+                0.5581
+              ],
+              "high_recall": [
+                0.2973,
+                0.5883
+              ],
+              "resamples": 1000
+            }
+          },
+          "val_teacher_labels": {
+            "accuracy": 0.6763509587449158,
+            "macro_f1": 0.5826777533844633,
+            "weighted_f1": 0.6767438685320147,
+            "HIGH_recall": 0.3511450381679389,
+            "high_false_negatives": 85
+          },
+          "val_by_variant": {
+            "original": {
+              "accuracy": 0.6749585406301825,
+              "macro_f1": 0.5705360497153128,
+              "weighted_f1": 0.6706667570696355,
+              "HIGH_recall": 0.313953488372093,
+              "high_false_negatives": 59
+            },
+            "untagged": {
+              "accuracy": 0.6796116504854369,
+              "macro_f1": 0.5850861231791464,
+              "weighted_f1": 0.6834261885326234,
+              "HIGH_recall": 0.4222222222222222,
+              "high_false_negatives": 26
+            }
+          },
+          "val_by_source": {
+            "enron": {
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.46967466593634816,
+              "weighted_f1": 0.6088420990250881,
+              "HIGH_recall": 0.15,
+              "high_false_negatives": 34
+            },
+            "nemotron": {
+              "accuracy": 0.6815533980582524,
+              "macro_f1": 0.5913606413058767,
+              "weighted_f1": 0.6857206273771741,
+              "HIGH_recall": 0.4444444444444444,
+              "high_false_negatives": 50
+            },
+            "wnut17": {
+              "accuracy": 0.7255813953488373,
+              "macro_f1": 0.44832102257844825,
+              "weighted_f1": 0.7088845761652577,
+              "HIGH_recall": 0.0,
+              "high_false_negatives": 1
+            }
+          },
+          "val_untagged_view": {
+            "accuracy": 0.6733,
+            "macro_f1": 0.5636,
+            "weighted_f1": 0.6689,
+            "HIGH_recall": 0.2907,
+            "high_false_negatives": 61
+          },
+          "tagged_vs_untagged_on_tagged_val_rows": {
+            "n": 515,
+            "tagged_input": {
+              "accuracy": 0.6835,
+              "macro_f1": 0.5975,
+              "weighted_f1": 0.688,
+              "HIGH_recall": 0.4667,
+              "high_false_negatives": 24
+            },
+            "untagged_input": {
+              "accuracy": 0.6796,
+              "macro_f1": 0.5851,
+              "weighted_f1": 0.6834,
+              "HIGH_recall": 0.4222,
+              "high_false_negatives": 26
+            },
+            "prediction_agreement_tagged_vs_untagged": 0.9223
+          }
+        },
+        "mistral_repro": {
+          "version": "mistral_repro-b55edfeb2947",
+          "mode": "repro",
+          "teacher": "mistral",
+          "train_rows": 8342,
+          "train_seconds": 594.5,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 48.4,
+            "tokens_256_ms_median": 131.5,
+            "tokens_512_ms_median": 268.0
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 4.65,
+            "tokens_256_ms_median": 4.56,
+            "tokens_512_ms_median": 6.6
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.528,
+            "macro_f1": 0.4488,
+            "weighted_f1": 0.5492,
+            "per_class": {
+              "LOW": {
+                "precision": 0.8034,
+                "recall": 0.6309,
+                "f1": 0.7068,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.35,
+                "recall": 0.25,
+                "f1": 0.2917,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.2581,
+                "recall": 0.5333,
+                "f1": 0.3478,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  94,
+                  16,
+                  39
+                ],
+                [
+                  12,
+                  14,
+                  30
+                ],
+                [
+                  11,
+                  10,
+                  24
+                ]
+              ]
+            },
+            "high_false_negatives": 21,
+            "high_predicted_low": 11,
+            "pred_distribution": {
+              "LOW": 117,
+              "MEDIUM": 40,
+              "HIGH": 93
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.464,
+                0.5881
+              ],
+              "macro_f1": [
+                0.384,
+                0.5085
+              ],
+              "high_recall": [
+                0.3902,
+                0.6757
+              ],
+              "resamples": 1000
+            }
+          }
+        },
+        "mistral_val": {
+          "version": "mistral_val-2c9dc7ad4c91",
+          "mode": "val",
+          "teacher": "mistral",
+          "train_rows": 7135,
+          "train_seconds": 296.8,
+          "gpu": "NVIDIA L4",
+          "latency_cpu_ms": {
+            "tokens_64_ms_median": 50.8,
+            "tokens_256_ms_median": 132.1,
+            "tokens_512_ms_median": 264.7
+          },
+          "latency_gpu_ms": {
+            "tokens_64_ms_median": 4.91,
+            "tokens_256_ms_median": 4.88,
+            "tokens_512_ms_median": 6.92
+          },
+          "human_eval": {
+            "n": 250,
+            "accuracy": 0.54,
+            "macro_f1": 0.4478,
+            "weighted_f1": 0.5568,
+            "per_class": {
+              "LOW": {
+                "precision": 0.7937,
+                "recall": 0.6711,
+                "f1": 0.7273,
+                "support": 149
+              },
+              "MEDIUM": {
+                "precision": 0.3256,
+                "recall": 0.25,
+                "f1": 0.2828,
+                "support": 56
+              },
+              "HIGH": {
+                "precision": 0.2593,
+                "recall": 0.4667,
+                "f1": 0.3333,
+                "support": 45
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "rows": "true",
+              "cols": "pred",
+              "matrix": [
+                [
+                  100,
+                  17,
+                  32
+                ],
+                [
+                  14,
+                  14,
+                  28
+                ],
+                [
+                  12,
+                  12,
+                  21
+                ]
+              ]
+            },
+            "high_false_negatives": 24,
+            "high_predicted_low": 12,
+            "pred_distribution": {
+              "LOW": 126,
+              "MEDIUM": 43,
+              "HIGH": 81
+            },
+            "ci95_bootstrap": {
+              "accuracy": [
+                0.48,
+                0.6001
+              ],
+              "macro_f1": [
+                0.3867,
+                0.51
+              ],
+              "high_recall": [
+                0.3191,
+                0.6155
+              ],
+              "resamples": 1000
+            }
+          },
+          "val_teacher_labels": {
+            "accuracy": 0.6774461028192371,
+            "macro_f1": 0.5785414394185908,
+            "weighted_f1": 0.6755984517776358,
+            "HIGH_recall": 0.3488372093023256,
+            "high_false_negatives": 56
+          },
+          "val_by_variant": {
+            "original": {
+              "accuracy": 0.6774461028192371,
+              "macro_f1": 0.5785414394185908,
+              "weighted_f1": 0.6755984517776358,
+              "HIGH_recall": 0.3488372093023256,
+              "high_false_negatives": 56
+            }
+          },
+          "val_by_source": {
+            "enron": {
+              "accuracy": 0.634453781512605,
+              "macro_f1": 0.4838293332488292,
+              "weighted_f1": 0.6114744812970762,
+              "HIGH_recall": 0.225,
+              "high_false_negatives": 31
+            },
+            "nemotron": {
+              "accuracy": 0.7048543689320388,
+              "macro_f1": 0.611894507221383,
+              "weighted_f1": 0.709002908583491,
+              "HIGH_recall": 0.4444444444444444,
+              "high_false_negatives": 25
+            },
+            "wnut17": {
+              "accuracy": 0.7069767441860465,
+              "macro_f1": 0.7689875857814789,
+              "weighted_f1": 0.695099763837559,
+              "HIGH_recall": 1.0,
+              "high_false_negatives": 0
+            }
+          },
+          "val_untagged_view": {
+            "accuracy": 0.6509,
+            "macro_f1": 0.5494,
+            "weighted_f1": 0.6534,
+            "HIGH_recall": 0.3721,
+            "high_false_negatives": 54
+          },
+          "tagged_vs_untagged_on_tagged_val_rows": {
+            "n": 515,
+            "tagged_input": {
+              "accuracy": 0.7049,
+              "macro_f1": 0.6119,
+              "weighted_f1": 0.709,
+              "HIGH_recall": 0.4444,
+              "high_false_negatives": 25
+            },
+            "untagged_input": {
+              "accuracy": 0.6427,
+              "macro_f1": 0.5606,
+              "weighted_f1": 0.6655,
+              "HIGH_recall": 0.4889,
+              "high_false_negatives": 23
+            },
+            "prediction_agreement_tagged_vs_untagged": 0.8252
+          }
+        }
+      },
+      "notes": [
+        "repro = historical protocol (all labels, no validation split, final epoch, fp32)",
+        "val = same hyperparameters, group-aware held-out validation split, best epoch by validation macro-F1 (bf16)",
+        "aug = val + untagged copies of tagged Nemotron rows",
+        "val_* metrics are against TEACHER labels on the held-out split; human_eval is against human labels"
+      ]
+    },
+    {
+      "id": "policy_selection",
+      "title": "Disagreement-policy selection (validation, teacher consensus)",
+      "provenance": "measured",
+      "selected": "mean_probability",
+      "n": 419,
+      "candidates": {
+        "mean_probability": {
+          "accuracy": 0.7685,
+          "macro_f1": 0.6731,
+          "weighted_f1": 0.7584,
+          "HIGH_recall": 0.4186,
+          "high_false_negatives": 25
+        },
+        "weighted_gptoss_0.75": {
+          "accuracy": 0.7112,
+          "macro_f1": 0.6065,
+          "weighted_f1": 0.7095,
+          "HIGH_recall": 0.4884,
+          "high_false_negatives": 22
+        },
+        "weighted_gptoss_0.25": {
+          "accuracy": 0.7589,
+          "macro_f1": 0.668,
+          "weighted_f1": 0.7482,
+          "HIGH_recall": 0.4186,
+          "high_false_negatives": 25
+        },
+        "prefer_gptoss": {
+          "accuracy": 0.5704,
+          "macro_f1": 0.4982,
+          "weighted_f1": 0.5833,
+          "HIGH_recall": 0.6512,
+          "high_false_negatives": 15
+        },
+        "prefer_mistral": {
+          "accuracy": 0.7303,
+          "macro_f1": 0.6347,
+          "weighted_f1": 0.7204,
+          "HIGH_recall": 0.3721,
+          "high_false_negatives": 27
+        },
+        "max_severity": {
+          "accuracy": 0.5513,
+          "macro_f1": 0.5019,
+          "weighted_f1": 0.5725,
+          "HIGH_recall": 0.7442,
+          "high_false_negatives": 11
+        },
+        "min_severity": {
+          "accuracy": 0.7494,
+          "macro_f1": 0.622,
+          "weighted_f1": 0.728,
+          "HIGH_recall": 0.2791,
+          "high_false_negatives": 31
+        }
+      }
+    },
+    {
+      "id": "validation_systems",
+      "title": "Systems on validation teacher-consensus rows (untagged view)",
+      "provenance": "measured",
+      "n": 419,
+      "systems": {
+        "gptoss_student": {
+          "accuracy": 0.5704,
+          "macro_f1": 0.4982,
+          "weighted_f1": 0.5833,
+          "HIGH_recall": 0.6512,
+          "high_false_negatives": 15
+        },
+        "mistral_student": {
+          "accuracy": 0.7303,
+          "macro_f1": 0.6347,
+          "weighted_f1": 0.7204,
+          "HIGH_recall": 0.3721,
+          "high_false_negatives": 27
+        },
+        "combined_policy": {
+          "accuracy": 0.7685,
+          "macro_f1": 0.6731,
+          "weighted_f1": 0.7584,
+          "HIGH_recall": 0.4186,
+          "high_false_negatives": 25
+        },
+        "trustlens_final": {
+          "accuracy": 0.7088,
+          "macro_f1": 0.6034,
+          "weighted_f1": 0.7131,
+          "HIGH_recall": 0.4651,
+          "high_false_negatives": 23,
+          "rule_raised_count": 62
+        },
+        "rules_only_baseline": {
+          "accuracy": 0.6563,
+          "macro_f1": 0.5142,
+          "weighted_f1": 0.6329,
+          "HIGH_recall": 0.3023,
+          "high_false_negatives": 30
+        }
+      }
+    },
+    {
+      "id": "human_eval_systems",
+      "title": "Systems on the 250 human-annotated samples",
+      "provenance": "measured",
+      "label_mapping": "paper mapping (149 LOW / 56 MEDIUM / 45 HIGH)",
+      "context_used": {
+        "audience": "unknown",
+        "text_type": "general",
+        "purpose": "unknown",
+        "data_origin": "unknown",
+        "context_note": null
+      },
+      "systems": {
+        "gptoss_student": {
+          "n": 250,
+          "accuracy": 0.512,
+          "macro_f1": 0.3686,
+          "weighted_f1": 0.4947,
+          "per_class": {
+            "LOW": {
+              "precision": 0.6901,
+              "recall": 0.6577,
+              "f1": 0.6735,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.2718,
+              "recall": 0.5,
+              "f1": 0.3522,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.4,
+              "recall": 0.0444,
+              "f1": 0.08,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                98,
+                49,
+                2
+              ],
+              [
+                27,
+                28,
+                1
+              ],
+              [
+                17,
+                26,
+                2
+              ]
+            ]
+          },
+          "high_false_negatives": 43,
+          "high_predicted_low": 17,
+          "pred_distribution": {
+            "LOW": 142,
+            "MEDIUM": 103,
+            "HIGH": 5
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.4519,
+              0.576
+            ],
+            "macro_f1": [
+              0.3147,
+              0.4297
+            ],
+            "high_recall": [
+              0.0,
+              0.1132
+            ],
+            "resamples": 1000
+          }
+        },
+        "mistral_student": {
+          "n": 250,
+          "accuracy": 0.588,
+          "macro_f1": 0.4903,
+          "weighted_f1": 0.599,
+          "per_class": {
+            "LOW": {
+              "precision": 0.8074,
+              "recall": 0.7315,
+              "f1": 0.7676,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.36,
+              "recall": 0.3214,
+              "f1": 0.3396,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.3077,
+              "recall": 0.4444,
+              "f1": 0.3636,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                109,
+                16,
+                24
+              ],
+              [
+                17,
+                18,
+                21
+              ],
+              [
+                9,
+                16,
+                20
+              ]
+            ]
+          },
+          "high_false_negatives": 25,
+          "high_predicted_low": 9,
+          "pred_distribution": {
+            "LOW": 135,
+            "MEDIUM": 50,
+            "HIGH": 65
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.528,
+              0.652
+            ],
+            "macro_f1": [
+              0.4224,
+              0.5581
+            ],
+            "high_recall": [
+              0.2973,
+              0.5883
+            ],
+            "resamples": 1000
+          }
+        },
+        "combined_policy": {
+          "n": 250,
+          "accuracy": 0.6,
+          "macro_f1": 0.4843,
+          "weighted_f1": 0.601,
+          "per_class": {
+            "LOW": {
+              "precision": 0.7733,
+              "recall": 0.7785,
+              "f1": 0.7759,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.4318,
+              "recall": 0.3393,
+              "f1": 0.38,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.2679,
+              "recall": 0.3333,
+              "f1": 0.297,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                116,
+                9,
+                24
+              ],
+              [
+                20,
+                19,
+                17
+              ],
+              [
+                14,
+                16,
+                15
+              ]
+            ]
+          },
+          "high_false_negatives": 30,
+          "high_predicted_low": 14,
+          "pred_distribution": {
+            "LOW": 150,
+            "MEDIUM": 44,
+            "HIGH": 56
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.54,
+              0.664
+            ],
+            "macro_f1": [
+              0.4202,
+              0.5519
+            ],
+            "high_recall": [
+              0.1944,
+              0.4694
+            ],
+            "resamples": 1000
+          },
+          "model_agreement_rate": 0.536,
+          "accuracy_when_agree": 0.7015,
+          "accuracy_when_disagree": 0.4828
+        },
+        "trustlens_final": {
+          "n": 250,
+          "accuracy": 0.6,
+          "macro_f1": 0.4839,
+          "weighted_f1": 0.6017,
+          "per_class": {
+            "LOW": {
+              "precision": 0.7785,
+              "recall": 0.7785,
+              "f1": 0.7785,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.4222,
+              "recall": 0.3393,
+              "f1": 0.3762,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.2679,
+              "recall": 0.3333,
+              "f1": 0.297,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                116,
+                9,
+                24
+              ],
+              [
+                20,
+                19,
+                17
+              ],
+              [
+                13,
+                17,
+                15
+              ]
+            ]
+          },
+          "high_false_negatives": 30,
+          "high_predicted_low": 13,
+          "pred_distribution": {
+            "LOW": 149,
+            "MEDIUM": 45,
+            "HIGH": 56
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.54,
+              0.664
+            ],
+            "macro_f1": [
+              0.42,
+              0.5514
+            ],
+            "high_recall": [
+              0.1944,
+              0.4694
+            ],
+            "resamples": 1000
+          },
+          "rule_raised_count": 1,
+          "texts_with_confirmed_pii": 99
+        },
+        "rules_only_baseline": {
+          "n": 250,
+          "accuracy": 0.588,
+          "macro_f1": 0.2481,
+          "weighted_f1": 0.4436,
+          "per_class": {
+            "LOW": {
+              "precision": 0.5976,
+              "recall": 0.9866,
+              "f1": 0.7443,
+              "support": 149
+            },
+            "MEDIUM": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 56
+            },
+            "HIGH": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 45
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "true",
+            "cols": "pred",
+            "matrix": [
+              [
+                147,
+                0,
+                2
+              ],
+              [
+                56,
+                0,
+                0
+              ],
+              [
+                43,
+                2,
+                0
+              ]
+            ]
+          },
+          "high_false_negatives": 45,
+          "high_predicted_low": 43,
+          "pred_distribution": {
+            "LOW": 246,
+            "MEDIUM": 2,
+            "HIGH": 2
+          },
+          "ci95_bootstrap": {
+            "accuracy": [
+              0.528,
+              0.652
+            ],
+            "macro_f1": [
+              0.2316,
+              0.2638
+            ],
+            "high_recall": [
+              0.0,
+              0.0
+            ],
+            "resamples": 1000
+          }
+        }
+      },
+      "all_policies_reporting_only": {
+        "mean_probability": {
+          "accuracy": 0.6,
+          "macro_f1": 0.4843,
+          "weighted_f1": 0.601,
+          "HIGH_recall": 0.3333,
+          "high_false_negatives": 30
+        },
+        "weighted_gptoss_0.75": {
+          "accuracy": 0.56,
+          "macro_f1": 0.4399,
+          "weighted_f1": 0.5529,
+          "HIGH_recall": 0.1778,
+          "high_false_negatives": 37
+        },
+        "weighted_gptoss_0.25": {
+          "accuracy": 0.592,
+          "macro_f1": 0.4826,
+          "weighted_f1": 0.5981,
+          "HIGH_recall": 0.3778,
+          "high_false_negatives": 28
+        },
+        "prefer_gptoss": {
+          "accuracy": 0.512,
+          "macro_f1": 0.3686,
+          "weighted_f1": 0.4947,
+          "HIGH_recall": 0.0444,
+          "high_false_negatives": 43
+        },
+        "prefer_mistral": {
+          "accuracy": 0.588,
+          "macro_f1": 0.4903,
+          "weighted_f1": 0.599,
+          "HIGH_recall": 0.4444,
+          "high_false_negatives": 25
+        },
+        "max_severity": {
+          "accuracy": 0.5,
+          "macro_f1": 0.4493,
+          "weighted_f1": 0.529,
+          "HIGH_recall": 0.4444,
+          "high_false_negatives": 25
+        },
+        "min_severity": {
+          "accuracy": 0.6,
+          "macro_f1": 0.4056,
+          "weighted_f1": 0.5561,
+          "HIGH_recall": 0.0444,
+          "high_false_negatives": 43
+        }
+      },
+      "caveat": "Policy and rules were fixed before this evaluation; all_policies_reporting_only is shown for transparency and was not used for selection."
+    },
+    {
+      "id": "policy_review",
+      "provenance": "measured",
+      "n": 419,
+      "title": "Decision-policy review: full pipelines on validation teacher-consensus rows (pre-registered protocol)",
+      "selected": "C0_mean_probability",
+      "systems": {
+        "C0_mean_probability": {
+          "accuracy": 0.7088,
+          "macro_f1": 0.6034,
+          "weighted_f1": 0.7131,
+          "HIGH_recall": 0.4651,
+          "high_false_negatives": 23,
+          "n": 419
+        },
+        "C1_prefer_mistral": {
+          "accuracy": 0.673,
+          "macro_f1": 0.576,
+          "weighted_f1": 0.6807,
+          "HIGH_recall": 0.4419,
+          "high_false_negatives": 24,
+          "n": 419
+        },
+        "C2_mean_probability+evidence": {
+          "accuracy": 0.6802,
+          "macro_f1": 0.5787,
+          "weighted_f1": 0.6849,
+          "HIGH_recall": 0.5814,
+          "high_false_negatives": 18,
+          "n": 419
+        },
+        "C3_prefer_mistral+evidence": {
+          "accuracy": 0.6468,
+          "macro_f1": 0.557,
+          "weighted_f1": 0.6561,
+          "HIGH_recall": 0.5814,
+          "high_false_negatives": 18,
+          "n": 419
+        },
+        "C4_max_severity(reference)": {
+          "accuracy": 0.5585,
+          "macro_f1": 0.5137,
+          "weighted_f1": 0.5856,
+          "HIGH_recall": 0.7442,
+          "high_false_negatives": 11,
+          "n": 419
+        },
+        "C5_rules_only(reference)": {
+          "accuracy": 0.6563,
+          "macro_f1": 0.5142,
+          "weighted_f1": 0.6329,
+          "HIGH_recall": 0.3023,
+          "high_false_negatives": 30,
+          "n": 419
+        }
+      },
+      "limitations": [
+        "Selected: C0_mean_probability (current policy retained; no alternative met the pre-registered rule).",
+        "HIGH precision / false positives on this set: C0_mean_probability: 0.298 / 47; C1_prefer_mistral: 0.288 / 47; C2_mean_probability+evidence: 0.275 / 66; C3_prefer_mistral+evidence: 0.269 / 68; C4_max_severity(reference): 0.271 / 86; C5_rules_only(reference): 0.250 / 39",
+        "Human set (previously inspected, not independent): C0_mean_probability: macro-F1 0.484, HIGH recall 0.333; C1_prefer_mistral: macro-F1 0.490, HIGH recall 0.444; C2_mean_probability+evidence: macro-F1 0.484, HIGH recall 0.333; C3_prefer_mistral+evidence: macro-F1 0.490, HIGH recall 0.444; C4_max_severity(reference): macro-F1 0.449, HIGH recall 0.444; C5_rules_only(reference): macro-F1 0.248, HIGH recall 0.000",
+        "Every student disagreement is now flagged for review (model_disagreement warning)."
+      ]
+    },
+    {
+      "id": "functional_suite",
+      "provenance": "synthetic_functional",
+      "n": 45,
+      "title": "Synthetic functional suite (45 rubric-labelled cases; not an accuracy estimate on real text)",
+      "systems": {
+        "trustlens_final": {
+          "accuracy": 0.8,
+          "macro_f1": 0.8007,
+          "weighted_f1": 0.8007,
+          "HIGH_recall": 0.8,
+          "high_false_negatives": 3,
+          "n": 45,
+          "confusion_matrix": {
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "rows": "expected",
+            "cols": "final",
+            "matrix": [
+              [
+                10,
+                5,
+                0
+              ],
+              [
+                1,
+                14,
+                0
+              ],
+              [
+                3,
+                0,
+                12
+              ]
+            ]
+          }
+        },
+        "mistral_student": {
+          "accuracy": 0.5333,
+          "n": 45
+        },
+        "gptoss_student": {
+          "accuracy": 0.3333,
+          "n": 45
+        }
+      },
+      "limitations": [
+        "Sensitive values detected: 33/37 (type-correct 32); 4 left after redact-all.",
+        "Non-sensitive phrases preserved: 48/50; reassessed risk never higher: 45/45.",
+        "Context safeguards: 3/3 checks passed."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": "mistral_repro-b55edfeb2947",
+  "teacher": "Mistral-7B",
+  "teacher_key": "mistral",
+  "mode": "repro",
+  "labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "label2id": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 2
+  },
+  "id2label": {
+    "0": "LOW",
+    "1": "MEDIUM",
+    "2": "HIGH"
+  },
+  "max_len": 512,
+  "base_model": "distilbert-base-uncased",
+  "training_config": {
+    "teacher": "mistral",
+    "mode": "repro",
+    "model_name": "distilbert-base-uncased",
+    "max_len": 512,
+    "batch_size": 8,
+    "epochs": 5,
+    "lr": 1e-05,
+    "seed": 42,
+    "precision": "fp32",
+    "limit_rows": null,
+    "run_name": "mistral_repro",
+    "extra": {}
+  },
+  "best_checkpoint": null,
+  "data_manifest_sha256": "f4a8959c1df67b367dae0d21ec1fa97bb6e7d6691647636f859e5483795d0c25"
+}
