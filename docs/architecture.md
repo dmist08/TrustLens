@@ -10,7 +10,7 @@ Browser (React + Tabler SPA)  ──same origin──▶  FastAPI (backend/app)
                                                  └─ redaction and reassessment
 ```
 
-The service is stateless. A request is processed in memory and nothing is stored. Logs record metadata such as timings and counts, never text or detected values.
+The application is stateless. Each request is processed in memory, and TrustLens does not write submitted text or detected values to a database or to files. Logs record metadata such as timings and counts, never text or detected values. This describes the application only: the hosting provider's own retention (request handling, platform logs) has not been verified independently.
 
 ## Assessment pipeline (`backend/app/pipeline.py`)
 

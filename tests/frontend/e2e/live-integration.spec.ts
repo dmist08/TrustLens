@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
 
 /**
  * LIVE INTEGRATION SUITE (NO API MOCKING / NO page.route INTERCEPTION).
@@ -7,9 +9,75 @@ import { expect, test } from '@playwright/test';
  */
 
 const VALID_RISKS = ['LOW', 'MEDIUM', 'HIGH'] as const;
+const SCREENSHOT_DIR = path.resolve(import.meta.dirname, '..', 'screenshots');
+fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+
+/**
+ * STRICT PRODUCTION MODE (TRUSTLENS_LIVE_STRICT=1, used for release gating).
+ * Without it the suite also accepts `partial` / `unavailable` (rules-only)
+ * backends so local fallback behaviour stays covered. With it, a rules-only or
+ * partially loaded deployment FAILS: health must be ready, both students loaded
+ * on CPU with the checkpoint IDs pinned in evaluation/deployed_models.json,
+ * mock mode off, and a real analysis must return available predictions from
+ * both models.
+ */
+const STRICT = process.env.TRUSTLENS_LIVE_STRICT === '1';
+const MODEL_KEYS = ['gptoss_student', 'mistral_student'] as const;
+const DEPLOYED_MODELS = JSON.parse(
+  fs.readFileSync(
+    path.resolve(import.meta.dirname, '..', '..', '..', 'evaluation', 'deployed_models.json'),
+    'utf-8',
+  ),
+) as Record<(typeof MODEL_KEYS)[number], { version: string }>;
+const EXPECTED_VERSIONS = Object.fromEntries(
+  MODEL_KEYS.map((k) => [k, DEPLOYED_MODELS[k].version]),
+) as Record<(typeof MODEL_KEYS)[number], string>;
 
 test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
-  test('1. live health, model availability, zero mock fallback, and SPA deep-link refreshes', async ({
+  test('0. strict production gate: both models ready with expected checkpoints and genuine predictions', async ({
+    page,
+    request,
+  }) => {
+    test.skip(!STRICT, 'Release gate runs only with TRUSTLENS_LIVE_STRICT=1');
+
+    const healthRes = await request.get('/api/health', { timeout: 180_000 });
+    expect(healthRes.status()).toBe(200);
+    const health = await healthRes.json();
+    expect(health.status).toBe('ready');
+    expect(health.mock_mode).toBe(false);
+    for (const k of MODEL_KEYS) {
+      expect(health.models[k].status).toBe('loaded');
+      expect(health.models[k].device).toBe('cpu');
+      expect(health.models[k].version).toBe(EXPECTED_VERSIONS[k]);
+    }
+
+    // Genuine inference through the browser UI (synthetic text only).
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await expect(page.getByTestId('backend-status-button')).toContainText('Ready (2 models)');
+    await expect(page.getByTestId('dev-mock-badge')).toHaveCount(0);
+    await page
+      .getByTestId('analyzer-textarea')
+      .fill('Synthetic release check: contact Jordan Example at jordan.example@example.org.');
+    const analyzePromise = page.waitForResponse(
+      (r) => r.url().endsWith('/api/analyze') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('analyze-button').click();
+    const resp = await analyzePromise;
+    expect(resp.status()).toBe(200);
+    const json = await resp.json();
+    expect(json.mock).toBe(false);
+    expect(VALID_RISKS).toContain(json.final_risk);
+    for (const k of MODEL_KEYS) {
+      expect(json.models[k].status).toBe('available');
+      expect(VALID_RISKS).toContain(json.models[k].label);
+      expect(json.model_versions[k]).toBe(EXPECTED_VERSIONS[k]);
+    }
+    expect(json.decision_source).not.toBe('rules_only');
+    await expect(page.getByTestId('analysis-results')).toBeVisible();
+  });
+
+  test('1. live health, model availability, zero mock fallback, and SPA deep-link compatibility', async ({
     page,
     request,
   }) => {
@@ -27,6 +95,7 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     const health = await healthRes.json();
 
     expect(['ready', 'partial', 'unavailable']).toContain(health.status);
+    if (STRICT) expect(health.status).toBe('ready');
     expect(health.mock_mode).toBe(false);
     expect(health.models).toHaveProperty('gptoss_student');
     expect(health.models).toHaveProperty('mistral_student');
@@ -41,19 +110,31 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     // Header indicator must faithfully reflect /api/health model availability
     const statusBtn = page.getByTestId('backend-status-button');
     if (health.status === 'ready') {
-      await expect(statusBtn).toContainText('Both models loaded');
+      await expect(statusBtn).toContainText('Ready (2 models)');
     } else if (health.status === 'partial') {
       await expect(statusBtn).toContainText('Partial model availability');
     } else {
-      await expect(statusBtn).toContainText('models not loaded');
+      await expect(statusBtn).toContainText('rules-only');
     }
 
-    // Deep-link navigation + full browser reload served through FastAPI SPA fallback
-    for (const route of ['/redact', '/evaluation', '/methodology', '/']) {
-      await page.goto(route);
-      await page.reload();
-      await expect(page.locator('#main-content')).toBeVisible();
-    }
+    // Legacy deep-link routes + browser reload served through FastAPI SPA fallback
+    await page.goto('/redact');
+    await expect(page.getByTestId('redact-empty-state')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('redact-empty-state')).toBeVisible();
+
+    await page.goto('/evaluation');
+    await expect(page.getByTestId('evaluation-content')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('evaluation-content')).toBeVisible();
+
+    await page.goto('/methodology');
+    await expect(page.getByTestId('methodology-content')).toBeVisible();
+
+    await page.goto('/');
+    await expect(
+      page.getByRole('heading', { name: 'Check the privacy risk of your text' }),
+    ).toBeVisible();
 
     // Unknown /api/* routes must return JSON error (not SPA HTML)
     const missingApi = await request.get('/api/nonexistent-endpoint');
@@ -64,7 +145,7 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. live examples, dual student classification, highlighting, selective redaction, and reassessment', async ({
+  test('2. live examples, classification, highlighting, inline selective redaction, and reassessment', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -87,20 +168,67 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     const healthResp = await healthPromise;
     expect(healthResp.status()).toBe(200);
     const healthJson = await healthResp.json();
+    const tag = healthJson.status === 'ready' ? 'live-models' : 'local-rules';
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-01-initial-desktop-${tag}.png`),
+      fullPage: true,
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-02-initial-mobile-${tag}.png`),
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
 
     const examplesResp = await examplesPromise;
     expect(examplesResp.status()).toBe(200);
     const examplesJson = await examplesResp.json();
     expect(Array.isArray(examplesJson.examples)).toBe(true);
-    expect(examplesJson.examples.length).toBeGreaterThanOrEqual(12);
+    expect(examplesJson.examples.length).toBeGreaterThanOrEqual(14);
 
-    // Load identifiable contact/employee example via UI modal
-    await page.getByTestId('open-example-library').click();
-    await expect(page.getByTestId('example-library-modal')).toBeVisible();
-    await expect(
-      page.getByTestId('example-library-modal'),
-    ).toContainText('GET /api/examples');
-    await page.getByTestId('load-example-ex03_employee_contact').click();
+    // LOW-risk real inference check (`ex01_general_no_pii`)
+    await page
+      .getByTestId('quick-example-select')
+      .selectOption('ex01_general_no_pii');
+    const lowPromise = page.waitForResponse(
+      (r) =>
+        r.url().endsWith('/api/analyze') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('analyze-button').click();
+    const lowResp = await lowPromise;
+    expect(lowResp.status()).toBe(200);
+    await expect(page.getByTestId('analysis-results')).toBeVisible();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-04-low-risk-${tag}.png`),
+      fullPage: true,
+    });
+
+    // HIGH-risk real inference check (`ex05_medical_identifiable`)
+    await page
+      .getByTestId('quick-example-select')
+      .selectOption('ex05_medical_identifiable');
+    await expect(page.getByTestId('analysis-results')).toHaveCount(0);
+    const highPromise = page.waitForResponse(
+      (r) =>
+        r.url().endsWith('/api/analyze') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('analyze-button').click();
+    const highResp = await highPromise;
+    expect(highResp.status()).toBe(200);
+    await expect(page.getByTestId('risk-badge').first()).toContainText('HIGH RISK');
+    await page.getByTestId('toggle-tech-details').click();
+    await expect(page.getByTestId('model-card-gptoss')).toBeVisible();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-05-high-risk-tech-${tag}.png`),
+      fullPage: true,
+    });
+
+    // Load identifiable contact/employee example via single grouped native dropdown
+    await page
+      .getByTestId('quick-example-select')
+      .selectOption('ex03_employee_contact');
 
     // Submit genuine POST /api/analyze request
     const analyzePromise = page.waitForResponse(
@@ -160,9 +288,10 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       page.getByTestId(`entity-revealed-${firstEnt.id}`),
     ).toContainText(inputText.slice(firstEnt.start, firstEnt.end));
 
-    // Navigate to Redact & Compare, apply selective redaction via POST /api/redact
-    await page.getByTestId('go-to-redact-button').click();
-    await expect(page).toHaveURL(/\/redact$/);
+    // Reveal inline redaction on same page (/), apply selective redaction via POST /api/redact
+    await page.getByTestId('reveal-redact-button').click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByTestId('redact-section')).toBeVisible();
 
     const redactPromise = page.waitForResponse(
       (r) => r.url().endsWith('/api/redact') && r.request().method() === 'POST',
@@ -198,14 +327,23 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       compareJson.delta.edited_risk,
     );
 
-    // Clear Workspace resets input, analysis and redaction state completely
-    await page.getByTestId('return-to-analyzer-button').click();
-    await expect(page).toHaveURL(/\/$/);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-analyzer-reassess-${tag}.png`),
+      fullPage: true,
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-11-mobile-reassess-${tag}.png`),
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Clear Workspace resets input, analysis and inline redaction completely
     await page.getByTestId('clear-workspace-button').click();
     await expect(page.getByTestId('analyzer-textarea')).toHaveValue('');
     await expect(page.getByTestId('analysis-results')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Redact & Compare' }).click();
-    await expect(page.getByTestId('redact-empty-state')).toBeVisible();
+    await expect(page.getByTestId('redact-section')).toHaveCount(0);
 
     // Check zero sensitive browser persistence
     const persistence = await page.evaluate(() => ({
@@ -252,7 +390,7 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       await expect(surface).toContainText(sliced);
     }
 
-    // Genuine backend validation & limit errors (empty text, extra unknown field, >10k chars, unknown entity ID)
+    // Genuine backend validation & limit errors
     const emptyErr = await request.post('/api/analyze', { data: { text: '' } });
     expect(emptyErr.status()).toBe(422);
 
@@ -279,15 +417,21 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     expect(badEntityBody.error?.code).toBe('unknown_entity_ids');
   });
 
-  test('4. live /api/metrics provenance separation and live /api/methodology', async ({
+  test('4. live /api/metrics ordering & provenance separation, and live /api/methodology', async ({
     page,
+    request,
   }) => {
+    const hRes = await request.get('/api/health');
+    const hJson = await hRes.json();
+    const tag = hJson.status === 'ready' ? 'live-models' : 'local-rules';
+
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
 
     const metricsPromise = page.waitForResponse((r) =>
       r.url().endsWith('/api/metrics'),
     );
-    await page.goto('/evaluation');
+    await page.getByTestId('toggle-evaluation').click();
     const metricsResp = await metricsPromise;
     expect(metricsResp.status()).toBe(200);
     const metricsJson = await metricsResp.json();
@@ -304,7 +448,10 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
     ) {
       await expect(
         page.getByTestId('metrics-section-human_eval_systems'),
-      ).toContainText('HIGH Recall');
+      ).toContainText('149 LOW');
+      await expect(
+        page.getByTestId('metrics-section-human_eval_systems'),
+      ).toContainText('detected 15 of 45 HIGH');
     }
 
     // Ensure historical metrics never appear labeled as Measured (TrustLens)
@@ -319,14 +466,26 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       expect(histText).toMatch(/Historical (Paper|Recomputed)/);
     }
 
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-09-evaluation-${tag}.png`),
+      fullPage: true,
+    });
+
+    await page.getByTestId('toggle-evaluation').click();
+
     const methPromise = page.waitForResponse((r) =>
       r.url().endsWith('/api/methodology'),
     );
-    await page.goto('/methodology');
+    await page.getByTestId('toggle-methodology').click();
     const methResp = await methPromise;
     expect(methResp.status()).toBe(200);
     await expect(page.getByTestId('methodology-content')).toContainText(
       'Source: GET /api/methodology',
     );
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `live-10-methodology-${tag}.png`),
+      fullPage: true,
+    });
   });
 });

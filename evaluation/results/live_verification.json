@@ -1,12 +1,12 @@
 {
  "dkmist08": {
   "base": "https://dkmist08--trustlens.us-east.modal.run",
-  "checked_at": "2026-12-07T05:33:36+0530",
+  "checked_at": "2026-12-08T02:51:46+0530",
   "passed": true,
   "failed": [],
-  "first_health_seconds": 20.29,
-  "warm_analyze_server_ms_median": 101.3,
-  "max_length_request_seconds": 3.41,
+  "first_health_seconds": 0.89,
+  "warm_analyze_server_ms_median": 62.0,
+  "max_length_request_seconds": 3.24,
   "checks_passed": "28/28",
   "model_versions": {
    "gptoss_student": "gptoss_aug-8aa43135a475",
@@ -245,12 +245,12 @@
  },
  "hari-work036": {
   "base": "https://hari-work036--trustlens.us-east.modal.run",
-  "checked_at": "2026-12-07T05:34:10+0530",
+  "checked_at": "2026-12-08T02:48:40+0530",
   "passed": true,
   "failed": [],
-  "first_health_seconds": 15.62,
-  "warm_analyze_server_ms_median": 52.1,
-  "max_length_request_seconds": 3.02,
+  "first_health_seconds": 22.51,
+  "warm_analyze_server_ms_median": 97.8,
+  "max_length_request_seconds": 3.9,
   "checks_passed": "28/28",
   "model_versions": {
    "gptoss_student": "gptoss_aug-8aa43135a475",
@@ -488,7 +488,7 @@
   }
  },
  "parity_primary_vs_backup": {
-  "other": "https://dkmist08--trustlens.us-east.modal.run",
+  "other": "https://hari-work036--trustlens.us-east.modal.run",
   "probes": {
    "plain": {
     "same_labels": true,
@@ -523,10 +523,22 @@
   },
   "identical": true
  },
+ "parity_vs_previous_release": "probe labels, scores, entities and rules identical to the 2026-12-07 release on both hosts",
  "parity_vs_previous_ednilfire_deployment": "labels, scores, entities and rules identical on all probes (checked 2026-12-07 before ednilfire was stopped); only the new additive review warnings differed",
  "live_browser_suite": {
-  "dkmist08": "4/4 passed",
-  "hari-work036": "4/4 passed"
+  "dkmist08": "5/5 passed (strict production mode, TRUSTLENS_LIVE_STRICT=1)",
+  "hari-work036": "5/5 passed (strict production mode, TRUSTLENS_LIVE_STRICT=1)"
+ },
+ "frontend_bundle": {
+  "assets/charts-gXiyXLlS.js": "c9210b6564c6e538e4e6dc74edc3a11f37d00c5ceb6d45e05dfc428ef4b810e6",
+  "assets/index-4wYUW1Jm.css": "f562df38b1e383b314e610fe6a03620bf993a9058b178e69076b1e1169856cc4",
+  "assets/index-Dzuf8-hx.js": "163b7981e2a770d0a251752673e929eb3f0844d570fff762a3748cdad0fe0260",
+  "assets/vendor-DFE8gZdg.js": "7703d957b7b6b2fcef402d6ed8e77354850c82db103b4437c2789b7e1d1a9f97",
+  "index.html": "10c637fe4371cc24d7dde2b94f0dcbb9586dbc75f09edd373143b947500d56de"
+ },
+ "frontend_bundle_served_identically": {
+  "dkmist08": true,
+  "hari-work036": true
  },
  "provenance": "synthetic inputs only; produced by deploy/verify_live.py"
 }

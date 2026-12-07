@@ -6,7 +6,7 @@ The project extends the LLM-as-a-Judge privacy classification approach of the or
 
 **Live site:** https://dkmist08--trustlens.us-east.modal.run. The first request after a period of inactivity takes about 15–20 seconds while the models load. Please use synthetic text only.
 
-![Analyzer page showing a medium-risk assessment, highlighted entities and a model-disagreement notice](docs/screenshots/analyzer.png)
+![The TrustLens page on the live site with both student models loaded: a synthetic medical record assessed HIGH by a protective rule, a model-disagreement notice and highlighted sensitive details](docs/screenshots/analyzer.png)
 
 ## What it does
 
@@ -15,13 +15,13 @@ The project extends the LLM-as-a-Judge privacy classification approach of the or
 - **Evidence rules.** The rules can raise, but never lower, the model result when there is clear evidence such as a government ID, financial data, credentials, or health information linked to a person.
 - **Explanations.** Every decision is explained deterministically: which model said what, which rule fired, and on which evidence.
 - **Redaction and reassessment.** You can redact selected details and compare the risk before and after.
-- **Evaluation page.** Results from the original paper are kept separate from the results measured in this project.
+- **One page.** Analysis, redaction and reassessment happen on a single page. Technical details, the evaluation results and the methodology are collapsed sections at the bottom. In the evaluation section, results from the original paper are kept separate from the results measured in this project. The old `/redact`, `/evaluation` and `/methodology` links still open the matching section.
 
 TrustLens is an assessment aid. It can miss information or mislabel it, and redaction does not guarantee anonymity. A LOW result means that no strong risk indicators were found; it does not mean the text is safe to share.
 
 ## How it works
 
-Text goes through PII detection and both classifiers. The two predictions are combined: when they disagree, their scores are averaged, a policy selected on held-out validation data. Evidence rules can then raise the level, and the response reports review flags and the reasons behind the result. The service is stateless and stores nothing.
+Text goes through PII detection and both classifiers. The two predictions are combined: when they disagree, their scores are averaged, a policy selected on held-out validation data. Evidence rules can then raise the level, and the response reports review flags and the reasons behind the result. The application keeps no record of submitted text: it does not write inputs to a database or to files, and it does not log raw text or detected values. In the browser, state stays in memory and is cleared on reload or Clear. Submitted text is still sent to the hosted backend, and the hosting provider's own retention has not been verified independently.
 
 See [docs/architecture.md](docs/architecture.md) for details.
 
@@ -67,7 +67,8 @@ Further documentation:
 - **Noisy teacher labels.** The two teacher LLMs agree on only 34.5% of the texts they both labelled.
 - **Weak HIGH detection by the GPT-OSS student.** It learned from tagged synthetic data and rarely predicts HIGH on natural text.
 - **Small, inspected human set.** The human evaluation set is small (250 texts, few HIGH) and has been inspected during development, so the confidence intervals are wide.
-- **Detector coverage.** The PII detector misses some credential phrasings and non-English addresses, and sometimes treats identifier-dense English text as non-English.
+- **Detector coverage.** The PII detector misses some credential phrasings and non-English addresses.
+- **False non-English warnings.** Identifier- or placeholder-heavy English, such as key/value records, log lines and redacted drafts, can trigger a "does not appear to be English" warning. This affects 4 of the 14 demo examples. The warning only adds a review flag and does not change the risk level ([details](evaluation/EVALUATION_REPORT.md#6-limitations)).
 - **Uncalibrated, English-focused models.** Model scores are uncalibrated, and the models were trained on English text.
 - **Hosting retention.** The retention behaviour of the hosting provider's infrastructure has not been verified independently.
 

@@ -162,5 +162,11 @@ Local CPU end-to-end latency (2 threads): median 0.54 s, warm. A 10,000-characte
 - Scores are uncalibrated.
 - The human set has been inspected during development (diagnosis of the combination policy), so later human-set comparisons are not independent confirmation.
 - The PII detector misses some credential phrasings (no colon after "password"/"PIN", custom API-key formats) and some non-English addresses. Non-English identifiers are treated as uncertain candidates.
+- **False "non-English" warnings on identifier-heavy English.** `likely_english()` (backend/app/pii.py) flags a text with at least 6 word tokens as non-English when fewer than 12% of its tokens are common English stop-words. Key/value records, log lines, terse tickets and placeholder-heavy redacted drafts are English, but they contain almost no stop-words. Reproduced by `python evaluation/language_warning_diagnosis.py` (results/language_warning_diagnosis.json):
+  - all 4 identifier- or placeholder-heavy synthetic English cases are flagged, with ratio 0.0;
+  - 4 of the 14 shipped English demo examples are flagged: ex03, ex06, ex09 and ex13, with ratios 0.05–0.07;
+  - Spanish and Hindi controls are correctly flagged.
+
+  The flag adds the `non_english` warning and a review reason (`review_required`). It does not change `final_risk`, model predictions, entities or redaction. The heuristic is left unchanged in this release, and the warning is still shown.
 - The students over-assess masked identifiers and field references (both predict MEDIUM). The rules only raise levels, so they cannot correct this.
 - One Enron training text overlapped a survey item (`enron_02493`, contained in survey item 49). It is excluded from the val/aug training data but kept in the historical repro run, to stay faithful to the historical protocol.

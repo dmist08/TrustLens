@@ -50,6 +50,21 @@ function toApiErrorInfo(err: unknown): ApiErrorInfo {
   };
 }
 
+function contextsEqual(a: AnalyzeContext, b: AnalyzeContext): boolean {
+  return (
+    a.audience === b.audience &&
+    a.text_type === b.text_type &&
+    a.purpose === b.purpose &&
+    a.data_origin === b.data_origin &&
+    (a.context_note || null) === (b.context_note || null)
+  );
+}
+
+function makeSelectionSig(entityIds: string[], style: RedactionStyle): string {
+  const sorted = [...entityIds].sort();
+  return `${style}:${sorted.join(',')}`;
+}
+
 export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
@@ -63,11 +78,13 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     health?.limits?.max_context_note_chars ?? DEFAULT_MAX_CONTEXT_NOTE_CHARS;
 
   const [inputText, setInputTextState] = useState<string>('');
-  const [context, setContext] = useState<AnalyzeContext>(DEFAULT_CONTEXT);
+  const [context, setContextState] = useState<AnalyzeContext>(DEFAULT_CONTEXT);
   const [activeExample, setActiveExample] = useState<DemoExample | null>(null);
 
   const [analysis, setAnalysis] = useState<AnalyzeResponse | null>(null);
   const [analyzedTextSnapshot, setAnalyzedTextSnapshot] = useState<string>('');
+  const [analyzedContextSnapshot, setAnalyzedContextSnapshot] =
+    useState<AnalyzeContext | null>(null);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [analyzeWarmingSlow, setAnalyzeWarmingSlow] = useState<boolean>(false);
   const [analyzeError, setAnalyzeError] = useState<ApiErrorInfo | null>(null);
@@ -75,6 +92,9 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
   const [selectedEntityIds, setSelectedEntityIds] = useState<string[]>([]);
   const [redactionStyle, setRedactionStyle] =
     useState<RedactionStyle>('placeholder');
+  const [appliedSelectionSig, setAppliedSelectionSig] = useState<string | null>(
+    null,
+  );
   const [redactedText, setRedactedText] = useState<string>('');
   const [redactedDirty, setRedactedDirty] = useState<boolean>(false);
   const [redacting, setRedacting] = useState<boolean>(false);
@@ -95,10 +115,52 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
   >('builtin_synthetic_fallback');
   const [examplesLoading, setExamplesLoading] = useState<boolean>(false);
 
+  const inputTextRef = useRef<string>(inputText);
+  const contextRef = useRef<AnalyzeContext>(context);
+  inputTextRef.current = inputText;
+  contextRef.current = context;
+
   const analyzeAbortRef = useRef<AbortController | null>(null);
+  const redactAbortRef = useRef<AbortController | null>(null);
+  const compareAbortRef = useRef<AbortController | null>(null);
   const analyzeSeqRef = useRef<number>(0);
   const redactSeqRef = useRef<number>(0);
   const compareSeqRef = useRef<number>(0);
+
+  const invalidateResultsAndInFlight = useCallback(() => {
+    analyzeAbortRef.current?.abort();
+    analyzeAbortRef.current = null;
+    redactAbortRef.current?.abort();
+    redactAbortRef.current = null;
+    compareAbortRef.current?.abort();
+    compareAbortRef.current = null;
+
+    analyzeSeqRef.current += 1;
+    redactSeqRef.current += 1;
+    compareSeqRef.current += 1;
+
+    setAnalyzing(false);
+    setAnalyzeWarmingSlow(false);
+    setAnalysis(null);
+    setAnalyzedTextSnapshot('');
+    setAnalyzedContextSnapshot(null);
+    setAnalyzeError(null);
+
+    setSelectedEntityIds([]);
+    setRedactionStyle('placeholder');
+    setAppliedSelectionSig(null);
+    setRedactedText('');
+    setRedactedDirty(false);
+    setRedacting(false);
+    setRedactError(null);
+    setRedactWarnings([]);
+    setAppliedRedactions([]);
+    setSkippedEntityIds([]);
+
+    setComparison(null);
+    setComparing(false);
+    setCompareError(null);
+  }, []);
 
   const refreshHealth = useCallback(async () => {
     setHealthLoading(true);
@@ -145,41 +207,60 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => controller.abort();
   }, []);
 
-  const setInputText = useCallback((text: string) => {
-    setInputTextState(text);
-    setAnalyzeError(null);
-  }, []);
+  const setInputText = useCallback(
+    (text: string) => {
+      const changed = text !== inputTextRef.current;
+      inputTextRef.current = text;
+      setInputTextState(text);
+      if (changed) {
+        setActiveExample((prev) => (prev && prev.text === text ? prev : null));
+        invalidateResultsAndInFlight();
+      } else {
+        setAnalyzeError(null);
+      }
+    },
+    [invalidateResultsAndInFlight],
+  );
 
-  const loadExample = useCallback((example: DemoExample) => {
-    analyzeAbortRef.current?.abort();
-    analyzeSeqRef.current += 1;
-    setAnalyzing(false);
-    setInputTextState(example.text);
-    setContext({ ...example.context });
-    setActiveExample(example);
-    setAnalysis(null);
-    setAnalyzedTextSnapshot('');
-    setAnalyzeError(null);
-    setSelectedEntityIds([]);
-    setRedactedText('');
-    setRedactedDirty(false);
-    setRedactError(null);
-    setRedactWarnings([]);
-    setAppliedRedactions([]);
-    setSkippedEntityIds([]);
-    setComparison(null);
-    setCompareError(null);
-  }, []);
+  const setContext = useCallback<React.Dispatch<React.SetStateAction<AnalyzeContext>>>(
+    (updater) => {
+      const prev = contextRef.current;
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      contextRef.current = next;
+      setContextState(next);
+      if (!contextsEqual(prev, next)) {
+        invalidateResultsAndInFlight();
+      }
+    },
+    [invalidateResultsAndInFlight],
+  );
+
+  const loadExample = useCallback(
+    (example: DemoExample) => {
+      invalidateResultsAndInFlight();
+      inputTextRef.current = example.text;
+      const nextCtx = { ...example.context };
+      contextRef.current = nextCtx;
+      setInputTextState(example.text);
+      setContextState(nextCtx);
+      setActiveExample(example);
+    },
+    [invalidateResultsAndInFlight],
+  );
 
   const cancelAnalysis = useCallback(() => {
     analyzeAbortRef.current?.abort();
     analyzeAbortRef.current = null;
     analyzeSeqRef.current += 1;
     setAnalyzing(false);
+    setAnalyzeWarmingSlow(false);
   }, []);
 
   const runAnalysis = useCallback(async () => {
-    const trimmed = inputText.trim();
+    const snapshotText = inputTextRef.current;
+    const snapshotContext = { ...contextRef.current };
+    const trimmed = snapshotText.trim();
+
     if (!trimmed) {
       setAnalyzeError({
         message: 'Enter or load text to analyze before submitting.',
@@ -194,9 +275,9 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
-    if (inputText.length > maxTextChars) {
+    if (snapshotText.length > maxTextChars) {
       setAnalyzeError({
-        message: `Text is ${inputText.length} characters, exceeding the maximum allowed length of ${maxTextChars} characters.`,
+        message: `Text is ${snapshotText.length} characters, exceeding the maximum allowed length of ${maxTextChars} characters.`,
         statusCode: 413,
         code: 'text_too_long',
         details: [],
@@ -209,9 +290,19 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     }
 
     analyzeAbortRef.current?.abort();
+    redactAbortRef.current?.abort();
+    compareAbortRef.current?.abort();
     const controller = new AbortController();
     analyzeAbortRef.current = controller;
     const seq = ++analyzeSeqRef.current;
+    redactSeqRef.current += 1;
+    compareSeqRef.current += 1;
+    redactAbortRef.current = null;
+    compareAbortRef.current = null;
+    // The superseded redaction/comparison `finally` blocks see a stale seq and
+    // skip their busy-flag reset, so reset those flags here.
+    setRedacting(false);
+    setComparing(false);
 
     setAnalyzing(true);
     setAnalyzeWarmingSlow(false);
@@ -221,22 +312,27 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     }, 3000);
 
     try {
-      const snapshotText = inputText;
       const res = await analyzeText(
         {
           text: snapshotText,
-          ...context,
+          ...snapshotContext,
         },
         controller.signal,
       );
 
       if (seq !== analyzeSeqRef.current) return;
 
+      const defaultSelected = res.entities
+        .filter((e) => e.redactable)
+        .map((e) => e.id);
+      const defaultStyle: RedactionStyle = 'placeholder';
+
       setAnalysis(res);
       setAnalyzedTextSnapshot(snapshotText);
-      setSelectedEntityIds(
-        res.entities.filter((e) => e.redactable).map((e) => e.id),
-      );
+      setAnalyzedContextSnapshot(snapshotContext);
+      setSelectedEntityIds(defaultSelected);
+      setRedactionStyle(defaultStyle);
+      setAppliedSelectionSig(makeSelectionSig(defaultSelected, defaultStyle));
       setRedactedText(res.redacted_text ?? snapshotText);
       setRedactedDirty(false);
       setRedactError(null);
@@ -258,34 +354,61 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
         setAnalyzing(false);
       }
     }
-  }, [inputText, context, maxTextChars]);
+  }, [maxTextChars]);
 
   const setRedactedTextManual = useCallback((text: string) => {
+    // A manual edit supersedes any in-flight redaction: a late /api/redact
+    // response must never overwrite newer user text.
+    redactAbortRef.current?.abort();
+    redactAbortRef.current = null;
+    redactSeqRef.current += 1;
+    setRedacting(false);
+    compareAbortRef.current?.abort();
+    compareAbortRef.current = null;
+    compareSeqRef.current += 1;
     setRedactedText(text);
     setRedactedDirty(true);
+    setComparison(null);
+    setComparing(false);
     setCompareError(null);
   }, []);
 
   const applySelectedRedaction = useCallback(async () => {
-    const baseText = analyzedTextSnapshot || inputText;
+    const baseText = analyzedTextSnapshot || inputTextRef.current;
+    const baseContext = analyzedContextSnapshot ?? contextRef.current;
     if (!baseText.trim() || !analysis) return;
 
+    redactAbortRef.current?.abort();
+    compareAbortRef.current?.abort();
+    const controller = new AbortController();
+    redactAbortRef.current = controller;
     const seq = ++redactSeqRef.current;
+    compareSeqRef.current += 1;
+
+    const targetIds = [...selectedEntityIds];
+    const targetStyle = redactionStyle;
+
     setRedacting(true);
     setRedactError(null);
+    setComparing(false);
+    setCompareError(null);
 
     try {
-      const res = await redactText({
-        text: baseText,
-        entity_ids: selectedEntityIds,
-        style: redactionStyle,
-        reassess: false,
-        ...context,
-      });
+      const res = await redactText(
+        {
+          text: baseText,
+          entity_ids: targetIds,
+          style: targetStyle,
+          reassess: false,
+          ...baseContext,
+        },
+        controller.signal,
+      );
 
       if (seq !== redactSeqRef.current) return;
 
       setRedactedText(res.redacted_text);
+      setAppliedSelectionSig(makeSelectionSig(targetIds, targetStyle));
       setRedactedDirty(true);
       setRedactWarnings(res.warnings);
       setAppliedRedactions(res.applied);
@@ -293,7 +416,10 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       setComparison(null);
     } catch (err) {
       if (seq !== redactSeqRef.current) return;
-      setRedactError(toApiErrorInfo(err));
+      const info = toApiErrorInfo(err);
+      if (!info.isAborted) {
+        setRedactError(info);
+      }
     } finally {
       if (seq === redactSeqRef.current) {
         setRedacting(false);
@@ -301,18 +427,18 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [
     analysis,
+    analyzedContextSnapshot,
     analyzedTextSnapshot,
-    context,
-    inputText,
     redactionStyle,
     selectedEntityIds,
   ]);
 
   const runComparison = useCallback(async () => {
-    const originalText = analyzedTextSnapshot || inputText;
+    const originalText = analyzedTextSnapshot || inputTextRef.current;
+    const baseContext = analyzedContextSnapshot ?? contextRef.current;
     if (!originalText.trim() || !redactedText.trim()) {
       setCompareError({
-        message: 'Both original and edited text are required for comparison.',
+        message: 'Both original and edited text are required for reassessment.',
         statusCode: null,
         code: 'empty_input',
         details: [],
@@ -324,16 +450,23 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
+    compareAbortRef.current?.abort();
+    const controller = new AbortController();
+    compareAbortRef.current = controller;
     const seq = ++compareSeqRef.current;
+
     setComparing(true);
     setCompareError(null);
 
     try {
-      const res = await compareTexts({
-        original_text: originalText,
-        edited_text: redactedText,
-        ...context,
-      });
+      const res = await compareTexts(
+        {
+          original_text: originalText,
+          edited_text: redactedText,
+          ...baseContext,
+        },
+        controller.signal,
+      );
 
       if (seq !== compareSeqRef.current) return;
 
@@ -341,15 +474,20 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       setRedactedDirty(false);
     } catch (err) {
       if (seq !== compareSeqRef.current) return;
-      setCompareError(toApiErrorInfo(err));
+      const info = toApiErrorInfo(err);
+      if (!info.isAborted) {
+        setCompareError(info);
+      }
     } finally {
       if (seq === compareSeqRef.current) {
         setComparing(false);
       }
     }
-  }, [analyzedTextSnapshot, context, inputText, redactedText]);
+  }, [analyzedContextSnapshot, analyzedTextSnapshot, redactedText]);
 
   const clearComparison = useCallback(() => {
+    compareAbortRef.current?.abort();
+    compareAbortRef.current = null;
     compareSeqRef.current += 1;
     setComparison(null);
     setCompareError(null);
@@ -357,30 +495,18 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   const clearWorkspace = useCallback(() => {
-    analyzeAbortRef.current?.abort();
-    analyzeSeqRef.current += 1;
-    redactSeqRef.current += 1;
-    compareSeqRef.current += 1;
-
+    invalidateResultsAndInFlight();
+    inputTextRef.current = '';
+    contextRef.current = DEFAULT_CONTEXT;
     setInputTextState('');
-    setContext(DEFAULT_CONTEXT);
+    setContextState(DEFAULT_CONTEXT);
     setActiveExample(null);
-    setAnalysis(null);
-    setAnalyzedTextSnapshot('');
-    setAnalyzing(false);
-    setAnalyzeError(null);
-    setSelectedEntityIds([]);
-    setRedactedText('');
-    setRedactedDirty(false);
-    setRedacting(false);
-    setRedactError(null);
-    setRedactWarnings([]);
-    setAppliedRedactions([]);
-    setSkippedEntityIds([]);
-    setComparison(null);
-    setComparing(false);
-    setCompareError(null);
-  }, []);
+  }, [invalidateResultsAndInFlight]);
+
+  const selectionDirty = useMemo(() => {
+    if (!analysis || appliedSelectionSig === null) return false;
+    return makeSelectionSig(selectedEntityIds, redactionStyle) !== appliedSelectionSig;
+  }, [analysis, appliedSelectionSig, redactionStyle, selectedEntityIds]);
 
   const value = useMemo<TrustLensState>(
     () => ({
@@ -399,6 +525,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       loadExample,
       analysis,
       analyzedTextSnapshot,
+      analyzedContextSnapshot,
       analyzing,
       analyzeWarmingSlow,
       analyzeError,
@@ -408,6 +535,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       setSelectedEntityIds,
       redactionStyle,
       setRedactionStyle,
+      selectionDirty,
       redactedText,
       setRedactedTextManual,
       redactedDirty,
@@ -439,10 +567,12 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       inputText,
       setInputText,
       context,
+      setContext,
       activeExample,
       loadExample,
       analysis,
       analyzedTextSnapshot,
+      analyzedContextSnapshot,
       analyzing,
       analyzeWarmingSlow,
       analyzeError,
@@ -450,6 +580,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       cancelAnalysis,
       selectedEntityIds,
       redactionStyle,
+      selectionDirty,
       redactedText,
       setRedactedTextManual,
       redactedDirty,

@@ -41,6 +41,7 @@ export interface TrustLensState {
 
   analysis: AnalyzeResponse | null;
   analyzedTextSnapshot: string;
+  analyzedContextSnapshot: AnalyzeContext | null;
   analyzing: boolean;
   analyzeWarmingSlow: boolean;
   analyzeError: ApiErrorInfo | null;
@@ -51,6 +52,7 @@ export interface TrustLensState {
   setSelectedEntityIds: React.Dispatch<React.SetStateAction<string[]>>;
   redactionStyle: RedactionStyle;
   setRedactionStyle: React.Dispatch<React.SetStateAction<RedactionStyle>>;
+  selectionDirty: boolean;
   redactedText: string;
   setRedactedTextManual: (text: string) => void;
   redactedDirty: boolean;

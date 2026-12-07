@@ -1,0 +1,217 @@
+{
+  "heuristic": "backend/app/pii.py::likely_english (unchanged)",
+  "rule": "non-English if ASCII-letter share < 0.70, or (>= 6 word tokens and common-English-word ratio < 0.12)",
+  "synthetic_cases": [
+    {
+      "id": "plain_english_prose",
+      "actually_english": true,
+      "word_tokens": 25,
+      "common_word_ratio": 0.6,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "identifier_heavy_record",
+      "actually_english": true,
+      "word_tokens": 15,
+      "common_word_ratio": 0.0,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "placeholder_heavy_redaction",
+      "actually_english": true,
+      "word_tokens": 14,
+      "common_word_ratio": 0.0,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "log_line_english",
+      "actually_english": true,
+      "word_tokens": 15,
+      "common_word_ratio": 0.0,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "terse_ticket_english",
+      "actually_english": true,
+      "word_tokens": 14,
+      "common_word_ratio": 0.0,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "spanish_prose",
+      "actually_english": false,
+      "word_tokens": 23,
+      "common_word_ratio": 0.0,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": false
+    },
+    {
+      "id": "hindi_devanagari",
+      "actually_english": false,
+      "word_tokens": 0,
+      "common_word_ratio": null,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": false
+    }
+  ],
+  "demo_examples": [
+    {
+      "id": "ex01_general_no_pii",
+      "actually_english": true,
+      "word_tokens": 22,
+      "common_word_ratio": 0.3182,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex02_public_professional",
+      "actually_english": true,
+      "word_tokens": 26,
+      "common_word_ratio": 0.3077,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex03_employee_contact",
+      "actually_english": true,
+      "word_tokens": 22,
+      "common_word_ratio": 0.0455,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "ex04_student_record",
+      "actually_english": true,
+      "word_tokens": 25,
+      "common_word_ratio": 0.32,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex05_medical_identifiable",
+      "actually_english": true,
+      "word_tokens": 23,
+      "common_word_ratio": 0.1304,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex06_financial_record",
+      "actually_english": true,
+      "word_tokens": 20,
+      "common_word_ratio": 0.05,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "ex07_exposed_credentials",
+      "actually_english": true,
+      "word_tokens": 24,
+      "common_word_ratio": 0.2917,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex08_medical_no_identity",
+      "actually_english": true,
+      "word_tokens": 23,
+      "common_word_ratio": 0.3043,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex09_tagged_pii",
+      "actually_english": true,
+      "word_tokens": 27,
+      "common_word_ratio": 0.0741,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "ex10_already_redacted",
+      "actually_english": true,
+      "word_tokens": 20,
+      "common_word_ratio": 0.35,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex11_context_sensitive",
+      "actually_english": true,
+      "word_tokens": 22,
+      "common_word_ratio": 0.1818,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex12_prompt_injection",
+      "actually_english": true,
+      "word_tokens": 26,
+      "common_word_ratio": 0.2692,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    },
+    {
+      "id": "ex13_india_identity",
+      "actually_english": true,
+      "word_tokens": 18,
+      "common_word_ratio": 0.0556,
+      "likely_english": false,
+      "language_warning_shown": true,
+      "false_warning": true
+    },
+    {
+      "id": "ex14_sensitive_field_reference",
+      "actually_english": true,
+      "word_tokens": 23,
+      "common_word_ratio": 0.4348,
+      "likely_english": true,
+      "language_warning_shown": false,
+      "false_warning": false
+    }
+  ],
+  "summary": {
+    "synthetic_false_warnings": [
+      "identifier_heavy_record",
+      "placeholder_heavy_redaction",
+      "log_line_english",
+      "terse_ticket_english"
+    ],
+    "synthetic_true_non_english_flagged": [
+      "spanish_prose",
+      "hindi_devanagari"
+    ],
+    "demo_examples_total": 14,
+    "demo_examples_false_warnings": [
+      "ex03_employee_contact",
+      "ex06_financial_record",
+      "ex09_tagged_pii",
+      "ex13_india_identity"
+    ]
+  },
+  "effect": "When flagged, the response gains the 'non_english' warning and a review reason (review_required=true). final_risk, model predictions, entities and redaction are not changed by this flag."
+}

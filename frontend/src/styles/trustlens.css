@@ -1,4 +1,4 @@
-/* TrustLens customizations layered strictly atop official Tabler CSS */
+/* TrustLens customizations layered atop official Tabler CSS */
 
 :root {
   --tblr-primary: #0054a6;
@@ -13,92 +13,89 @@ body {
   overflow-x: hidden;
 }
 
-/* Desktop flex sidebar + static topbar so layout never floats or overlaps on scroll */
-@media (min-width: 992px) {
-  .tl-page-shell {
-    display: flex;
-    flex-direction: row;
-    min-height: 100vh;
-  }
+/* Single centered academic-utility container */
+.tl-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-  .tl-sidebar {
-    position: sticky !important;
-    top: 0;
-    height: 100vh;
-    width: 15.5rem;
-    flex-shrink: 0;
-    align-self: flex-start;
-    overflow-y: auto;
-  }
+.tl-container {
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+  padding-inline: 0.875rem;
+}
 
-  .tl-sidebar > .container-fluid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    height: 100%;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-  }
+.tl-container > *,
+.tl-surface > *,
+.tl-disclosure-toggle > *,
+.row > * {
+  min-width: 0;
+}
 
-  .tl-sidebar .navbar-collapse {
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    flex: 1 1 auto;
-  }
+.tl-select-responsive {
+  width: 100%;
+  max-width: 100%;
+}
 
-  .tl-page-wrapper {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin-left: 0 !important;
+@media (min-width: 576px) {
+  .tl-select-responsive {
+    width: auto;
   }
 }
 
-.tl-sidebar {
-  background-color: #ffffff;
-  border-right: 1px solid #dce1e7;
+.table-responsive,
+.form-select,
+.form-control {
+  max-width: 100%;
 }
 
-.tl-sidebar .navbar-brand {
-  margin-inline: 0 !important;
+@media (min-width: 576px) {
+  .tl-container {
+    padding-inline: 1.5rem;
+  }
 }
 
-.tl-sidebar .nav-link {
-  color: #3b4859;
-  font-weight: 500;
-  border-radius: 4px;
-  margin: 0.125rem 0.5rem;
-  padding: 0.55rem 0.75rem;
-}
-
-.tl-sidebar .nav-link:hover {
-  background-color: #f1f5f9;
-  color: #0054a6;
-}
-
-.tl-sidebar .nav-link.active {
-  background-color: rgba(0, 84, 166, 0.08);
-  color: #0054a6;
-  font-weight: 600;
-}
-
-/* Header bar */
-.tl-topbar {
+/* Compact header bar */
+.tl-header {
   background-color: #ffffff;
   border-bottom: 1px solid #dce1e7;
-  min-height: 3.5rem;
 }
 
-/* Restrained flat research cards */
+/* Clean restrained panels without heavy shadows */
+.tl-surface {
+  background-color: #ffffff;
+  border: 1px solid #dce1e7;
+  border-radius: 6px;
+}
+
 .card {
-  box-shadow: 0 1px 2px rgba(29, 39, 59, 0.04);
+  box-shadow: none;
   border-color: #dce1e7;
 }
 
 .card-header {
   background-color: #ffffff;
   border-bottom-color: #e6eaef;
+}
+
+/* Clear visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex='-1']:focus-visible {
+  outline: 2px solid #0054a6;
+  outline-offset: 2px;
+}
+
+/* Status popover bounded cleanly for narrow viewports */
+.tl-status-popover {
+  width: min(20rem, calc(100vw - 1.75rem));
+  z-index: 1050;
 }
 
 /* High-contrast semantic risk badges & surfaces (WCAG AA compliant) */
@@ -143,7 +140,7 @@ body {
   background-color: #d97706 !important;
 }
 
-/* Semantic risk banner containers */
+/* Semantic risk header accent */
 .tl-risk-banner-high {
   background-color: #fff5f5;
   border: 1px solid #f2b8b5;
@@ -168,14 +165,14 @@ body {
   border-left: 4px solid #64748b;
 }
 
-/* Highlighted sensitive text viewer */
+/* Highlighted sensitive text viewer (normal document scroll) */
 .tl-highlighted-surface {
   background-color: #fcfdfe;
   border: 1px solid #dce1e7;
   border-radius: 4px;
   padding: 0.875rem 1rem;
   font-family: var(--tblr-font-monospace);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;
@@ -234,13 +231,43 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architecture pipeline step connector */
-.tl-arch-step {
+/* Compact architecture flow nodes */
+.tl-arch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+@media (min-width: 768px) {
+  .tl-arch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tl-arch-node {
   border: 1px solid #dce1e7;
-  background-color: #ffffff;
+  background-color: #f8fafc;
   border-radius: 4px;
-  padding: 0.875rem;
+  padding: 0.75rem;
   height: 100%;
+}
+
+/* Disclosure headers */
+.tl-disclosure-toggle {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #1d273b;
+}
+
+.tl-disclosure-toggle:hover {
+  background-color: #f8fafc;
 }
 
 /* Skip link for keyboard accessibility */
@@ -258,14 +285,4 @@ body {
 .tl-skip-link:focus {
   left: 0.75rem;
   top: 0.75rem;
-}
-
-/* Modal backdrop */
-.tl-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(29, 39, 59, 0.45);
-  z-index: 1055;
-  overflow-y: auto;
-  padding: 1.5rem 0.75rem;
 }

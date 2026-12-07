@@ -66,10 +66,11 @@ export const HighlightedText: React.FC<HighlightedTextProps> = ({
       {typeSummary.length > 0 ? (
         <div
           className="d-flex flex-wrap align-items-center gap-2 mb-2"
-          aria-label="Detected entity legend"
+          aria-label="Detected entity categories"
         >
           <span className="small text-secondary fw-semibold">
-            Detected entities ({entities.length}):
+            Detected categories ({entities.length} item
+            {entities.length === 1 ? '' : 's'}):
           </span>
           {typeSummary.map((item) => {
             const style = getEntityVisualStyle(item);
@@ -82,7 +83,8 @@ export const HighlightedText: React.FC<HighlightedTextProps> = ({
         </div>
       ) : (
         <div className="small text-secondary mb-2">
-          No sensitive entity spans were flagged in this text.
+          No sensitive entity spans were detected in this text. Automated detection
+          can miss details, so an empty list does not guarantee safety.
         </div>
       )}
 

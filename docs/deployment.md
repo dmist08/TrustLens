@@ -31,8 +31,10 @@ PYTHONUTF8=1 MODAL_PROFILE=dkmist08     modal deploy deploy/modal_app.py   # pri
 PYTHONUTF8=1 MODAL_PROFILE=hari-work036 modal deploy deploy/modal_app.py   # backup
 python deploy/verify_live.py https://dkmist08--trustlens.us-east.modal.run --out primary.json
 python deploy/verify_live.py https://hari-work036--trustlens.us-east.modal.run --compare primary.json
-TRUSTLENS_LIVE_BACKEND_URL=https://dkmist08--trustlens.us-east.modal.run npm --prefix tests/frontend run test:live
+TRUSTLENS_LIVE_BACKEND_URL=https://dkmist08--trustlens.us-east.modal.run npm --prefix tests/frontend run test:live:strict
 ```
+
+`test:live` also accepts a partially loaded or rules-only backend, so it can be run against a local server without models. `test:live:strict` is the release gate: it fails unless health is `ready`, both students are loaded on CPU with the checkpoint IDs in `evaluation/deployed_models.json`, mock mode is off, and a real analysis returns available predictions from both models.
 
 For a live presentation, keep one warm container on the primary to avoid the cold start. This costs CPU time while idle, so redeploy without the variable afterwards:
 
@@ -40,9 +42,16 @@ For a live presentation, keep one warm container on the primary to avoid the col
 TRUSTLENS_MIN_CONTAINERS=1 MODAL_PROFILE=dkmist08 modal deploy deploy/modal_app.py
 ```
 
-To update both sites after a change, rebuild the frontend if needed, deploy to both targets, then run the two verification commands.
+To release a change:
+1. Build `frontend/dist` once and deploy the same build to both targets, backup first.
+2. Verify the backup with `verify_live.py` and `test:live:strict`. Do not deploy the primary if either fails.
+3. Deploy and verify the primary, comparing it with the backup using `--compare`.
 
-## Verification (2026-12-07)
+Containers from the previous version can keep answering for about a minute after `modal deploy`. Before verifying, check that the served `index.html` and assets match the local build (SHA-256).
+
+Each deploy is a numbered version in `modal app history trustlens`. To return to the previous release, run `MODAL_PROFILE=<target> modal app rollback trustlens <version>`.
+
+## Verification (2026-12-08 release)
 
 `deploy/verify_live.py` fails unless:
 - both students are loaded with the manifest versions, on CPU, and mock mode is off;
@@ -55,10 +64,13 @@ Results are stored in `evaluation/results/live_verification.json`.
 | | dkmist08 | hari-work036 |
 |---|---|---|
 | Strict checks | 28/28 | 28/28 |
-| Unmocked browser suite | 4/4 | 4/4 |
-| First request after a fresh deploy (cold start, incl. model load) | 20.3 s | 15.6 s |
-| Warm `/api/analyze`, server time, median of 5 | 101 ms | 52 ms |
-| 10,000-character request (4 windows), round trip | 3.4 s | 3.0 s |
+| Unmocked browser suite, strict production mode | 5/5 | 5/5 |
+| Served frontend bundle identical to the release build (SHA-256) | yes | yes |
+| Probe predictions identical to the backup and to the previous release | yes | yes |
+| Warm `/api/analyze`, server time, median of 5 | 62 ms | 98 ms |
+| 10,000-character request (4 windows), round trip | 3.2 s | 3.9 s |
+
+The cold start, measured on a fresh backup container and including model load, was 22.5 s. The previous release measured 20.3 s on dkmist08 and 15.6 s on hari-work036.
 
 The probe outputs (labels, scores, entities, rules, warnings) are identical on both. An earlier run of the same checks gave cold starts of 16–17 s and warm medians of 57–61 ms. Compared with the previous ednilfire deployment, labels, scores, entities and rules were also identical. The only differences were the new review warnings.
 

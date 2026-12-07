@@ -711,6 +711,7 @@ export async function redactText(
     method: 'POST',
     body: payload,
     signal,
+    timeoutMs: 60_000,
   });
 
   if (typeof raw.redacted_text !== 'string') {

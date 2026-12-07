@@ -11,7 +11,7 @@ Any breaking change will bump the version here and be listed under **Changelog**
 - Base path: `/api`. Same origin as the SPA in deployment (no CORS needed). Local dev: backend on `http://127.0.0.1:8000`; Vite dev server should proxy `/api` to it.
 - JSON only, UTF-8. All enums are lowercase strings except risk labels (`LOW` | `MEDIUM` | `HIGH`).
 - **Offsets are UTF-16 code units, end-exclusive.** In JavaScript, `text.slice(entity.start, entity.end)` is the span. Do not convert. (Emoji count as 2 units.)
-- The service is stateless: nothing is stored between requests. `/api/redact` re-detects entities on the text you send and validates the IDs.
+- The service is stateless: the application stores nothing between requests. Hosting-provider retention is outside this guarantee and has not been verified independently. `/api/redact` re-detects entities on the text you send and validates the IDs.
 - Entity IDs are deterministic for the same text (`ent_` + hash of type and offsets). If the text changes, IDs change: re-analyze before redacting edited text.
 - Raw model `scores` are **uncalibrated softmax probabilities**. Do not display them as "confidence %" or "trust score". If shown, label them "model score (uncalibrated)".
 - `mock: true` appears only when the server runs with `TRUSTLENS_MOCK=1` (development). Deployed builds have mock disabled; display a banner if `mock` is ever true.
