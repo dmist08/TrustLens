@@ -14,7 +14,7 @@ The application is stateless. Each request is processed in memory, and TrustLens
 
 ## Assessment pipeline (`backend/app/pipeline.py`)
 
-1. **Validation.** The input is checked against the context fields and the 10,000-character limit. Offsets are UTF-16 and end-exclusive, so they match JavaScript string indexing (`offsets.py`).
+1. **Validation.** The input is checked against the context fields and the 10,000-character limit, counted in Unicode code points. Offsets are UTF-16 and end-exclusive, so they match JavaScript string indexing (`offsets.py`).
 
 2. **PII detection** (`pii.py`). Presidio and spaCy are extended with recognizers for:
    - checksummed identifiers (Luhn for cards, Verhoeff for Aadhaar);
@@ -44,7 +44,7 @@ The application is stateless. Each request is processed in memory, and TrustLens
 
    Warnings also tell the user when a result rests on the models alone (`weak_evidence`) and that LOW is not a guarantee of safety (`low_not_guaranteed_safe`).
 
-7. **Explanation** (`explain.py`). Explanations and recommendations are built deterministically from the evidence. No language model generates text, and no text is sent to an external service.
+7. **Explanation** (`explain.py`). Explanations and recommendations are built deterministically from the evidence. The causal note names only the rules that actually raised the level; other applicable floors are listed separately as not raising it further. No language model generates text, and no text is sent to an external service.
 
 8. **Redaction** (`redaction.py`). Selected entities are replaced as placeholders (`[EMAIL_1]`), categories or masks. Repeated values get consistent placeholders and overlapping spans are merged. The edited text can then be reassessed or compared with the original (`/api/redact`, `/api/compare`).
 

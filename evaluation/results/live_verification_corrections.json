@@ -1,0 +1,551 @@
+{
+ "release": "corrections release (F-01..F-06), Modal v4 on both workspaces",
+ "git_commit": "04899fd8b02df7c87329eb8ecd75381b3630e2d2",
+ "dkmist08": {
+  "base": "https://dkmist08--trustlens.us-east.modal.run",
+  "checked_at": "2026-12-08T16:23:57+0530",
+  "passed": true,
+  "failed": [],
+  "first_health_seconds": 1.05,
+  "warm_analyze_server_ms_median": 66.5,
+  "max_length_request_seconds": 3.37,
+  "checks_passed": "28/28",
+  "model_versions": {
+   "gptoss_student": "gptoss_aug-8aa43135a475",
+   "mistral_student": "mistral_aug-5e91a1ec1855"
+  },
+  "probes": {
+   "plain": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2309,
+       "MEDIUM": 0.4829,
+       "HIGH": 0.2862
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3529,
+       "MEDIUM": 0.6404,
+       "HIGH": 0.0068
+      }
+     }
+    },
+    "entities": [],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "weak_evidence"
+    ],
+    "review_required": false
+   },
+   "contact": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2253,
+       "MEDIUM": 0.5502,
+       "HIGH": 0.2246
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0635,
+       "MEDIUM": 0.931,
+       "HIGH": 0.0055
+      }
+     }
+    },
+    "entities": [
+     [
+      "EMAIL_ADDRESS",
+      41,
+      64,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      68,
+      80,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "medical": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3271,
+       "MEDIUM": 0.3901,
+       "HIGH": 0.2828
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.02,
+       "MEDIUM": 0.9655,
+       "HIGH": 0.0145
+      }
+     }
+    },
+    "entities": [
+     [
+      "HEALTH_INFO",
+      39,
+      53,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      61,
+      69,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      85,
+      94,
+      "confirmed"
+     ],
+     [
+      "MEDICAL_RECORD_NUMBER",
+      25,
+      33,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-HEALTH",
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "financial": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.1975,
+       "MEDIUM": 0.5062,
+       "HIGH": 0.2962
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0107,
+       "MEDIUM": 0.9622,
+       "HIGH": 0.0271
+      }
+     }
+    },
+    "entities": [
+     [
+      "CREDIT_CARD",
+      34,
+      53,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      14,
+      28,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-FIN",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "non_english"
+    ],
+    "review_required": true
+   },
+   "unicode": {
+    "final_risk": "LOW",
+    "decision_source": "disagreement_policy",
+    "models": {
+     "gptoss_student": {
+      "label": "LOW",
+      "scores": {
+       "LOW": 0.861,
+       "MEDIUM": 0.0975,
+       "HIGH": 0.0415
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2217,
+       "MEDIUM": 0.7705,
+       "HIGH": 0.0077
+      }
+     }
+    },
+    "entities": [
+     [
+      "PERSON",
+      0,
+      26,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      41,
+      58,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "low_not_guaranteed_safe",
+     "model_disagreement",
+     "non_english"
+    ],
+    "review_required": true
+   }
+  }
+ },
+ "hari-work036": {
+  "base": "https://hari-work036--trustlens.us-east.modal.run",
+  "checked_at": "2026-12-08T16:16:27+0530",
+  "passed": true,
+  "failed": [],
+  "first_health_seconds": 1.07,
+  "warm_analyze_server_ms_median": 64.8,
+  "max_length_request_seconds": 3.42,
+  "checks_passed": "28/28",
+  "model_versions": {
+   "gptoss_student": "gptoss_aug-8aa43135a475",
+   "mistral_student": "mistral_aug-5e91a1ec1855"
+  },
+  "probes": {
+   "plain": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2309,
+       "MEDIUM": 0.4829,
+       "HIGH": 0.2862
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3529,
+       "MEDIUM": 0.6404,
+       "HIGH": 0.0068
+      }
+     }
+    },
+    "entities": [],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "weak_evidence"
+    ],
+    "review_required": false
+   },
+   "contact": {
+    "final_risk": "MEDIUM",
+    "decision_source": "models_agree",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2253,
+       "MEDIUM": 0.5502,
+       "HIGH": 0.2246
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0635,
+       "MEDIUM": 0.931,
+       "HIGH": 0.0055
+      }
+     }
+    },
+    "entities": [
+     [
+      "EMAIL_ADDRESS",
+      41,
+      64,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      68,
+      80,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "medical": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.3271,
+       "MEDIUM": 0.3901,
+       "HIGH": 0.2828
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.02,
+       "MEDIUM": 0.9655,
+       "HIGH": 0.0145
+      }
+     }
+    },
+    "entities": [
+     [
+      "HEALTH_INFO",
+      39,
+      53,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      61,
+      69,
+      "confirmed"
+     ],
+     [
+      "HEALTH_INFO",
+      85,
+      94,
+      "confirmed"
+     ],
+     [
+      "MEDICAL_RECORD_NUMBER",
+      25,
+      33,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      8,
+      19,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-HEALTH",
+     "R-ID-LINK",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [],
+    "review_required": false
+   },
+   "financial": {
+    "final_risk": "HIGH",
+    "decision_source": "protective_rule",
+    "models": {
+     "gptoss_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.1975,
+       "MEDIUM": 0.5062,
+       "HIGH": 0.2962
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.0107,
+       "MEDIUM": 0.9622,
+       "HIGH": 0.0271
+      }
+     }
+    },
+    "entities": [
+     [
+      "CREDIT_CARD",
+      34,
+      53,
+      "confirmed"
+     ],
+     [
+      "PERSON",
+      14,
+      28,
+      "confirmed"
+     ]
+    ],
+    "rules": [
+     "R-FIN",
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "non_english"
+    ],
+    "review_required": true
+   },
+   "unicode": {
+    "final_risk": "LOW",
+    "decision_source": "disagreement_policy",
+    "models": {
+     "gptoss_student": {
+      "label": "LOW",
+      "scores": {
+       "LOW": 0.861,
+       "MEDIUM": 0.0975,
+       "HIGH": 0.0415
+      }
+     },
+     "mistral_student": {
+      "label": "MEDIUM",
+      "scores": {
+       "LOW": 0.2217,
+       "MEDIUM": 0.7705,
+       "HIGH": 0.0077
+      }
+     }
+    },
+    "entities": [
+     [
+      "PERSON",
+      0,
+      26,
+      "confirmed"
+     ],
+     [
+      "PHONE_NUMBER",
+      41,
+      58,
+      "uncertain"
+     ]
+    ],
+    "rules": [
+     "R-SYNTHETIC"
+    ],
+    "warnings": [
+     "low_not_guaranteed_safe",
+     "model_disagreement",
+     "non_english"
+    ],
+    "review_required": true
+   }
+  }
+ },
+ "parity_primary_vs_backup": {
+  "other": "https://hari-work036--trustlens.us-east.modal.run",
+  "probes": {
+   "plain": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "contact": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "medical": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "financial": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   },
+   "unicode": {
+    "same_labels": true,
+    "same_entities": true,
+    "same_rules": true,
+    "max_score_diff": 0.0
+   }
+  },
+  "identical": true
+ },
+ "probes_identical_to_previous_release": true,
+ "targeted_correction_checks": {
+  "dkmist08": "14/14",
+  "hari-work036": "14/14"
+ },
+ "live_browser_suite": {
+  "command": "npm --prefix tests/frontend run test:live:strict",
+  "dkmist08": "6/6",
+  "hari-work036": "6/6"
+ },
+ "frontend_bundle": {
+  "assets/charts-gXiyXLlS.js": "c9210b6564c6e538e4e6dc74edc3a11f37d00c5ceb6d45e05dfc428ef4b810e6",
+  "assets/index-4wYUW1Jm.css": "f562df38b1e383b314e610fe6a03620bf993a9058b178e69076b1e1169856cc4",
+  "assets/index-DJQF6i8D.js": "bc7d4e7fac15bcc771c124385c0a21244a5089850b13cf553868b61939aeea5a",
+  "assets/vendor-DFE8gZdg.js": "7703d957b7b6b2fcef402d6ed8e77354850c82db103b4437c2789b7e1d1a9f97",
+  "index.html": "4c26ffb2227b80315580dd48182c60341fe1abd3e73a2fd3aeb75f164bf6149c"
+ },
+ "frontend_bundle_served_identically": {
+  "dkmist08": true,
+  "hari-work036": true
+ },
+ "previous_release_record": "evaluation/results/live_verification.json (Modal v3, kept unchanged)",
+ "provenance": "Measured on the live deployments with deploy/verify_live.py, synthetic probes only."
+}

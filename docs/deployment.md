@@ -51,13 +51,31 @@ Containers from the previous version can keep answering for about a minute after
 
 Each deploy is a numbered version in `modal app history trustlens`. To return to the previous release, run `MODAL_PROFILE=<target> modal app rollback trustlens <version>`.
 
-## Verification (2026-12-08 release)
+## Verification
 
 `deploy/verify_live.py` fails unless:
 - both students are loaded with the manifest versions, on CPU, and mock mode is off;
 - the four SPA routes and all seven API endpoints work;
 - security and cache headers are present;
 - redaction with reassessment, comparison, the 10,000-character limit (413 above it) and genuine predictions on synthetic probes all work.
+
+### Corrections release (Modal v4, 2026-12-08)
+
+Results are stored in `evaluation/results/live_verification_corrections.json`.
+
+| | dkmist08 | hari-work036 |
+|---|---|---|
+| Strict checks | 28/28 | 28/28 |
+| Unmocked browser suite, strict production mode | 6/6 | 6/6 |
+| Targeted checks of the six corrections | 14/14 | 14/14 |
+| Served frontend bundle identical to the release build (SHA-256) | yes | yes |
+| Probe predictions identical to the backup and to the previous release | yes | yes |
+| Warm `/api/analyze`, server time, median of 5 | 66 ms | 65 ms |
+| 10,000-character request (4 windows), round trip | 3.4 s | 3.4 s |
+
+Cold start was not re-measured for this release; model loading is unchanged.
+
+### Previous release (Modal v3, 2026-12-08)
 
 Results are stored in `evaluation/results/live_verification.json`.
 
@@ -70,7 +88,7 @@ Results are stored in `evaluation/results/live_verification.json`.
 | Warm `/api/analyze`, server time, median of 5 | 62 ms | 98 ms |
 | 10,000-character request (4 windows), round trip | 3.2 s | 3.9 s |
 
-The cold start, measured on a fresh backup container and including model load, was 22.5 s. The previous release measured 20.3 s on dkmist08 and 15.6 s on hari-work036.
+The cold start, measured on a fresh backup container and including model load, was 22.5 s. The release before that measured 20.3 s on dkmist08 and 15.6 s on hari-work036.
 
 The probe outputs (labels, scores, entities, rules, warnings) are identical on both. An earlier run of the same checks gave cold starts of 16–17 s and warm medians of 57–61 ms. Compared with the previous ednilfire deployment, labels, scores, entities and rules were also identical. The only differences were the new review warnings.
 
