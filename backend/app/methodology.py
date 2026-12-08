@@ -7,7 +7,7 @@ from . import rules
 def methodology() -> dict:
     return {
         "pipeline": [
-            {"step": 1, "name": "Input validation", "detail": "Up to 10,000 characters; empty/NUL input rejected; text treated as untrusted data. Nothing is stored."},
+            {"step": 1, "name": "Input validation", "detail": "Up to 10,000 characters; empty/NUL input rejected; text treated as untrusted data. Submitted text is processed in memory and is not intentionally persisted by the application. Hosting-provider retention has not been independently verified."},
             {"step": 2, "name": "GPT-OSS student", "detail": "DistilBERT (distilbert-base-uncased) fine-tuned on GPT-OSS-120B teacher labels (LOW/MEDIUM/HIGH)."},
             {"step": 3, "name": "Mistral student", "detail": "DistilBERT fine-tuned on Mistral-7B teacher labels."},
             {"step": 4, "name": "PII detection", "detail": "Microsoft Presidio + spaCy NER with additional checksum (Luhn, Verhoeff), context-keyword and format recognizers; Nemotron [value]tag markup parsed explicitly. Each item is confirmed, uncertain, masked or a reference."},
@@ -64,7 +64,7 @@ def methodology() -> dict:
             "Redaction does not guarantee anonymity: remaining context can still identify people.",
         ],
         "privacy": [
-            "Submitted text is processed in memory and not stored by the application; logs contain only request metadata (path, status, latency).",
+            "Submitted text is processed in memory and is not intentionally persisted by the application; logs contain only request metadata (path, status, latency).",
             "No external LLM or third-party API receives user text.",
             "Hosting-provider (Modal) infrastructure retention has not been independently verified; do not submit real sensitive data to the demo.",
             "Demonstration examples are synthetic.",

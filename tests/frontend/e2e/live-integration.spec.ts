@@ -225,6 +225,17 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       fullPage: true,
     });
 
+    // F-04: no document-level horizontal overflow on narrow phones with Technical Details open.
+    // 305 px = a 320 px phone minus a classic 15 px scrollbar (headless uses overlay scrollbars).
+    for (const width of [305, 320, 390]) {
+      await page.setViewportSize({ width, height: 568 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
+
     // Load identifiable contact/employee example via single grouped native dropdown
     await page
       .getByTestId('quick-example-select')
@@ -487,5 +498,80 @@ test.describe('TrustLens Live Backend Integration (Unmocked)', () => {
       path: path.join(SCREENSHOT_DIR, `live-10-methodology-${tag}.png`),
       fullPage: true,
     });
+  });
+
+  test('5. release corrections: causal rule note, code-point limits, bulk medical redaction and reassessment', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    // F-01: identifiable medical record. Only rules that actually raised the level are causal.
+    await page.getByTestId('quick-example-select').selectOption('ex05_medical_identifiable');
+    const medPromise = page.waitForResponse(
+      (r) => r.url().endsWith('/api/analyze') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('analyze-button').click();
+    const med = await (await medPromise).json();
+    await expect(page.getByTestId('analysis-results')).toBeVisible();
+    const ruleIds = med.triggered_rules.map((r: { id: string }) => r.id);
+    expect(ruleIds).toContain('R-HEALTH');
+    expect(ruleIds).toContain('R-ID-LINK'); // still listed in Technical Details data
+    if (med.decision_source === 'protective_rule' && med.model_agreement.combined_label === 'MEDIUM') {
+      const cause = String(med.explanation.rule_note).split(' Also applicable')[0];
+      expect(cause).toContain('R-HEALTH (');
+      expect(cause).not.toContain('R-ID-LINK');
+      await expect(page.getByTestId('analysis-results')).toContainText(
+        'Also applicable but not raising the level further: R-ID-LINK',
+      );
+    }
+
+    // F-03: all redactable entities selected -> one bulk request (entity_ids null), then reassess.
+    await page.getByTestId('reveal-redact-button').click();
+    const redPromise = page.waitForResponse(
+      (r) => r.url().endsWith('/api/redact') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('apply-redaction-button').click();
+    const redResp = await redPromise;
+    expect(redResp.status()).toBe(200);
+    expect(JSON.parse(redResp.request().postData() ?? '{}').entity_ids).toBeNull();
+    const redJson = await redResp.json();
+    expect(redJson.applied.length).toBe(
+      med.entities.filter((e: { redactable: boolean }) => e.redactable).length,
+    );
+    await expect(page.getByTestId('redacted-textarea')).not.toHaveValue(/Daniel Okafor/);
+    const cmpPromise = page.waitForResponse(
+      (r) => r.url().endsWith('/api/compare') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('compare-button').click();
+    expect((await cmpPromise).status()).toBe(200);
+    await expect(page.getByTestId('comparison-results')).toBeVisible();
+
+    // F-02: a valid 10,000-code-point text with three astral emoji (10,003 UTF-16 units) is accepted.
+    const head = 'Synthetic limit check 😀 for Jordan Example 😀 ';
+    const tail = ' end 😀';
+    const count = (s: string) => Array.from(s).length;
+    // ordinary prose (about 4 model windows), like the verifier's maximum-length probe
+    const sentence = 'The quarterly planning review covers routine scheduling items for the team. ';
+    const body = sentence.repeat(Math.ceil(10_000 / sentence.length)).slice(0, 10_000 - count(head) - count(tail));
+    const text = head + body + tail;
+    expect(count(text)).toBe(10_000);
+    expect(text.length).toBe(10_003);
+    await page.getByTestId('analyzer-textarea').fill(text);
+    await expect(page.getByTestId('char-counter')).toContainText('10,000 / 10,000');
+    await expect(page.getByTestId('analyze-button')).toBeEnabled();
+    const longPromise = page.waitForResponse(
+      (r) => r.url().endsWith('/api/analyze') && r.request().method() === 'POST',
+    );
+    await page.getByTestId('analyze-button').click();
+    const longResp = await longPromise;
+    expect(longResp.status(), await longResp.text()).toBe(200);
+    const longJson = await longResp.json();
+    expect(longJson.input_stats.characters).toBe(10_000);
+    expect(longJson.input_stats.utf16_length).toBe(10_003);
+    // one more code point is blocked in the browser before any request is sent
+    await page.getByTestId('analyzer-textarea').fill(text + 'x');
+    await expect(page.getByTestId('analyze-button')).toBeDisabled();
+    await expect(page.getByTestId('char-limit-error')).toBeVisible();
   });
 });

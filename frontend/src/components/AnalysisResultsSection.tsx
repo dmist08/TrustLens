@@ -511,14 +511,14 @@ export const AnalysisResultsSection: React.FC<AnalysisResultsSectionProps> = ({
             <dl className="row mb-0 gy-2 pt-2 border-top">
               <dt className="col-sm-4 text-secondary">Latency</dt>
               <dd
-                className="col-sm-8 mb-0 font-monospace"
+                className="col-sm-8 mb-0 font-monospace text-break"
                 data-testid="analysis-latency"
               >
                 {formatLatencyBreakdown(analysis.latency_ms)}
               </dd>
 
               <dt className="col-sm-4 text-secondary">Input Stats</dt>
-              <dd className="col-sm-8 mb-0 font-monospace">
+              <dd className="col-sm-8 mb-0 font-monospace text-break">
                 {analysis.input_stats.characters} chars ·{' '}
                 {analysis.input_stats.utf16_length} UTF-16 units ·{' '}
                 {analysis.input_stats.model_tokens ?? '—'} tokens ·{' '}
@@ -528,7 +528,7 @@ export const AnalysisResultsSection: React.FC<AnalysisResultsSectionProps> = ({
               <dt className="col-sm-4 text-secondary">
                 Model &amp; Policy Versions
               </dt>
-              <dd className="col-sm-8 mb-0 font-monospace">
+              <dd className="col-sm-8 mb-0 font-monospace text-break">
                 {Object.entries(analysis.model_versions)
                   .map(([k, v]) => `${k}=${v ?? 'unavailable'}`)
                   .join(' | ') || '—'}
@@ -537,7 +537,7 @@ export const AnalysisResultsSection: React.FC<AnalysisResultsSectionProps> = ({
               <dt className="col-sm-4 text-secondary">
                 Request ID &amp; Status
               </dt>
-              <dd className="col-sm-8 mb-0 font-monospace">
+              <dd className="col-sm-8 mb-0 font-monospace text-break">
                 {analysis.request_id || '—'} ({analysis.status})
               </dd>
             </dl>

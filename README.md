@@ -70,6 +70,7 @@ Further documentation:
 - **Detector coverage.** The PII detector misses some credential phrasings and non-English addresses.
 - **False non-English warnings.** Identifier- or placeholder-heavy English, such as key/value records, log lines and redacted drafts, can trigger a "does not appear to be English" warning. This affects 4 of the 14 demo examples. The warning only adds a review flag and does not change the risk level ([details](evaluation/EVALUATION_REPORT.md#6-limitations)).
 - **Uncalibrated, English-focused models.** Model scores are uncalibrated, and the models were trained on English text.
+- **Timeout on extremely token-dense text.** Each request has a 30-second processing limit. A valid 10,000-character text made of about 5,000 one-letter words exceeded it in a local test on 2 CPU threads and returned `504 timeout`. Ordinary prose of the same length took about 10 s locally and 3–4 s on the hosted service. The limit and the decision policy are unchanged.
 - **Hosting retention.** The retention behaviour of the hosting provider's infrastructure has not been verified independently.
 
 ## Authors

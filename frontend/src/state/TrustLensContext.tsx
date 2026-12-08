@@ -15,6 +15,8 @@ import {
   TrustLensApiError,
 } from '../api/client';
 import { SYNTHETIC_DEMO_EXAMPLES } from '../data/demoExamples';
+import { codePointLength, contextNoteLength } from '../utils/textLength';
+import { buildRedactionEntityIds, subsetTooLargeMessage } from '../utils/redactionRequest';
 import type {
   AnalyzeContext,
   AnalyzeResponse,
@@ -29,6 +31,7 @@ import type {
 import {
   DEFAULT_CONTEXT,
   DEFAULT_MAX_CONTEXT_NOTE_CHARS,
+  DEFAULT_MAX_ENTITY_IDS,
   DEFAULT_MAX_TEXT_CHARS,
   TrustLensContext,
   type TrustLensState,
@@ -76,6 +79,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
   const maxTextChars = health?.limits?.max_text_chars ?? DEFAULT_MAX_TEXT_CHARS;
   const maxContextNoteChars =
     health?.limits?.max_context_note_chars ?? DEFAULT_MAX_CONTEXT_NOTE_CHARS;
+  const maxEntityIds = health?.limits?.max_entity_ids ?? DEFAULT_MAX_ENTITY_IDS;
 
   const [inputText, setInputTextState] = useState<string>('');
   const [context, setContextState] = useState<AnalyzeContext>(DEFAULT_CONTEXT);
@@ -275,11 +279,27 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
-    if (snapshotText.length > maxTextChars) {
+    const snapshotChars = codePointLength(snapshotText);
+    if (snapshotChars > maxTextChars) {
       setAnalyzeError({
-        message: `Text is ${snapshotText.length} characters, exceeding the maximum allowed length of ${maxTextChars} characters.`,
+        message: `Text is ${snapshotChars} characters, exceeding the maximum allowed length of ${maxTextChars} characters.`,
         statusCode: 413,
         code: 'text_too_long',
+        details: [],
+        requestId: null,
+        isTimeout: false,
+        isAborted: false,
+        isNetworkError: false,
+      });
+      return;
+    }
+
+    const noteChars = contextNoteLength(snapshotContext.context_note);
+    if (noteChars > maxContextNoteChars) {
+      setAnalyzeError({
+        message: `Context note is ${noteChars} characters, exceeding the maximum allowed length of ${maxContextNoteChars} characters. Shorten the note; it is not truncated automatically.`,
+        statusCode: null,
+        code: 'context_note_too_long',
         details: [],
         requestId: null,
         isTimeout: false,
@@ -354,7 +374,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
         setAnalyzing(false);
       }
     }
-  }, [maxTextChars]);
+  }, [maxContextNoteChars, maxTextChars]);
 
   const setRedactedTextManual = useCallback((text: string) => {
     // A manual edit supersedes any in-flight redaction: a late /api/redact
@@ -378,15 +398,36 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     const baseContext = analyzedContextSnapshot ?? contextRef.current;
     if (!baseText.trim() || !analysis) return;
 
+    // Selection snapshot (also used for the applied-selection signature, even when the
+    // request uses the bulk `entity_ids: null` form for "all redactable entities").
+    const targetIds = [...selectedEntityIds];
+    const targetStyle = redactionStyle;
+    const request = buildRedactionEntityIds(
+      targetIds,
+      analysis.entities.filter((e) => e.redactable).map((e) => e.id),
+      maxEntityIds,
+    );
+    if (!request.ok) {
+      // Not sendable without truncation: leave pending work and the editor untouched.
+      setRedactError({
+        message: subsetTooLargeMessage(request.selectedCount, request.maxEntityIds),
+        statusCode: null,
+        code: 'too_many_entity_ids',
+        details: [],
+        requestId: null,
+        isTimeout: false,
+        isAborted: false,
+        isNetworkError: false,
+      });
+      return;
+    }
+
     redactAbortRef.current?.abort();
     compareAbortRef.current?.abort();
     const controller = new AbortController();
     redactAbortRef.current = controller;
     const seq = ++redactSeqRef.current;
     compareSeqRef.current += 1;
-
-    const targetIds = [...selectedEntityIds];
-    const targetStyle = redactionStyle;
 
     setRedacting(true);
     setRedactError(null);
@@ -397,7 +438,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       const res = await redactText(
         {
           text: baseText,
-          entity_ids: targetIds,
+          entity_ids: request.entityIds,
           style: targetStyle,
           reassess: false,
           ...baseContext,
@@ -429,6 +470,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
     analysis,
     analyzedContextSnapshot,
     analyzedTextSnapshot,
+    maxEntityIds,
     redactionStyle,
     selectedEntityIds,
   ]);
@@ -441,6 +483,21 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
         message: 'Both original and edited text are required for reassessment.',
         statusCode: null,
         code: 'empty_input',
+        details: [],
+        requestId: null,
+        isTimeout: false,
+        isAborted: false,
+        isNetworkError: false,
+      });
+      return;
+    }
+
+    const editedChars = codePointLength(redactedText);
+    if (editedChars > maxTextChars) {
+      setCompareError({
+        message: `Edited text is ${editedChars} characters, exceeding the maximum allowed length of ${maxTextChars} characters.`,
+        statusCode: 413,
+        code: 'text_too_long',
         details: [],
         requestId: null,
         isTimeout: false,
@@ -483,7 +540,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
         setComparing(false);
       }
     }
-  }, [analyzedContextSnapshot, analyzedTextSnapshot, redactedText]);
+  }, [analyzedContextSnapshot, analyzedTextSnapshot, maxTextChars, redactedText]);
 
   const clearComparison = useCallback(() => {
     compareAbortRef.current?.abort();
@@ -517,6 +574,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       refreshHealth,
       maxTextChars,
       maxContextNoteChars,
+      maxEntityIds,
       inputText,
       setInputText,
       context,
@@ -564,6 +622,7 @@ export const TrustLensProvider: React.FC<{ children: React.ReactNode }> = ({
       refreshHealth,
       maxTextChars,
       maxContextNoteChars,
+      maxEntityIds,
       inputText,
       setInputText,
       context,

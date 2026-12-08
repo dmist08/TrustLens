@@ -136,9 +136,9 @@ if _origins:
     app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"], max_age=600)
 
 
-def err(status: int, code: str, message: str, request_id: Optional[str], details=None) -> JSONResponse:
+def err(status: int, code: str, message: str, request_id: Optional[str], details=None, headers=None) -> JSONResponse:
     body = {"error": {"code": code, "message": message, "details": details or [], "request_id": request_id}}
-    return JSONResponse(status_code=status, content=body, headers={"Cache-Control": "no-store"})
+    return JSONResponse(status_code=status, content=body, headers={**(headers or {}), "Cache-Control": "no-store"})
 
 
 def client_ip(request: Request) -> str:
@@ -162,14 +162,20 @@ async def guard(request: Request, call_next):
     if request.method == "POST" and path.startswith("/api/"):
         cl = request.headers.get("content-length")
         if cl and cl.isdigit() and int(cl) > MAX_BODY_BYTES:
-            return err(413, "text_too_long", f"Request body exceeds {MAX_BODY_BYTES} bytes", rid)
+            return _finalize(err(413, "text_too_long", f"Request body exceeds {MAX_BODY_BYTES} bytes", rid), request, rid, t0)
         if not app.state.limiter.allow(client_ip(request)):
-            return err(429, "rate_limited", "Too many requests; try again in a minute", rid)
+            return _finalize(err(429, "rate_limited", "Too many requests; try again in a minute", rid), request, rid, t0)
     try:
         response = await call_next(request)
     except Exception as e:  # pragma: no cover
         log.error("unhandled_error path=%s error=%s rid=%s", path, type(e).__name__, rid)
         response = err(500, "internal_error", "Internal server error", rid)
+    return _finalize(response, request, rid, t0)
+
+
+def _finalize(response, request: Request, rid: str, t0: float):
+    """Common response decoration (also for early 413/429 returns): request ID, security and cache headers, metadata log."""
+    path = request.url.path
     response.headers["X-Request-ID"] = rid
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -208,7 +214,7 @@ async def validation_handler(request: Request, exc: RequestValidationError):
 async def http_handler(request: Request, exc: StarletteHTTPException):
     rid = getattr(request.state, "request_id", None)
     code = {404: "not_found", 405: "method_not_allowed", 400: "bad_request"}.get(exc.status_code, "error")
-    return err(exc.status_code, code, str(exc.detail), rid)
+    return err(exc.status_code, code, str(exc.detail), rid, headers=getattr(exc, "headers", None))  # keeps e.g. Allow on 405
 
 
 def _ctx(req: S.AssessmentContext) -> dict:
@@ -344,8 +350,21 @@ async def methodology_ep():
     return methodology()
 
 
-@app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"], include_in_schema=False)
+def _known_api_methods(path: str) -> set:
+    """Methods served by the explicit /api/* routes for this exact path (all API paths are static)."""
+    methods = set()
+    for r in app.routes:
+        if getattr(r, "path", None) == path and r.path != "/api/{rest:path}" and getattr(r, "methods", None):
+            methods |= set(r.methods)
+    return methods
+
+
+@app.api_route("/api/{rest:path}", methods=["GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"], include_in_schema=False)
 async def api_not_found(rest: str, request: Request):
+    allowed = _known_api_methods(request.url.path)
+    if allowed:  # known endpoint, unsupported method
+        return err(405, "method_not_allowed", "Method Not Allowed", request.state.request_id,
+                   headers={"Allow": ", ".join(sorted(allowed))})
     return err(404, "not_found", "Unknown API route", request.state.request_id)
 
 

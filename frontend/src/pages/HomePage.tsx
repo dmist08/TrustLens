@@ -15,6 +15,7 @@ import { MethodologySection } from '../components/MethodologySection';
 import { RedactSection } from '../components/RedactSection';
 import { groupExamplesByCategory } from '../data/demoExamples';
 import { useTrustLens } from '../state/useTrustLens';
+import { codePointLength, contextNoteLength } from '../utils/textLength';
 import type {
   AudienceOption,
   DataOriginOption,
@@ -130,8 +131,11 @@ export const HomePage: React.FC<HomePageProps> = ({ unknownRoute = false }) => {
     [examples],
   );
 
-  const charCount = inputText.length;
+  // Limits count Unicode code points, matching the API (offsets elsewhere stay UTF-16).
+  const charCount = codePointLength(inputText);
   const overLimit = charCount > maxTextChars;
+  const noteChars = contextNoteLength(context.context_note);
+  const noteOverLimit = noteChars > maxContextNoteChars;
   const nearLimit = charCount >= Math.floor(maxTextChars * 0.85);
 
   const hasCustomContext =
@@ -448,15 +452,18 @@ export const HomePage: React.FC<HomePageProps> = ({ unknownRoute = false }) => {
                   >
                     Context Note
                   </label>
-                  <span className="small text-secondary font-monospace">
-                    {(context.context_note ?? '').length} / {maxContextNoteChars}
+                  <span
+                    className={`small font-monospace ${noteOverLimit ? 'text-red fw-bold' : 'text-secondary'}`}
+                    data-testid="context-note-counter"
+                  >
+                    {noteChars} / {maxContextNoteChars}
                   </span>
                 </div>
                 <input
                   id="context-note"
                   type="text"
-                  className="form-control form-control-sm"
-                  maxLength={maxContextNoteChars}
+                  className={`form-control form-control-sm ${noteOverLimit ? 'is-invalid' : ''}`}
+                  aria-invalid={noteOverLimit}
                   placeholder="e.g., Text from published directory or draft prompt"
                   value={context.context_note ?? ''}
                   onChange={(e) =>
@@ -471,6 +478,12 @@ export const HomePage: React.FC<HomePageProps> = ({ unknownRoute = false }) => {
             </div>
           )}
         </div>
+        {noteOverLimit && (
+          <div className="invalid-feedback d-block mt-n2 mb-3" data-testid="context-note-limit-error">
+            The context note is {noteChars} characters, over the {maxContextNoteChars}-character limit.
+            Shorten it under Optional Context before analyzing; it is not truncated automatically.
+          </div>
+        )}
 
         {/* Accurate data-handling & non-persistence notice (shown before submission) */}
         <div
@@ -500,7 +513,7 @@ export const HomePage: React.FC<HomePageProps> = ({ unknownRoute = false }) => {
             type="button"
             className="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 px-4"
             onClick={() => void runAnalysis()}
-            disabled={analyzing || inputText.trim().length === 0 || overLimit}
+            disabled={analyzing || inputText.trim().length === 0 || overLimit || noteOverLimit}
             data-testid="analyze-button"
           >
             {analyzing ? (
@@ -575,7 +588,7 @@ export const HomePage: React.FC<HomePageProps> = ({ unknownRoute = false }) => {
               type="button"
               className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
               onClick={() => void runAnalysis()}
-              disabled={analyzing || !inputText.trim() || overLimit}
+              disabled={analyzing || !inputText.trim() || overLimit || noteOverLimit}
             >
               <IconRefresh size={14} aria-hidden="true" />
               Retry

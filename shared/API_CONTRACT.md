@@ -11,11 +11,11 @@ Any breaking change will bump the version here and be listed under **Changelog**
 - Base path: `/api`. Same origin as the SPA in deployment (no CORS needed). Local dev: backend on `http://127.0.0.1:8000`; Vite dev server should proxy `/api` to it.
 - JSON only, UTF-8. All enums are lowercase strings except risk labels (`LOW` | `MEDIUM` | `HIGH`).
 - **Offsets are UTF-16 code units, end-exclusive.** In JavaScript, `text.slice(entity.start, entity.end)` is the span. Do not convert. (Emoji count as 2 units.)
-- The service is stateless: the application stores nothing between requests. Hosting-provider retention is outside this guarantee and has not been verified independently. `/api/redact` re-detects entities on the text you send and validates the IDs.
+- The service is stateless: the application does not intentionally persist submitted text or results between requests. Hosting-provider retention is outside this guarantee and has not been verified independently. `/api/redact` re-detects entities on the text you send and validates the IDs.
 - Entity IDs are deterministic for the same text (`ent_` + hash of type and offsets). If the text changes, IDs change: re-analyze before redacting edited text.
 - Raw model `scores` are **uncalibrated softmax probabilities**. Do not display them as "confidence %" or "trust score". If shown, label them "model score (uncalibrated)".
 - `mock: true` appears only when the server runs with `TRUSTLENS_MOCK=1` (development). Deployed builds have mock disabled; display a banner if `mock` is ever true.
-- Limits: `text` ≤ 10,000 characters; `context_note` ≤ 300 characters; ≤ 500 entity IDs. Longer text returns `413 text_too_long` (never silently truncated). Rate limit: 30 requests/minute per client IP (429).
+- Limits: `text` (and `original_text`/`edited_text`) ≤ 10,000 characters; `context_note` ≤ 300 characters; an explicit `entity_ids` list ≤ 500 IDs (`entity_ids: null` redacts all redactable entities, however many). Text and note limits count **Unicode code points** (Python `len`), not UTF-16 units: an emoji counts 1 toward the limit but 2 in offsets. Offsets stay UTF-16 code units. Clients must not truncate `text` or `context_note`. Longer text returns `413 text_too_long` (never silently truncated). Rate limit: 30 requests/minute per client IP (429).
 
 ## Context fields (shared by analyze / redact / compare)
 
@@ -25,7 +25,7 @@ Any breaking change will bump the version here and be listed under **Changelog**
 | `text_type` | enum | `general` | `general`, `email`, `social`, `medical`, `financial`, `other` |
 | `purpose` | enum | `unknown` | `review`, `ai_processing`, `publication`, `other`, `unknown` |
 | `data_origin` | enum | `unknown` | `synthetic`, `real`, `unknown` |
-| `context_note` | string \| null | `null` | ≤ 300 chars, treated as untrusted data |
+| `context_note` | string \| null | `null` | ≤ 300 code points, treated as untrusted data; never truncated |
 
 Unknown fields are rejected (422).
 
@@ -57,7 +57,7 @@ Response (`AnalyzeResponse`), key fields:
 | `factors[]` | the six NIST SP 800-122 §3.2 factors: `id`, `name`, `level` (`low`/`moderate`/`high`/`unknown`), `evidence[]`, `rule_ids[]` |
 | `decision_source` | `models_agree`, `disagreement_policy`, `single_model`, `protective_rule`, `rules_only` |
 | `triggered_rules[]` | `id`, `name`, `effect` (`floor_high`, `floor_medium`, `raise_one`, `review`, `note`), `description`, `entity_ids[]` |
-| `explanation` | `summary`, `model_note`, `rule_note`, `points[]` (`kind`, `text`) – deterministic templates grounded in detections/rules/model outputs |
+| `explanation` | `summary`, `model_note`, `rule_note`, `points[]` (`kind`, `text`). Deterministic templates grounded in detections, rules and model outputs. `rule_note` names as causes only the protective rules that actually raised the level, in firing order. Other applicable floors are named as "also applicable". `triggered_rules[]` always lists every applicable rule. |
 | `recommendations[]` | `id`, `priority`, `text`, `entity_ids[]` |
 | `redacted_text` | default placeholder redaction of all redactable entities (editable by the user) |
 | `review_required`, `review_reasons[]` | human review flag and why |
@@ -100,7 +100,8 @@ All errors: `{ "error": { "code", "message", "details": [{"field","message"}], "
 | HTTP | code |
 |---|---|
 | 400 | `bad_request` |
-| 404 | `not_found` |
+| 404 | `not_found` (unknown `/api/*` path) |
+| 405 | `method_not_allowed` (known path, unsupported method; `Allow` header lists the methods) |
 | 413 | `text_too_long` |
 | 422 | `validation_error`, `unknown_entity_ids` |
 | 429 | `rate_limited` |
@@ -111,3 +112,4 @@ All errors: `{ "error": { "code", "message", "details": [{"field","message"}], "
 ## Changelog
 - 1.0.0 – initial contract.
 - 1.0.0 (additive, no schema change) – new warning codes `model_disagreement`, `weak_evidence`, `low_not_guaranteed_safe`; every student disagreement now sets `review_required`.
+- 1.0.0 (no schema change) – the `rule_note` causal attribution is corrected (only raising rules are named as causes); the limit units are documented (code points; offsets UTF-16); a wrong method on a known `/api/*` path returns `405 method_not_allowed` with `Allow` instead of `404`; early `413`/`429` responses carry the standard security headers and `X-Request-ID`.

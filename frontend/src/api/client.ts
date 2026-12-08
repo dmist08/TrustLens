@@ -25,6 +25,7 @@ import type {
   WarningItem,
 } from '../types/api';
 import { maskEntityText } from '../utils/entityHighlighter';
+import { normalizeContextNote } from '../utils/textLength';
 
 const DEFAULT_TIMEOUT_MS = 35_000;
 
@@ -77,10 +78,8 @@ export function normalizeRiskLevel(value: unknown): RiskLevel | null {
 }
 
 function sanitizeContext(ctx: AnalyzeContext): AnalyzeContext {
-  const note =
-    typeof ctx.context_note === 'string' && ctx.context_note.trim().length > 0
-      ? ctx.context_note.trim().slice(0, 300)
-      : null;
+  // Never truncate: the UI blocks notes over the API limit (counted in code points) before submission.
+  const note = normalizeContextNote(ctx.context_note);
   return {
     audience: ctx.audience,
     text_type: ctx.text_type,

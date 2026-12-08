@@ -710,7 +710,7 @@ export function getMockMethodology(): MethodologyResponse {
       'Redaction reduces identifier exposure but does not guarantee anonymity.',
     ],
     privacy: [
-      'Stateless backend; submitted text is not stored between requests.',
+      'Submitted text is processed in memory and is not intentionally persisted by the application. Hosting-provider retention has not been independently verified.',
       'Frontend stores text and results strictly in memory during the current session.',
     ],
   };

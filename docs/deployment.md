@@ -17,7 +17,7 @@ Both deployments are built from the same source, frontend build, policy and eval
 - `targets.json` gives each workspace's model paths inside its volume.
 
 Runtime settings:
-- **Compute:** CPU only (4 vCPU, 6 GB), `min_containers=0`, at most 3 containers, 10-minute scale-down, 120 s function timeout, 30 s processing limit per request.
+- **Compute:** CPU only (4 vCPU, 6 GB), `min_containers=0`, at most 3 containers, 10-minute scale-down, 120 s function timeout, 30 s processing limit per request. Extremely token-dense input (for example 10,000 characters of one-letter words) can exceed the 30 s limit and return `504 timeout`; ordinary prose of the maximum length does not.
 - **Environment:** `TRUSTLENS_ENV=production` (mock mode is refused), `HF_HUB_OFFLINE=1`.
 - **No outbound calls during inference:** the Public Suffix List used by Presidio's email recognizer is pinned to the bundled snapshot.
 - **Startup:** loads spaCy, Presidio and both students, then runs one warm-up inference.
@@ -83,9 +83,9 @@ The probe outputs (labels, scores, entities, rules, warnings) are identical on b
 
 ## Security and privacy controls
 
-- **Request limits:** a 256 KB body limit and a 10,000-character text limit. The rate limit is 30 POST/min per IP, in memory and per container.
+- **Request limits:** a 256 KB body limit and a 10,000-character text limit, counted in Unicode code points. The rate limit is 30 POST/min per IP, in memory and per container.
 - **Headers:** CSP `default-src 'self'` with no external origins, `nosniff`, `frame-ancestors 'none'` and HSTS. `/api/*` responses are `no-store`.
-- **Logging:** logs contain request metadata only, never submitted text or detected values. The app stores no inputs.
+- **Logging:** logs contain request metadata only, never submitted text or detected values. The application does not intentionally persist inputs.
 - **Retention:** Modal's own infrastructure retention has not been verified independently. Use synthetic data in demonstrations.
 - **Secrets:** no secrets are required at runtime. Modal credentials stay in each user's local Modal profile and are never committed.
 
@@ -93,7 +93,7 @@ The probe outputs (labels, scores, entities, rules, warnings) are identical on b
 
 - **Toolchain:** Node.js ≥ 20 and npm ≥ 10. Build with `npm --prefix frontend ci && npm --prefix frontend run build`, which produces `frontend/dist/` (git-ignored).
 - **API paths:** production uses relative `/api/*` paths. Mock data is compiled in only for `vite dev` with `VITE_USE_MOCKS=true` (see `frontend/.env.example`).
-- **SPA routes:** `/`, `/redact`, `/evaluation` and `/methodology` fall back to `index.html`. Unknown `/api/*` paths return a JSON 404.
+- **SPA routes:** `/`, `/redact`, `/evaluation` and `/methodology` fall back to `index.html`. Unknown `/api/*` paths return a JSON 404; a wrong method on a known API path returns a JSON 405 with an `Allow` header.
 - **Caching:** `/assets/*` is immutable; `index.html` is `no-cache`.
 - **Bundling:** Tabler and Chart.js are bundled locally, so no CDN is used. Licence notices are in `frontend/THIRD_PARTY_NOTICES.md`.
 

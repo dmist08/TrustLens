@@ -19,6 +19,8 @@ import {
   getEntityVisualStyle,
 } from '../utils/entityHighlighter';
 import { formatLatencyMs } from '../utils/formatting';
+import { codePointLength } from '../utils/textLength';
+import { buildRedactionEntityIds, subsetTooLargeMessage } from '../utils/redactionRequest';
 import { HighlightedText } from './HighlightedText';
 import { RiskBadge } from './RiskBadge';
 
@@ -33,6 +35,7 @@ export const RedactSection: React.FC<RedactSectionProps> = ({
 }) => {
   const {
     maxTextChars,
+    maxEntityIds,
     inputText,
     analysis,
     analyzedTextSnapshot,
@@ -68,7 +71,13 @@ export const RedactSection: React.FC<RedactSectionProps> = ({
 
   const entities = analysis.entities ?? [];
   const redactableEntities = entities.filter((e) => e.redactable);
-  const redactedOverLimit = redactedText.length > maxTextChars;
+  const selectionRequest = buildRedactionEntityIds(
+    selectedEntityIds,
+    redactableEntities.map((e) => e.id),
+    maxEntityIds,
+  );
+  const redactedChars = codePointLength(redactedText);
+  const redactedOverLimit = redactedChars > maxTextChars;
 
   const toggleEntitySelection = (id: string) => {
     setSelectedEntityIds((prev) =>
@@ -275,8 +284,9 @@ export const RedactSection: React.FC<RedactSectionProps> = ({
                 className={`small font-monospace ${
                   redactedOverLimit ? 'text-red fw-bold' : 'text-secondary'
                 }`}
+                data-testid="redacted-char-counter"
               >
-                {redactedText.length.toLocaleString()} /{' '}
+                {redactedChars.toLocaleString()} /{' '}
                 {maxTextChars.toLocaleString()} chars
               </span>
             </div>
@@ -290,7 +300,7 @@ export const RedactSection: React.FC<RedactSectionProps> = ({
               data-testid="redacted-textarea"
             />
             {redactedOverLimit && (
-              <div className="invalid-feedback d-block">
+              <div className="invalid-feedback d-block" data-testid="redacted-limit-error">
                 Edited text exceeds the {maxTextChars.toLocaleString()}
                 -character limit.
               </div>
@@ -550,13 +560,23 @@ export const RedactSection: React.FC<RedactSectionProps> = ({
               type="button"
               className="btn btn-sm btn-primary"
               onClick={() => void applySelectedRedaction()}
-              disabled={redacting || redactableEntities.length === 0}
+              disabled={redacting || redactableEntities.length === 0 || !selectionRequest.ok}
               data-testid="apply-redaction-button"
             >
               {redacting ? 'Applying...' : 'Apply Redaction'}
             </button>
           </div>
         </div>
+
+        {!selectionRequest.ok && (
+          <div
+            className="border-bottom py-2 px-3 small text-red fw-semibold"
+            role="status"
+            data-testid="selection-limit-message"
+          >
+            {subsetTooLargeMessage(selectionRequest.selectedCount, selectionRequest.maxEntityIds)}
+          </div>
+        )}
 
         {(redactError ||
           redactWarnings.length > 0 ||

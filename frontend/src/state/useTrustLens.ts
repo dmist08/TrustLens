@@ -14,6 +14,7 @@ import type {
 
 export const DEFAULT_MAX_TEXT_CHARS = 10_000;
 export const DEFAULT_MAX_CONTEXT_NOTE_CHARS = 300;
+export const DEFAULT_MAX_ENTITY_IDS = 500;
 
 export const DEFAULT_CONTEXT: AnalyzeContext = {
   audience: 'unknown',
@@ -31,6 +32,8 @@ export interface TrustLensState {
   refreshHealth: () => Promise<void>;
   maxTextChars: number;
   maxContextNoteChars: number;
+  /** Largest explicit entity_ids list /api/redact accepts (all-selected uses the bulk null form instead). */
+  maxEntityIds: number;
 
   inputText: string;
   setInputText: (text: string) => void;

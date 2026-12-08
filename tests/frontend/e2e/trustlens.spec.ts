@@ -472,7 +472,13 @@ async function attachApiMocks(page: Page) {
     if (url.endsWith('/api/redact') && method === 'POST') {
       const reqBody = JSON.parse(route.request().postData() || '{}');
       const text: string = reqBody.text || '';
-      const ids: string[] = reqBody.entity_ids || [];
+      // API contract: entity_ids null = every redactable entity detected in this text (bulk form).
+      const ids: string[] =
+        reqBody.entity_ids === null
+          ? (makeAnalyzePayload(text).entities as Array<{ id: string; redactable: boolean }>)
+              .filter((e) => e.redactable)
+              .map((e) => e.id)
+          : reqBody.entity_ids || [];
       let redacted = text;
       if (ids.includes('ent_email_1')) {
         redacted = redacted.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL_1]');

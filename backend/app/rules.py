@@ -125,12 +125,16 @@ def assess(entities: List[dict], context: dict, models: Dict[str, dict], input_i
     level = combined or "LOW"
     rules: List[dict] = []
     review: List[str] = []
+    # IDs of the floor rules that actually increased the running level, in firing order (internal: used for
+    # causal explanations only; every applicable rule stays in `rules`).
+    raising_ids: List[str] = []
 
     def fire(rid, name, effect, desc, eids, floor=None):
         nonlocal level
         rules.append({"id": rid, "name": name, "effect": effect, "description": desc, "entity_ids": eids})
         if floor and RANK[floor] > RANK[level]:
             level = floor
+            raising_ids.append(rid)
             return True
         return False
 
@@ -235,7 +239,8 @@ def assess(entities: List[dict], context: dict, models: Dict[str, dict], input_i
 
     factors = build_factors(entities, context, input_info, health_identifiable, n_people, vulnerable)
     return Assessment(final_risk=level, model_combined=combined, decision_source=final_source, model_agreement=agreement,
-                      triggered_rules=rules, review_reasons=list(dict.fromkeys(review)), factors=factors, raised_by_rule=raised)
+                      triggered_rules=rules, review_reasons=list(dict.fromkeys(review)), factors=factors, raised_by_rule=raised,
+                      raising_rule_ids=raising_ids)
 
 
 def build_factors(entities, context, input_info, health_identifiable, n_people, vulnerable) -> List[dict]:

@@ -84,7 +84,12 @@ def build(final_risk: str, a: dict, models: Dict[str, dict], entities: List[dict
     points.append({"kind": "context", "text": f"Context: text type '{context['text_type']}', {AUDIENCE_TXT[context['audience']]} {PURPOSE_TXT[context['purpose']]}, data origin '{context['data_origin']}'."})
 
     # rules
-    raising = [r for r in a["triggered_rules"] if r["effect"] in ("floor_high", "floor_medium")]
+    # Causal attribution: only the floor rules that actually raised the running level (in firing order).
+    # Floors that applied but did not change the level are named separately, never as causes.
+    raising_ids = a.get("raising_rule_ids", [])
+    raising = [r for r in a["triggered_rules"] if r["id"] in raising_ids]
+    other_floors = [r for r in a["triggered_rules"]
+                    if r["effect"] in ("floor_high", "floor_medium") and r["id"] not in raising_ids]
     for r in a["triggered_rules"]:
         points.append({"kind": "rule", "text": f"{r['id']} – {r['name']}: {r['description']}"})
 
@@ -98,6 +103,9 @@ def build(final_risk: str, a: dict, models: Dict[str, dict], entities: List[dict
         names = _join([f"{r['id']} ({r['name']})" for r in raising])
         rule_note = (f"The model-only result was {combined or 'not available'}; protective rule(s) {names} raised the final assessment to {final_risk}. "
                      "This adjustment comes from TrustLens's documented rules applied to detected evidence, not from the DistilBERT models.")
+        if other_floors:
+            also = _join([f"{r['id']} ({r['name']}, {'HIGH' if r['effect'] == 'floor_high' else 'MEDIUM'} floor)" for r in other_floors])
+            rule_note += f" Also applicable but not raising the level further: {also}."
     # summary
     if a["decision_source"] == "protective_rule":
         why = f"protective rules based on detected evidence raised it from the model-only result ({combined or 'none'})"
